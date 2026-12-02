@@ -1,0 +1,106 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 24 · Il gatto re dei meme</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Anton&family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=La+Belle+Aurore&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--pa:#ECE4D3;--ve:#D9472B;--te:#2F6E73;--ink:#1E1B17;--wh:#FBF8F1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--pa)}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+.pc{position:absolute;transform-origin:50% 50%;opacity:0}
+.st img{width:100%;display:block;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 8px rgba(40,25,10,.28))}
+.torn{background:var(--wh);filter:drop-shadow(8px 12px 8px rgba(40,25,10,.25))}
+.tape{font-family:'Courier Prime';font-weight:700;letter-spacing:.06em;color:var(--ink);background:#F6EFD9;padding:.25em .6em .3em;box-shadow:4px 6px 8px rgba(40,25,10,.25);white-space:nowrap}
+.tape.r{background:var(--ve);color:#fff}
+.stamp{font-family:'Anton';color:var(--ve);border:10px solid var(--ve);padding:.05em .3em .1em;letter-spacing:.02em;white-space:nowrap;mix-blend-mode:multiply}
+.rl{display:flex;gap:10px}.rl span{display:inline-block;padding:.02em .14em .08em;box-shadow:6px 8px 8px rgba(40,25,10,.25);line-height:1}
+.big{font-family:'DM Serif Display';color:var(--ink);line-height:.95;white-space:nowrap}
+.anton{font-family:'Anton';color:var(--ink);line-height:1;white-space:nowrap;letter-spacing:.01em}
+#card{position:absolute;left:150px;top:500px;width:780px;height:560px;opacity:0;transform-origin:50% 50%}
+#card .f,#card .b{position:absolute;inset:0;background:#F4EBD6;filter:drop-shadow(10px 14px 10px rgba(40,25,10,.3))}
+#card .f img{position:absolute;left:50%;top:30px;height:500px;transform:translateX(-50%)}
+#card .b{padding:70px 60px;font-family:'La Belle Aurore';font-size:74px;line-height:1.25;color:#3a2a1a}
+#arrow{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#F6EFD9;color:#1E1B17;font-family:'Courier Prime';font-weight:700;font-size:58px;padding:12px 26px 16px;box-shadow:6px 8px 10px rgba(40,25,10,.3);transform:rotate(-1deg)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{background:#D9472B;color:#fff}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.13;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+</style></head><body>
+<div id="st"></div>
+<div id="flash"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const ST = $('st'), PCS = [];
+// bordo strappato deterministico
+function tornPath(w, h, sd, j = 10) { const p = []; const n = (a, b) => Math.max(3, Math.round((b) / 26));
+  const ed = (x0, y0, x1, y1, k) => { const m = n(0, Math.hypot(x1 - x0, y1 - y0)); for (let i = 0; i < m; i++) { const u = i / m; const r = (rnd(sd * 13 + k * 101 + i) - .5) * j; p.push([x0 + (x1 - x0) * u + (y1 === y0 ? 0 : r), y0 + (y1 - y0) * u + (y1 === y0 ? r : 0)]); } };
+  ed(0, 0, w, 0, 1); ed(w, 0, w, h, 2); ed(w, h, 0, h, 3); ed(0, h, 0, 0, 4); return 'polygon(' + p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',') + ')'; }
+// pezzo di collage: entra al tempo a, esce a z
+function pc(a, z, html, x, y, o = {}) { const d = document.createElement('div'); d.className = 'pc ' + (o.cls || ''); d.style.left = x + 'px'; d.style.top = y + 'px'; if (o.w) d.style.width = o.w + 'px'; if (o.h) d.style.height = o.h + 'px';
+  if (o.fs) d.style.fontSize = o.fs + 'px'; if (o.bg) d.style.background = o.bg; if (o.zi) d.style.zIndex = o.zi; d.innerHTML = html;
+  if (o.torn) d.style.clipPath = tornPath(o.w, o.h, PCS.length + 1, o.j || 14); ST.appendChild(d); const it = Object.assign({ d, a, z, rot: 0, from: 'drop' }, o); PCS.push(it); return it; }
+const img = n => `<img src="img/${n}.png">`;
+let FREEZE = -1;
+function pcRender(t) { const tq = (FREEZE > 0 && t > FREEZE && t < B[3]) ? FREEZE : Math.floor(t * 12) / 12; // passo da stop-motion
+  PCS.forEach((it, i) => { const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return; const lt = t - it.a;
+    const p = it.from === 'pop' ? pop(t, it.a, .45) : e5(seg(t, it.a, it.a + (it.dur || .4)));
+    let tx = 0, ty = 0, sc = 1, r = it.rot; if (it.from === 'drop') { ty = (1 - p) * -140; sc = lerp(1.25, 1, p); it.d.style.opacity = cl(p * 3); }
+    else if (it.from === 'down') ty = (1 - p) * 1300; else if (it.from === 'right') tx = (1 - p) * 1200; else if (it.from === 'left') tx = (1 - p) * -1200; else if (it.from === 'pop') sc = p;
+    const jit = (rnd(Math.floor(tq * 12) + i * 7) - .5) * 1.2; // tremolio da stop-motion
+    if (it.out && t > it.z - .3) { const q = e5(seg(t, it.z - .3, it.z)); tx += q * (it.out === 'left' ? -1200 : 1200); }
+    if (it.fn) { const r2 = it.fn(t, lt); if (r2) { tx += r2.x || 0; ty += r2.y || 0; sc *= r2.s || 1; r += r2.r || 0; } }
+    it.d.style.transform = `translate(${tx}px,${ty}px) rotate(${r + jit}deg) scale(${sc})`; }); }
+function ransom(word, fs) { const F = [["'Anton'", '#1E1B17', '#F6EFD9'], ["'DM Serif Display'", '#fff', '#D9472B'], ["'Courier Prime'", '#1E1B17', '#E8D9B5'], ["'Abril Fatface'", '#F6EFD9', '#2F6E73'], ["'Anton'", '#D9472B', '#FBF8F1'], ["'DM Serif Display'", '#1E1B17', '#C9D8C5']];
+  return [...word].map((c, i) => { const f = F[(i * 5 + 1) % F.length]; return `<span style="font-family:${f[0]};color:${f[1]};background:${f[2]};font-size:${fs * (.9 + rnd(i + 40) * .25)}px;transform:rotate(${(rnd(i + 7) - .5) * 14}deg) translateY(${(rnd(i + 3) - .5) * 24}px)">${c}</span>`; }); }
+
+function build() {
+  // 0 · perché il gatto è il re dei meme?
+  pc(0, B[1], '', -60, 560, { w: 1200, h: 720, torn: true, bg: '#2F6E73', rot: -3, from: 'left', dur: .45, cls: 'torn' });
+  pc(.05, B[1], '<div class="tape" style="font-size:46px">PERCHÉ SU INTERNET…</div>', 80, 300, { rot: -3 });
+  pc(wt('gatto') - .15, B[1], img('grumpy'), 300, 640, { w: 480, cls: 'st', rot: 4, from: 'down', dur: .35, fn: (t) => ({ r: Math.sin(t * 2.5) * 2 }) });
+  pc(wt('re') - .2, B[1], img('crown'), 380, 470, { w: 330, cls: 'st', rot: -14, from: 'drop', dur: .3, zi: 3, fn: (t, lt) => ({ y: Math.sin(lt * 4) * 6 }) });
+  ransom('MEME', 170).forEach((s, i) => pc(wt('meme') - .1 + i * .07, B[1], `<div class="rl">${s}</div>`, 140 + i * 200, 1170, { from: 'drop', dur: .25, zi: 4 }));
+  // 1 · 1984, Charlie Schmidt e Fatso · 2007 YouTube
+  pc(B[1], B[2], '', 0, 270, { w: 1080, h: 330, torn: true, bg: '#D9472B', from: 'left', dur: .35, cls: 'torn' });
+  pc(wt('1984') - .1, wt('2007') - .1, '<div class="big" style="font-size:230px;color:#FBF8F1">1984</div>', 90, 310, { rot: -2, from: 'drop', dur: .3 });
+  pc(wt('1984') + .35, wt('2007') - .1, img('camcorder'), 470, 640, { w: 560, cls: 'st', rot: 6, from: 'right', fn: (t, lt) => ({ y: Math.sin(t * 3) * 5 }) });
+  pc(wt('charlie') - .05, wt('2007') - .1, '<div class="tape" style="font-size:44px">CHARLIE SCHMIDT</div>', 80, 650, { rot: -3, from: 'pop', zi: 3 });
+  pc(wt('fatso') - .1, B[2], img('kbcat'), 60, 820, { w: 600, cls: 'st', rot: -3, from: 'down', zi: 2, fn: (t, lt) => ({ y: Math.abs(Math.sin(lt * 7)) * -8 }) });
+  pc(wt('fatso') + .05, wt('2007') - .1, '<div class="tape r" style="font-size:50px">IL GATTO FATSO</div>', 520, 1260, { rot: 3, from: 'pop', zi: 3 });
+  pc(wt('2007') - .1, B[2], '<div class="big" style="font-size:230px;color:#FBF8F1">2007</div>', 90, 310, { rot: 2, from: 'drop', dur: .3 });
+  pc(wt('youtube') - .25, B[2], img('monitor'), 600, 650, { w: 420, cls: 'st', rot: 5, from: 'pop', zi: 3 });
+  pc(wt('youtube') - .05, B[2], '<div class="stamp" style="font-size:64px;background:#FBF8F1">SU YOUTUBE</div>', 560, 1130, { rot: -5, from: 'pop', zi: 4 });
+  // 2 · Keyboard Cat
+  pc(B[2], B[3], '', -40, 230, { w: 1160, h: 1120, torn: true, bg: '#CDBB9A', from: 'left', dur: .35, cls: 'torn', j: 30 });
+  ransom('KEYBOARD', 112).forEach((s, i) => pc(wt('keyboard') - .1 + i * .05, B[3], `<div class="rl">${s}</div>`, 60 + i * 120, 290, { from: 'drop', dur: .22 }));
+  ransom('CAT', 150).forEach((s, i) => pc(wt('cat') - .1 + i * .07, B[3], `<div class="rl">${s}</div>`, 330 + i * 150, 450, { from: 'drop', dur: .22 }));
+  pc(B[2] + .15, B[3], img('kbcat'), 210, 640, { w: 660, cls: 'st', rot: 2, from: 'pop', fn: (t, lt) => ({ y: Math.abs(Math.sin(lt * 9)) * -10, r: Math.sin(lt * 9) * 1.5 }) });
+  for (let i = 0; i < 4; i++) pc(wt('musica') - .1 + i * .18, B[3], `<div class="anton" style="font-size:${90 + i * 10}px;color:#D9472B">♪</div>`, 120 + i * 230, 620 + (i % 2) * 90, { from: 'pop', zi: 3, fn: (t, lt) => ({ y: -lt * 60, r: Math.sin(lt * 6 + i) * 10 }) });
+  pc(wt('imbarazzanti') - .2, B[3], '<div class="stamp" style="font-size:54px;background:#FBF8F1">FINE DEI VIDEO IMBARAZZANTI</div>', 80, 1190, { rot: -3, from: 'pop', zi: 4, fit: true });
+  // 3 · 2012, Reddit, Tardar Sauce = Grumpy Cat
+  pc(B[3], B[4], '', 0, 270, { w: 1080, h: 330, torn: true, bg: '#2F6E73', from: 'left', dur: .35, cls: 'torn' });
+  pc(wt('2012') - .1, B[4], '<div class="big" style="font-size:230px;color:#FBF8F1">2012</div>', 90, 310, { rot: -2, from: 'drop', dur: .3 });
+  pc(wt('reddit') - .1, B[4], '<div class="tape r" style="font-size:50px">SU REDDIT</div>', 640, 640, { rot: 4, from: 'pop', zi: 3 });
+  pc(wt('2012') + .45, B[4], img('grumpy'), 120, 660, { w: 520, cls: 'st', rot: -4, from: 'drop', zi: 2, fn: (t, lt) => ({ s: 1 + .03 * Math.sin(lt * 2) }) });
+  pc(wt('tardar') - .05, B[4], '<div class="tape" style="font-size:46px">TARDAR SAUCE</div>', 560, 820, { rot: -3, from: 'pop', zi: 3 });
+  pc(wt('grumpy') - .1, B[4], '<div class="anton" style="font-size:170px;background:#1E1B17;color:#fff;padding:0 .2em">GRUMPY</div>', 90, 1080, { rot: -3, from: 'drop', dur: .25, zi: 4 });
+  pc(wt('cat', 1) - .05, B[4], '<div class="big" style="font-size:150px;background:#F6EFD9;padding:0 .2em">Cat</div>', 640, 1100, { rot: 4, from: 'drop', dur: .25, zi: 5 });
+  // 4 · facce buffe, nessuna parola, ogni lingua
+  pc(B[4], B[5], '', -40, 230, { w: 1160, h: 1120, torn: true, bg: '#D9472B', from: 'left', dur: .35, cls: 'torn', j: 30 });
+  pc(wt('facce') - .05, B[5], '<div class="tape" style="font-size:52px">FACCE BUFFE</div>', 90, 300, { rot: -3, from: 'pop' });
+  pc(wt('nessuna') - .05, B[5], '<div class="tape" style="font-size:52px">NESSUNA PAROLA</div>', 430, 400, { rot: 3, from: 'pop' });
+  [['grumpy', 70, 560, 300, -8], ['kbcat', 680, 540, 330, 7], ['grumpy', 380, 760, 260, 4], ['kbcat', 60, 930, 280, -5]].forEach(([n, x, y, w, r], i) => pc(wt('facce') + .3 + i * .3, B[5], img(n), x, y, { w, cls: 'st', rot: r, from: 'drop', dur: .25, zi: 2 }));
+  pc(wt('capiscono') - .2, B[5], img('globe'), 650, 830, { w: 330, cls: 'st', rot: 3, from: 'pop', zi: 3, fn: (t, lt) => ({ r: Math.sin(lt * 2) * 6 }) });
+  ['CIAO', 'HELLO', 'HOLA', 'こんにちは', 'SALUT'].forEach((w, i) => pc(wt('ogni') - .05 + i * .1, B[5], `<div class="tape${i % 2 ? ' r' : ''}" style="font-size:44px">${w}</div>`, 80 + (i % 2) * 330, 1060 + Math.floor(i / 2) * 90, { rot: (rnd(i) - .5) * 10, from: 'pop', zi: 4 }));
+}
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30); FREEZE = -1;
+  ST.style.transform = `scale(${1 + .035 * seg(t, B[Math.min(k, 5)], B[Math.min(k + 1, 6)])})`;
+  pcRender(t); txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+const imgs = ['grumpy', 'crown', 'camcorder', 'kbcat', 'monitor', 'globe'].map(n => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = `img/${n}.png`; }));
+Promise.all([...imgs, ...['400 100px "DM Serif Display"', '100px "Anton"', '100px "Abril Fatface"', '700 50px "Courier Prime"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))]).then(() => {
+  build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>
