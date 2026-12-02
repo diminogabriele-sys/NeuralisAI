@@ -8,7 +8,7 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 
 | Data | Reel | Tema | Stile | Stato |
 |---|---|---|---|---|
-| gio 3 | 24 | Perché il gatto è il re dei meme | Collage di carta con incisioni | ✅ |
+| gio 3 | 24 | Perché il gatto è il re dei meme | Collage di carta con incisioni | 🗓️ |
 
 ---
 
