@@ -39,7 +39,7 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
   - 15 la foto del Papa col piumino fatta con l'AI;
   - 16 il mito del pesce rosso;
   - 17 il numero di Dunbar.
-- **Reel 04–06 di novembre:** tra questi c'era lo **scroll infinito** (non ripetere); gli altri due temi sono da confermare.
+- **Reel 04–06 di novembre:** 04 scroll infinito, 05 primo SMS («Merry Christmas», 1992), 06 #TheDress. Elenco completo e stili in `reel-studio/REEL-PUBBLICATI.md`.
 
 Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem Shake, video verticali, gatti di internet) **non è mai uscito**: i crediti OpenAI erano finiti. I copioni sono pronti e verificati nella sessione "Reel Studio Kit" sul laptop, quindi li riusiamo a dicembre.
 
@@ -48,7 +48,7 @@ Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem S
 ### Settimana 1 (3–6 dicembre): partenza
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
-| **Gio 3** | 🔥 | Reel | **Il primo SMS della storia diceva "Merry Christmas"** | Esce nell'anniversario esatto: 3 dicembre 1992, Neil Papworth. Stile: telefono anni '90 3D, display a pixel. |
+| **Gio 3** | 🔥 | Reel | **Perché il gatto è il re dei meme** | Copione del lotto 3 (reel-24), già verificato: Keyboard Cat (filmato nel 1984, su YouTube nel 2007) e Grumpy Cat (2012). |
 | **Ven 4** | 🔥 | Reel | **Perché aspetti tutti l'Unwrapped di fine anno?** La storia del riepilogo musicale di Spotify | Esce in contemporanea al Wrapped. Stile: tipografia 3D colorata. *Da verificare: data di lancio del primo Wrapped.* |
 | **Dom 6** | 🎯 | Carosello | **Il tuo sito è pronto per il 2027? Checklist in 8 punti** | Da salvare. CTA: «Scrivi CHECK in DM e lo controlliamo noi». |
 
@@ -64,7 +64,7 @@ Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem S
 ### Settimana 3 (14–20 dicembre)
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
-| **Lun 14** | 🔥 | Reel | **Blu e nero o bianco e oro? Il vestito che ha diviso internet** | #TheDress, 2015. Stile: illusioni ottiche 3D. |
+| **Lun 14** | 🔥 | Reel | **Harlem Shake: il ballo che ha cambiato la classifica Billboard** | Copione del lotto 3, già verificato: da febbraio 2013 Billboard conta YouTube e la canzone debutta al numero 1. |
 | **Mer 16** | 🎯 | Carosello | **5 automazioni da attivare prima di gennaio** | Risposte automatiche, preventivi, promemoria agli appuntamenti, recensioni, report. Da salvare. |
 | **Gio 17** | 🔥 | Reel | **FOMO, la paura di perderti qualcosa, e il rimedio JOMO** | Copione del lotto 3. Perfetto per le feste: «la gioia di perderti qualcosa». |
 | **Ven 18** | 🎯 | Reel | **Cosa fa un assistente AI alle 3 di notte mentre tu dormi** | Demo animata di una chat su sito o social. CTA: call gratuita. |
@@ -85,7 +85,7 @@ Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem S
 | **Mar 29** | 🎯 | Reel | **Obiettivi 2027 per la tua attività: sito, automazioni, contenuti** | Tono motivazionale. CTA: prenota la call di gennaio. |
 | **Mer 30** | 🎯 | Carosello | **Il 2026 di Neuralis Studio** | Solo lavori e risultati veri: progetti consegnati, Instagram Autopilot, l'anteprima di Planimetria. **Non citare SpotMeFit.** Mai numeri inventati. |
 
-**Riserve** (temi mai pubblicati): Harlem Shake e la classifica Billboard, perché il gatto è il re dei meme (tutti con copione del lotto 3 già pronto); Rickroll, Pokémon GO, Tralalero Tralala e l'Italian brainrot, il meme del fidanzato distratto; «Come nasce un sito con Neuralis in 4 passaggi».
+**Riserve** (temi mai pubblicati): Rickroll, Pokémon GO, Tralalero Tralala e l'Italian brainrot, il meme del fidanzato distratto, «Come nasce un sito con Neuralis in 4 passaggi». Controlla sempre `reel-studio/REEL-PUBBLICATI.md` prima di scegliere un tema.
 
 ## Come mi regolo durante il mese
 - **Ogni domenica sera**, revisione dei risultati della settimana:
