@@ -61,7 +61,7 @@ function build() {
   // 0 · perché il gatto è il re dei meme?
   pc(0, B[1], '', -60, 560, { w: 1200, h: 720, torn: true, bg: '#2F6E73', rot: -3, from: 'left', dur: .45, cls: 'torn' });
   pc(.05, B[1], '<div class="tape" style="font-size:46px">PERCHÉ SU INTERNET…</div>', 80, 300, { rot: -3 });
-  pc(wt('gatto') - .15, B[1], img('grumpy'), 300, 640, { w: 480, cls: 'st', rot: 4, from: 'down', dur: .35, fn: (t) => ({ r: Math.sin(t * 2.5) * 2 }) });
+  pc(.1, B[1], img('grumpy'), 300, 640, { w: 480, cls: 'st', rot: 4, from: 'down', dur: .35, fn: (t) => ({ r: Math.sin(t * 2.5) * 2 }) });
   pc(wt('re') - .2, B[1], img('crown'), 380, 470, { w: 330, cls: 'st', rot: -14, from: 'drop', dur: .3, zi: 3, fn: (t, lt) => ({ y: Math.sin(lt * 4) * 6 }) });
   ransom('MEME', 170).forEach((s, i) => pc(wt('meme') - .1 + i * .07, B[1], `<div class="rl">${s}</div>`, 140 + i * 200, 1170, { from: 'drop', dur: .25, zi: 4 }));
   // 1 · 1984, Charlie Schmidt e Fatso · 2007 YouTube
