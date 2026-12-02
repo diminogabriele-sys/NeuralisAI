@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Il primo video di YouTube dura diciannove secondi."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "È il 23 aprile 2005. Jawed Karim, uno dei fondatori, è allo zoo di San Diego."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Davanti agli elefanti dice poche frasi: che hanno proboscidi molto, molto lunghe. E basta."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Lo carica con il titolo: Me at the zoo. Io allo zoo."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Nessun montaggio, nessuna strategia. Eppure da lì è partito tutto il video online."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

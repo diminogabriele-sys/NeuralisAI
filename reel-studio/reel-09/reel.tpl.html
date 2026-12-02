@@ -1,0 +1,89 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 09 · L'uovo dei record</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9FD3E6}
+#bgA,#bgB{position:absolute;inset:0}
+#st{position:absolute;inset:0}
+.ob{position:absolute;opacity:0;transform-origin:50% 100%}
+.ob img{width:100%;display:block}
+.sh{position:absolute;left:10%;right:10%;bottom:-3%;height:9%;border-radius:50%;background:rgba(40,30,60,.22);filter:blur(10px);z-index:-1}
+.ct{position:absolute;white-space:nowrap;font-family:'Fredoka';font-weight:700;line-height:1;opacity:0;transform-origin:50% 60%}
+.ct span{display:inline-block;padding:.08em .38em .16em;border-radius:.45em;box-shadow:0 .09em 0 rgba(0,0,0,.18),inset 0 -.08em 0 rgba(0,0,0,.12),inset 0 .06em 0 rgba(255,255,255,.45)}
+.bub{position:absolute;left:110px;top:540px;width:860px;opacity:0;background:#fff;border-radius:60px;padding:46px 54px;font-family:'Fredoka';font-weight:600;font-size:62px;line-height:1.15;color:#3b2f4a;box-shadow:0 14px 0 rgba(0,0,0,.12),inset 0 -10px 0 rgba(0,0,0,.06)}
+.bub:after{content:'';position:absolute;left:120px;bottom:-56px;border:34px solid transparent;border-top:40px solid #fff}
+.bub small{display:block;font-size:36px;font-weight:500;opacity:.55;margin-bottom:14px}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#3b2f4a;font-family:'Fredoka';font-weight:700;font-size:62px;padding:10px 30px 16px;border-radius:40px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{color:#E85D3F}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+</style></head><body>
+<div id="bgA"></div><div id="bgB"></div>
+<div id="st"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const BG = ['#9FD3E6', '#F6D776', '#C7B6E8', '#A8DCC0', '#F4B9A0'];
+const ST = $('st'), OB = [];
+const q12 = t => Math.floor(t * 12) / 12; // passo uno
+// oggetto: anim 'drop' (cade e si schiaccia), 'pop', 'left', 'right', 'up'
+function ob(a, z, html, x, y, w, o = {}) { const d = document.createElement('div'); d.className = o.cls || 'ob'; d.style.left = x + 'px'; d.style.top = y + 'px'; if (w) d.style.width = w + 'px'; d.innerHTML = html; if (o.zi) d.style.zIndex = o.zi; ST.appendChild(d);
+  const it = Object.assign({ d, a, z, anim: 'drop', rot: 0 }, o); OB.push(it); return it; }
+const im = (n, sh = true) => `<img src="img/${n}.png">` + (sh ? '<i class="sh"></i>' : '');
+function obRender(t) { const tq = q12(t); OB.forEach((it, i) => { const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return; const lt = tq - it.a;
+  let x = 0, y = 0, sx = 1, sy = 1, r = it.rot;
+  if (it.anim === 'drop') { const f = cl(lt / .32); y = -1500 * (1 - f * f); const s = lt > .32 ? Math.exp(-(lt - .32) * 9) * Math.cos((lt - .32) * 30) : 0; sx = 1 + .22 * s; sy = 1 - .22 * s; }
+  else if (it.anim === 'pop') { const p = spr(cl(lt / .45) * 1.6); sx = sy = Math.max(0, p); }
+  else if (it.anim === 'left' || it.anim === 'right') { const p = e5(cl(lt / .4)); x = (1 - p) * (it.anim === 'left' ? -1300 : 1300); r += (1 - p) * (it.anim === 'left' ? -30 : 30); }
+  else if (it.anim === 'up') { const p = e5(cl(lt / .4)); y = (1 - p) * 1400; }
+  const boil = (rnd(Math.floor(t * 12) + i * 9) - .5) * 1.4; // vibrazione da plastilina
+  if (it.fn) { const o = it.fn(t, lt) || {}; x += o.x || 0; y += o.y || 0; sx *= o.s || 1; sy *= o.s || 1; sy *= o.sy || 1; r += o.r || 0; }
+  it.d.style.transform = `translate(${x}px,${y}px) rotate(${r + boil}deg) scale(${sx},${sy})`; }); }
+// testi di plastilina
+function ct(a, z, txt, x, y, fs, bg, fg, o = {}) { const d = document.createElement('div'); d.className = 'ct'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.fontSize = fs + 'px'; d.innerHTML = `<span style="background:${bg};color:${fg}">${txt}</span>`; if (o.zi) d.style.zIndex = o.zi; ST.appendChild(d);
+  const room = 1080 - x - 60; let f = fs; while (d.firstChild.offsetWidth > room && f > 20) { f *= .96; d.style.fontSize = f + 'px'; }
+  return ob(a, z, '', 0, 0, 0, Object.assign({ d, anim: 'pop', rot: o.rot || (rnd(a * 10) - .5) * 6 }, o)); }
+function build() {
+  // 0 · l'uovo campione
+  ob(.05, B[1], im('egg'), 380, 640, 320);
+  ob(wt('battuto') - .2, B[1], im('crown', false), 400, 520, 280, { zi: 2 });
+  ct(.1, B[1], 'UN UOVO', 90, 300, 130, '#fff', '#3b2f4a');
+  ct(wt('battuto') - .05, B[1], 'HA BATTUTO', 90, 1080, 96, '#E85D3F', '#fff');
+  ct(wt('kylie') - .05, B[1], 'KYLIE JENNER', 160, 1200, 96, '#3b2f4a', '#fff');
+  // 1 · un account sconosciuto
+  ob(B[1] + .05, B[2], im('phone'), 300, 520, 480, { anim: 'up' });
+  ob(wt('pubblica') - .05, B[2], im('egg', false), 440, 650, 200, { anim: 'pop', zi: 2 });
+  ct(wt('gennaio') - .05, B[2], 'GENNAIO 2019', 90, 300, 104, '#fff', '#3b2f4a');
+  ct(wt('sconosciuto') - .1, wt('pubblica') + .4, 'ACCOUNT SCONOSCIUTO', 90, 1180, 70, '#3b2f4a', '#fff');
+  ct(wt('nientaltro') - .05, B[2], 'NIENT&#39;ALTRO.', 200, 1180, 100, '#E85D3F', '#fff', { rot: -4 });
+  // 2 · la didascalia e il record
+  ct(B[2] + .05, wt('diciotto') - .1, 'LA DIDASCALIA', 90, 300, 96, '#fff', '#3b2f4a');
+  for (let i = 0; i < 16; i++) ob(wt('diciotto') - .1 + i * .05, B[3], im('heart', false), 40 + rnd(i + 5) * 880, 260 + rnd(i + 11) * 900, 110 + rnd(i) * 70, { anim: 'pop', rot: (rnd(i + 2) - .5) * 40, fn: (t, lt) => ({ y: -lt * 60 }) });
+  { const d = document.createElement('div'); d.className = 'bub'; d.innerHTML = '<small>@world_record_egg · 4 gennaio 2019</small>«Battiamo insieme il record di like di Kylie Jenner!»'; ST.appendChild(d); ob(B[2] + .25, wt('diciotto') - .1, '', 0, 0, 0, { d, anim: 'pop', rot: -2 }); }
+  ct(wt('diciotto') - .05, B[3], '18 MILIONI', 90, 620, 170, '#E85D3F', '#fff', { zi: 3 });
+  ct(wt('milioni'), B[3], 'IL RECORD DA BATTERE', 120, 840, 66, '#fff', '#3b2f4a', { zi: 3 });
+  // 3 · ci riesce
+  ct(wt('dieci') - .05, B[4], '10 GIORNI', 90, 300, 140, '#fff', '#3b2f4a');
+  ob(B[3] + .05, B[4], im('podium'), 140, 880, 800, { anim: 'up' });
+  ob(wt('riesce') - .25, B[4], im('egg'), 425, 590, 230, { fn: (t, lt) => t > wt('diventa') ? { y: -Math.abs(Math.sin((t - wt('diventa')) * 7)) * 50 } : null });
+  ob(wt('diventa') - .1, B[4], im('crown', false), 440, 470, 200, { zi: 2, fn: (t) => t > wt('diventa') + .3 ? { y: -Math.abs(Math.sin((t - wt('diventa')) * 7)) * 50 } : null });
+  ct(wt('post') - .05, B[4], 'IL POST CON PIÙ LIKE', 90, 1190, 74, '#E85D3F', '#fff');
+  // 4 · nessun volto, nessun budget
+  ct(wt('volto') - .1, wt("un'idea") - .1, 'NESSUN&nbsp;VOLTO', 90, 330, 110, '#fff', '#3b2f4a', { rot: -3 });
+  ct(wt('budget') - .1, wt("un'idea") - .1, 'NESSUN&nbsp;BUDGET', 140, 480, 110, '#3b2f4a', '#fff', { rot: 3 });
+  ob(wt("un'idea") - .15, B[5], im('bulb'), 400, 520, 280, { fn: (t) => ({ r: Math.sin(t * 6) * 4 }) });
+  ct(wt('semplice') - .1, B[5], 'UN&#39;IDEA SEMPLICE', 90, 330, 96, '#fff', '#3b2f4a');
+  for (let i = 0; i < 8; i++) { const L = i % 2 === 0; ob(wt('sfida') - .05 + i * .07, B[5], im('egg'), (L ? 30 : 770) + (L ? 1 : -1) * Math.floor(i / 2) * 50, 900 + (i % 4) * 20, 150 + (i % 3) * 20, { anim: L ? 'left' : 'right', fn: (t) => t > wt('partecipare') ? { y: -Math.abs(Math.sin(t * 9 + i)) * 40 } : null }); }
+  ct(wt('sfida') - .05, B[5], 'E UNA SFIDA PER TUTTI', 90, 1190, 70, '#E85D3F', '#fff');
+}
+window.renderAt = function (t) { const k = Math.min(scn(t), 4), f = Math.round(t * 30);
+  $('bgA').style.background = BG[Math.max(0, k - 1)]; const B2 = $('bgB'); B2.style.background = BG[k]; B2.style.clipPath = `circle(${k === 0 ? 150 : e5(seg(t, B[k], B[k] + .4)) * 150}% at 50% 45%)`;
+  obRender(t); txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+const imgs = ['egg', 'crown', 'phone', 'heart', 'podium', 'bulb'].map(n => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = `img/${n}.png`; }));
+Promise.all([...imgs, ...['700 100px "Fredoka"', '600 60px "Fredoka"', '500 40px "Fredoka"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))]).then(() => {
+  build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

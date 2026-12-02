@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.197
+  ],
+  [
+   2,
+   9.34
+  ],
+  [
+   3,
+   15.922
+  ],
+  [
+   4,
+   21.419
+  ],
+  [
+   5,
+   29.082
+  ],
+  [
+   6,
+   36.078
+  ]
+ ],
+ "duration": 36.078,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.95,
+   "text": "Un gioco di cinque lettere \u00e8 stato comprato dal New York Times."
+  },
+  {
+   "t": 4.247,
+   "file": "vo\\clip_01.wav",
+   "dur": 4.89,
+   "text": "Josh Wardle lo crea per la sua compagna, appassionata di giochi di parole."
+  },
+  {
+   "t": 9.39,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.33,
+   "text": "Ottobre 2021: lo mette online. Una parola al giorno, sei tentativi, niente pubblicit\u00e0."
+  },
+  {
+   "t": 15.972,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.25,
+   "text": "A novembre lo giocano novanta persone. Due mesi dopo, centinaia di migliaia."
+  },
+  {
+   "t": 21.469,
+   "file": "vo\\clip_04.wav",
+   "dur": 7.41,
+   "text": "A fine gennaio 2022 il New York Times lo compra per una cifra a sette zeri. E il gioco resta gratis."
+  },
+  {
+   "t": 29.132,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.75,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  4.2,
+  9.34,
+  15.92,
+  21.42,
+  29.08
+ ]
+}

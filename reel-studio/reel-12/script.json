@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Un video ha avuto così tante visualizzazioni da superare il contatore di YouTube."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "È Gangnam Style. Nel dicembre 2014 supera i due miliardi e centoquarantasette milioni di visualizzazioni."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Era il numero più alto che un contatore a trentadue bit poteva mostrare."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "YouTube ci scherza su: non pensavamo che un video arrivasse fin lì. Il contatore passa a sessantaquattro bit."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Il nuovo limite? Oltre nove miliardi di miliardi. Per ora, nessuno ci è andato vicino."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

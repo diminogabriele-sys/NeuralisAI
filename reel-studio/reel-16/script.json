@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Hai la stessa attenzione di un pesce rosso? Spoiler: no."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Nel 2015 un rapporto di Microsoft Canada riporta un dato: l'attenzione umana durerebbe otto secondi. Un pesce rosso, nove."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "La notizia fa il giro del mondo. Ma quel dato non veniva da una ricerca: era preso da un sito di statistiche."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Nel 2017 la BBC verifica: gli psicologi spiegano che non esiste una durata media dell'attenzione."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Dipende da cosa fai. Se un contenuto ti interessa, lo segui fino alla fine. Come stai facendo ora."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 07 · Primo selfie</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Anton&family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=La+Belle+Aurore&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--pa:#ECE4D3;--ve:#D9472B;--te:#2F6E73;--ink:#1E1B17;--wh:#FBF8F1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--pa)}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+.pc{position:absolute;transform-origin:50% 50%;opacity:0}
+.st img{width:100%;display:block;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 8px rgba(40,25,10,.28))}
+.torn{background:var(--wh);filter:drop-shadow(8px 12px 8px rgba(40,25,10,.25))}
+.tape{font-family:'Courier Prime';font-weight:700;letter-spacing:.06em;color:var(--ink);background:#F6EFD9;padding:.25em .6em .3em;box-shadow:4px 6px 8px rgba(40,25,10,.25);white-space:nowrap}
+.tape.r{background:var(--ve);color:#fff}
+.stamp{font-family:'Anton';color:var(--ve);border:10px solid var(--ve);padding:.05em .3em .1em;letter-spacing:.02em;white-space:nowrap;mix-blend-mode:multiply}
+.rl{display:flex;gap:10px}.rl span{display:inline-block;padding:.02em .14em .08em;box-shadow:6px 8px 8px rgba(40,25,10,.25);line-height:1}
+.big{font-family:'DM Serif Display';color:var(--ink);line-height:.95;white-space:nowrap}
+.anton{font-family:'Anton';color:var(--ink);line-height:1;white-space:nowrap;letter-spacing:.01em}
+#card{position:absolute;left:150px;top:500px;width:780px;height:560px;opacity:0;transform-origin:50% 50%}
+#card .f,#card .b{position:absolute;inset:0;background:#F4EBD6;filter:drop-shadow(10px 14px 10px rgba(40,25,10,.3))}
+#card .f img{position:absolute;left:50%;top:30px;height:500px;transform:translateX(-50%)}
+#card .b{padding:70px 60px;font-family:'La Belle Aurore';font-size:74px;line-height:1.25;color:#3a2a1a}
+#arrow{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#F6EFD9;color:#1E1B17;font-family:'Courier Prime';font-weight:700;font-size:58px;padding:12px 26px 16px;box-shadow:6px 8px 10px rgba(40,25,10,.3);transform:rotate(-1deg)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{background:#D9472B;color:#fff}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.13;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+</style></head><body>
+<div id="st"></div>
+<div id="flash"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>

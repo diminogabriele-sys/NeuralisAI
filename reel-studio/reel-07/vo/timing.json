@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.254
+  ],
+  [
+   2,
+   11.686
+  ],
+  [
+   3,
+   16.839
+  ],
+  [
+   4,
+   21.688
+  ],
+  [
+   5,
+   28.396
+  ],
+  [
+   6,
+   35.616
+  ]
+ ],
+ "duration": 35.616,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 4.0,
+   "text": "Il primo selfie della storia ha quasi duecento anni."
+  },
+  {
+   "t": 4.304,
+   "file": "vo\\clip_01.wav",
+   "dur": 7.18,
+   "text": "\u00c8 il 1839. A Filadelfia, Robert Cornelius punta una macchina fotografica\u2026 verso se stesso."
+  },
+  {
+   "t": 11.736,
+   "file": "vo\\clip_02.wav",
+   "dur": 4.9,
+   "text": "Toglie il tappo all'obiettivo, corre davanti, e resta immobile per minuti interi."
+  },
+  {
+   "t": 16.889,
+   "file": "vo\\clip_03.wav",
+   "dur": 4.6,
+   "text": "Sul retro scrive: la prima foto di luce mai scattata. 1839."
+  },
+  {
+   "t": 21.738,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.46,
+   "text": "Oggi quel ritratto \u00e8 alla Library of Congress. E noi lo rifacciamo ogni giorno, in un secondo."
+  },
+  {
+   "t": 28.446,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.97,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  4.25,
+  11.69,
+  16.84,
+  21.69,
+  28.4
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.584
+  ],
+  [
+   2,
+   12.396
+  ],
+  [
+   3,
+   16.77
+  ],
+  [
+   4,
+   22.882
+  ],
+  [
+   5,
+   29.093
+  ],
+  [
+   6,
+   36.144
+  ]
+ ],
+ "duration": 36.144,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 4.33,
+   "text": "Le prime emoji della storia erano solo centosettantasei."
+  },
+  {
+   "t": 4.634,
+   "file": "vo\\clip_01.wav",
+   "dur": 7.56,
+   "text": "Giappone, 1999. Shigetaka Kurita le disegna per i telefonini di NTT Docomo."
+  },
+  {
+   "t": 12.446,
+   "file": "vo\\clip_02.wav",
+   "dur": 4.12,
+   "text": "Ogni emoji doveva stare in una griglia di dodici pixel per dodici."
+  },
+  {
+   "t": 16.82,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.86,
+   "text": "Un sole, una nuvola, un cuore\u2026 Tanto significato in pochissimo spazio."
+  },
+  {
+   "t": 22.932,
+   "file": "vo\\clip_04.wav",
+   "dur": 5.96,
+   "text": "Nel 2016 quelle emoji sono entrate al MoMA di New York. Da pixel a opera d'arte."
+  },
+  {
+   "t": 29.143,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.8,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  4.58,
+  12.4,
+  16.77,
+  22.88,
+  29.09
+ ]
+}

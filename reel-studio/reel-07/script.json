@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Il primo selfie della storia ha quasi duecento anni."},
+ {"from": 1, "to": 2, "text": "È il 1839. A Filadelfia, Robert Cornelius punta una macchina fotografica… verso se stesso."},
+ {"from": 2, "to": 3, "text": "Toglie il tappo all'obiettivo, corre davanti, e resta immobile per minuti interi."},
+ {"from": 3, "to": 4, "text": "Sul retro scrive: la prima foto di luce mai scattata. 1839."},
+ {"from": 4, "to": 5, "text": "Oggi quel ritratto è alla Library of Congress. E noi lo rifacciamo ogni giorno, in un secondo."},
+ {"from": 5, "to": 6, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

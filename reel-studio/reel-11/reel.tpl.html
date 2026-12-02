@@ -1,0 +1,116 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 11 · Me at the zoo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Anton&family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=Caveat:wght@700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--pa:#F7F3EA;--ve:#D9472B;--te:#2F6E73;--ink:#1E1B17;--wh:#FBF8F1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--pa)}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+.pc{position:absolute;transform-origin:50% 50%;opacity:0}
+.st img{width:100%;display:block;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 8px rgba(40,25,10,.28))}
+.torn{background:var(--wh);filter:drop-shadow(8px 12px 8px rgba(40,25,10,.25))}
+.tape{font-family:'Courier Prime';font-weight:700;letter-spacing:.06em;color:var(--ink);background:#F6EFD9;padding:.25em .6em .3em;box-shadow:4px 6px 8px rgba(40,25,10,.25);white-space:nowrap}
+.tape.r{background:var(--ve);color:#fff}
+.stamp{font-family:'Anton';color:var(--ve);border:10px solid var(--ve);padding:.05em .3em .1em;letter-spacing:.02em;white-space:nowrap;mix-blend-mode:multiply}
+.rl{display:flex;gap:10px}.rl span{display:inline-block;padding:.02em .14em .08em;box-shadow:6px 8px 8px rgba(40,25,10,.25);line-height:1}
+.big{font-family:'DM Serif Display';color:var(--ink);line-height:.95;white-space:nowrap}
+.anton{font-family:'Anton';color:var(--ink);line-height:1;white-space:nowrap;letter-spacing:.01em}
+#card{position:absolute;left:150px;top:500px;width:780px;height:560px;opacity:0;transform-origin:50% 50%}
+#card .f,#card .b{position:absolute;inset:0;background:#F4EBD6;filter:drop-shadow(10px 14px 10px rgba(40,25,10,.3))}
+#card .f img{position:absolute;left:50%;top:30px;height:500px;transform:translateX(-50%)}
+#card .b{padding:70px 60px;font-family:'La Belle Aurore';font-size:74px;line-height:1.25;color:#3a2a1a}
+#arrow{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#F6EFD9;color:#1E1B17;font-family:'Courier Prime';font-weight:700;font-size:58px;padding:12px 26px 16px;box-shadow:6px 8px 10px rgba(40,25,10,.3);transform:rotate(-1deg)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{background:#D9472B;color:#fff}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.13;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+.hand{font-family:'Caveat';font-weight:700;line-height:.95;white-space:nowrap}
+#sub .box{font-family:'Caveat'!important;font-size:74px!important;background:#fff!important;padding:4px 26px 10px!important}
+#sub span.on{background:none!important;color:#E0533D!important}
+
+</style></head><body>
+<div id="st"></div>
+<div id="flash"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const ST = $('st'), PCS = [];
+// bordo strappato deterministico
+function tornPath(w, h, sd, j = 10) { const p = []; const n = (a, b) => Math.max(3, Math.round((b) / 26));
+  const ed = (x0, y0, x1, y1, k) => { const m = n(0, Math.hypot(x1 - x0, y1 - y0)); for (let i = 0; i < m; i++) { const u = i / m; const r = (rnd(sd * 13 + k * 101 + i) - .5) * j; p.push([x0 + (x1 - x0) * u + (y1 === y0 ? 0 : r), y0 + (y1 - y0) * u + (y1 === y0 ? r : 0)]); } };
+  ed(0, 0, w, 0, 1); ed(w, 0, w, h, 2); ed(w, h, 0, h, 3); ed(0, h, 0, 0, 4); return 'polygon(' + p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',') + ')'; }
+// pezzo di collage: entra al tempo a, esce a z
+function pc(a, z, html, x, y, o = {}) { const d = document.createElement('div'); d.className = 'pc ' + (o.cls || ''); d.style.left = x + 'px'; d.style.top = y + 'px'; if (o.w) d.style.width = o.w + 'px'; if (o.h) d.style.height = o.h + 'px';
+  if (o.fs) d.style.fontSize = o.fs + 'px'; if (o.bg) d.style.background = o.bg; if (o.zi) d.style.zIndex = o.zi; d.innerHTML = html;
+  if (o.torn) d.style.clipPath = tornPath(o.w, o.h, PCS.length + 1, o.j || 14); ST.appendChild(d); const it = Object.assign({ d, a, z, rot: 0, from: 'drop' }, o); PCS.push(it); return it; }
+const img = n => `<img src="img/${n}.png">`;
+let FREEZE = -1;
+function pcRender(t) { const tq = (FREEZE > 0 && t > FREEZE && t < B[3]) ? FREEZE : Math.floor(t * 12) / 12; // passo da stop-motion
+  PCS.forEach((it, i) => { const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return; const lt = t - it.a;
+    const p = it.from === 'pop' ? pop(t, it.a, .45) : e5(seg(t, it.a, it.a + (it.dur || .4)));
+    let tx = 0, ty = 0, sc = 1, r = it.rot; if (it.from === 'drop') { ty = (1 - p) * -140; sc = lerp(1.25, 1, p); it.d.style.opacity = cl(p * 3); }
+    else if (it.from === 'down') ty = (1 - p) * 1300; else if (it.from === 'right') tx = (1 - p) * 1200; else if (it.from === 'left') tx = (1 - p) * -1200; else if (it.from === 'pop') sc = p;
+    const jit = (rnd(Math.floor(tq * 12) + i * 7) - .5) * 1.2; // tremolio da stop-motion
+    if (it.out && t > it.z - .3) { const q = e5(seg(t, it.z - .3, it.z)); tx += q * (it.out === 'left' ? -1200 : 1200); }
+    if (it.fn) { const r2 = it.fn(t, lt); if (r2) { tx += r2.x || 0; ty += r2.y || 0; sc *= r2.s || 1; r += r2.r || 0; } }
+    it.d.style.transform = `translate(${tx}px,${ty}px) rotate(${r + jit}deg) scale(${sc})`; }); }
+function ransom(word, fs) { const F = [["'Anton'", '#1E1B17', '#F6EFD9'], ["'DM Serif Display'", '#fff', '#D9472B'], ["'Courier Prime'", '#1E1B17', '#E8D9B5'], ["'Abril Fatface'", '#F6EFD9', '#2F6E73'], ["'Anton'", '#D9472B', '#FBF8F1'], ["'DM Serif Display'", '#1E1B17', '#C9D8C5']];
+  return [...word].map((c, i) => { const f = F[(i * 5 + 1) % F.length]; return `<span style="font-family:${f[0]};color:${f[1]};background:${f[2]};font-size:${fs * (.9 + rnd(i + 40) * .25)}px;transform:rotate(${(rnd(i + 7) - .5) * 14}deg) translateY(${(rnd(i + 3) - .5) * 24}px)">${c}</span>`; }); }
+
+// ---------- acquerello: macchie d'acqua e inchiostro ----------
+const WC = { r: '#E0533D', b: '#3E7CB1', y: '#E9B44C', g: '#6E9F6B', k: '#1B1A1E' };
+const wash = (c, w, h, o = .55) => `<div style="width:${w}px;height:${h}px;border-radius:${40 + rnd(w) * 20}% ${60 - rnd(h) * 20}% ${50 + rnd(w + h) * 15}% 45%;background:radial-gradient(ellipse at 40% 45%,${c} 0%,${c}cc 45%,${c}00 72%);filter:blur(6px);opacity:${o};mix-blend-mode:multiply"></div>`;
+const ink = (txt, fs, c = WC.k) => `<div class="hand" style="font-size:${fs}px;color:${c}">${txt}</div>`;
+const play = s => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M24 14 L84 50 L24 86 Z" fill="${WC.r}" fill-opacity=".75" stroke="${WC.k}" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const wcimg = n => `<img src="img/${n}.png" style="width:100%;display:block;mix-blend-mode:multiply">`;
+const strike = (id, w) => `<svg id="${id}" width="${w}" height="40" viewBox="0 0 ${w} 40" style="position:absolute;left:-10px;top:42%"><path d="M5 25 Q ${w / 2} 5 ${w - 5} 18" stroke="${WC.r}" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`;
+function build() {
+  // 0 · 19 secondi
+  pc(0, B[1], wash(WC.b, 900, 700), 90, 560, { from: 'pop' });
+  pc(.1, B[1], ink('il primo video', 130), 80, 300, { rot: -3 });
+  pc(wt('youtube') - .1, B[1], wcimg('laptop'), 150, 640, { w: 780, from: 'drop' });
+  pc(wt('youtube') + .1, B[1], play(170), 455, 735, { from: 'pop', zi: 3 });
+  pc(wt('diciannove') - .1, B[1], ink('19', 300, WC.r), 640, 1000, { rot: -6, from: 'pop', zi: 4 });
+  pc(wt('secondi') - .05, B[1], ink('secondi', 90), 400, 1170, { rot: -4, from: 'pop', zi: 4 });
+  // 1 · 23 aprile 2005, zoo di San Diego
+  pc(B[1], B[2], wash(WC.y, 1000, 800, .6), 40, 380, { from: 'pop' });
+  pc(wt('aprile') - .3, B[2], ink('23 aprile 2005', 130), 70, 300, { rot: -2 });
+  pc(wt('jawed') - .1, wt('zoo') - .1, wcimg('camcorder'), 230, 560, { w: 620, from: 'drop' });
+  pc(wt('karim') - .05, wt('zoo') - .1, '<div class="tape" style="font-size:44px">JAWED KARIM · COFONDATORE</div>', 90, 1150, { rot: -2, from: 'pop' });
+  pc(wt('zoo') - .2, B[2], wcimg('palm'), 620, 480, { w: 340, from: 'drop' });
+  pc(wt('zoo') - .1, B[2], wcimg('elephant'), 60, 820, { w: 640, from: 'left' });
+  pc(wt('san') - .1, B[2], '<div class="tape r" style="font-size:52px">ZOO DI SAN DIEGO</div>', 90, 1170, { rot: 2, from: 'pop' });
+  // 2 · le proboscidi
+  pc(B[2], B[3], wash(WC.g, 1000, 900, .5), 40, 380, { from: 'pop' });
+  pc(B[2] + .05, B[3], wcimg('elephant'), 40, 520, { w: 1000, from: 'drop', fn: (t) => ({ s: 1 + .05 * seg(t, B[2], B[3]) }) });
+  pc(wt('dice') - .1, wt('proboscidi') - .1, ink('«…»', 160), 700, 330, { from: 'pop' });
+  pc(wt('proboscidi') - .1, B[3], ink('proboscidi', 140), 70, 300, { rot: -2 });
+  pc(wt('molto') - .05, B[3], ink('molto, molto lunghe', 90, WC.r), 120, 450, { rot: 2, from: 'pop' });
+  pc(wt('basta') - .05, B[3], '<div class="stamp" style="font-size:110px;background:#FBF8F1">E BASTA.</div>', 300, 1130, { rot: -5, from: 'pop', zi: 4 });
+  // 3 · il caricamento
+  pc(B[3], B[4], wash(WC.r, 950, 760, .45), 60, 420, { from: 'pop' });
+  pc(B[3] + .05, B[4], wcimg('laptop'), 90, 560, { w: 900, from: 'drop' });
+  pc(wt('titolo') - .1, B[4], '<div style="width:600px;background:#fff;border:5px solid #1B1A1E;border-radius:14px;padding:18px 24px;font-family:Courier Prime;font-weight:700;font-size:52px;box-shadow:8px 10px 0 rgba(0,0,0,.15)"><span id="upt"></span><span style="opacity:.6">|</span><div style="margin-top:14px;height:16px;border-radius:8px;background:#e7e2d6"><div id="upb" style="height:100%;width:0;border-radius:8px;background:#E0533D"></div></div></div>', 240, 690, { from: 'pop', zi: 4 });
+  pc(wt('io') - .05, B[4], ink('io allo zoo', 110, WC.r), 120, 1120, { rot: -3, from: 'pop', zi: 4 });
+  // 4 · nessun montaggio, nessuna strategia
+  pc(B[4], B[5], wash(WC.b, 1000, 1000, .4), 40, 330, { from: 'pop' });
+  pc(wt('montaggio') - .2, B[5], `<div style="position:relative">${ink('montaggio', 140)}${strike('s1', 600)}</div>`, 90, 360, { rot: -3, from: 'pop' });
+  pc(wt('strategia') - .2, B[5], `<div style="position:relative">${ink('strategia', 140)}${strike('s2', 560)}</div>`, 160, 560, { rot: 2, from: 'pop' });
+  for (let i = 0; i < 14; i++) pc(wt('partito') - .1 + i * .06, B[5], play(110 + rnd(i) * 80), 70 + (i % 4) * 230 + rnd(i + 3) * 80, 760 + Math.floor(i / 4) * 110 + rnd(i + 7) * 60, { from: 'pop', rot: (rnd(i + 1) - .5) * 30 });
+  pc(wt('online') - .1, B[5], '<div class="stamp" style="font-size:96px;background:#FBF8F1">IL VIDEO ONLINE</div>', 90, 1150, { rot: -4, from: 'pop', zi: 5 });
+}
+const TITLE = 'Me at the zoo';
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30); FREEZE = -1;
+  ST.style.transform = `scale(${1 + .03 * seg(t, B[Math.min(k, 5)], B[Math.min(k + 1, 6)])})`;
+  pcRender(t);
+  const ut = $('upt'); if (ut) { const n = Math.floor(TITLE.length * seg(t, wt('me') - .1, wt('zoo', 1) + .1)); ut.textContent = TITLE.slice(0, n); $('upb').style.width = (100 * eo(seg(t, wt('zoo', 1), wt('io') + .6))) + '%'; }
+  [['s1', wt('nessuna')], ['s2', wt('eppure')]].forEach(([id, a]) => { const e = $(id); if (e) e.firstChild.setAttribute('stroke-dashoffset', 1 - e5(seg(t, a - .3, a + .1))); });
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+const imgs = ['elephant', 'camcorder', 'laptop', 'palm'].map(n => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = `img/${n}.png`; }));
+Promise.all([...imgs, ...['700 100px "Caveat"', '100px "Anton"', '700 50px "Courier Prime"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))]).then(() => {
+  build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

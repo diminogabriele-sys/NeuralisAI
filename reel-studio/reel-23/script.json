@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Per anni ci hanno detto che i video verticali erano un errore."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Poi è arrivato lo smartphone. E lo teniamo quasi sempre in verticale."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Snapchat rende normale il video verticale. Nel 2016 arrivano le Storie di Instagram."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Poi TikTok, i Reels, gli Shorts: tutto a schermo intero, in verticale."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Oggi, se il tuo video non è verticale, chi lo guarda deve girare il telefono. E spesso non lo fa."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

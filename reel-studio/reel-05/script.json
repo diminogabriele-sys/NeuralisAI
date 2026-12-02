@@ -1,0 +1,9 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Il primo SMS della storia aveva solo due parole."},
+ {"from": 1, "to": 2, "text": "È il 3 dicembre 1992. Neil Papworth, un ingegnere di ventidue anni, scrive da un computer."},
+ {"from": 2, "to": 3, "text": "Destinatario: il telefono di Richard Jarvis, un dirigente di Vodafone."},
+ {"from": 3, "to": 4, "text": "Il messaggio? Merry Christmas. Buon Natale."},
+ {"from": 4, "to": 5, "text": "Jarvis non poteva nemmeno rispondere: il suo telefono non sapeva ancora scrivere messaggi."},
+ {"from": 5, "to": 6, "text": "Oggi ne mandiamo miliardi ogni giorno. E tutto è partito da due parole."},
+ {"from": 6, "to": 7, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

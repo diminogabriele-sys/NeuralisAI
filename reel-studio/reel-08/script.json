@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Le prime emoji della storia erano solo centosettantasei."},
+ {"from": 1, "to": 2, "text": "Giappone, 1999. Shigetaka Kurita le disegna per i telefonini di NTT Docomo."},
+ {"from": 2, "to": 3, "text": "Ogni emoji doveva stare in una griglia di dodici pixel per dodici."},
+ {"from": 3, "to": 4, "text": "Un sole, una nuvola, un cuore… Tanto significato in pochissimo spazio."},
+ {"from": 4, "to": 5, "text": "Nel 2016 quelle emoji sono entrate al MoMA di New York. Da pixel a opera d'arte."},
+ {"from": 5, "to": 6, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

@@ -1,0 +1,98 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 15 · Mai scattata</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--c:#4FE3C1;--a:#FFB020;--bg:#0E1116;--fg:#E8EEF2}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,227,193,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(79,227,193,.07) 2px,transparent 2px);background-size:60px 60px}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1;padding:.06em .14em .1em .08em;margin-left:-.08em;color:var(--fg);font-family:'Chakra Petch';font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+.kt>span{display:inline-block}
+.kt.c{color:var(--c)}.kt.a{color:var(--a)}
+.kt.m{font-family:'Share Tech Mono';letter-spacing:.06em}
+#photo{position:absolute;left:220px;top:540px;width:640px;height:760px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#8f99a3,#3b4550);z-index:5;opacity:0}
+#photo img{position:absolute;left:50%;bottom:-10px;height:94%;transform:translateX(-50%)}
+#photo .scan{position:absolute;left:0;right:0;height:140px;background:linear-gradient(180deg,transparent,rgba(79,227,193,.45),transparent);mix-blend-mode:screen}
+#photo .px{position:absolute;inset:0;background-image:linear-gradient(rgba(14,17,22,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(14,17,22,.35) 1px,transparent 1px);background-size:24px 24px;opacity:0}
+.br{position:absolute;width:70px;height:70px;border:6px solid var(--c);z-index:6}
+#brk{position:absolute;inset:0;z-index:6;opacity:0}
+.tag{position:absolute;z-index:8;font-family:'Share Tech Mono';font-size:34px;letter-spacing:.06em;color:var(--bg);background:var(--c);padding:6px 16px;opacity:0;white-space:nowrap}
+.tag.a{background:var(--a)}
+#stamp{position:absolute;left:150px;top:1060px;z-index:9;font-family:'Chakra Petch';font-weight:700;font-size:96px;color:var(--a);border:10px solid var(--a);padding:0 .25em;opacity:0;white-space:nowrap}
+#lens{position:absolute;width:300px;height:300px;border-radius:50%;border:10px solid var(--a);box-shadow:0 0 0 6px var(--bg),inset 0 0 40px rgba(255,176,32,.35);z-index:9;opacity:0}
+#hand{position:absolute;left:560px;top:520px;width:420px;z-index:7;opacity:0}
+#list{position:absolute;left:80px;top:500px;z-index:9;font-family:'Chakra Petch';font-weight:700;font-size:58px;color:var(--fg);opacity:0}
+#list div{display:flex;align-items:center;gap:22px;margin-bottom:34px;opacity:.25}
+#list i{display:inline-block;width:56px;height:56px;border:6px solid var(--c);position:relative}
+#list i.ok:after{content:'';position:absolute;left:12px;top:-6px;width:16px;height:34px;border:solid var(--c);border-width:0 8px 8px 0;transform:rotate(40deg)}
+#search{position:absolute;left:80px;right:80px;top:620px;z-index:9;border:6px solid var(--c);border-radius:60px;padding:24px 40px;font-family:'Share Tech Mono';font-size:44px;color:var(--fg);opacity:0;white-space:nowrap}
+#res{position:absolute;left:80px;right:80px;top:800px;z-index:9;opacity:0}
+#res div{height:70px;border-radius:12px;background:rgba(232,238,242,.08);margin-bottom:20px;border:3px dashed rgba(232,238,242,.25)}
+#copies{position:absolute;inset:0;z-index:4}
+#copies b{position:absolute;width:170px;height:212px;border-radius:10px;background:linear-gradient(160deg,#8f99a3,#3b4550) center/cover;overflow:hidden;opacity:0;border:4px solid var(--c)}
+#copies b img{position:absolute;left:50%;bottom:-4px;height:94%;transform:translateX(-50%)}
+#hud{position:absolute;inset:0;z-index:20;font-family:'Share Tech Mono';font-size:28px;letter-spacing:.08em;color:var(--c)}
+#hud .l{position:absolute;left:70px;top:240px}#hud .r{position:absolute;right:70px;top:240px}
+#hud .rec{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--a);margin-right:10px}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:var(--fg);color:var(--bg);font-family:'Chakra Petch';font-weight:700;font-size:60px;padding:8px 26px 12px;border-radius:6px}
+#sub span{display:inline-block;margin:0 .15em;opacity:.35}#sub span.on{color:#0B7A62}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.08;mix-blend-mode:screen;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="grid"></div>
+<div id="copies"></div>
+<div id="photo"><img src="img/puffer.png"><div class="px"></div><div class="scan"></div></div>
+<div id="brk"><div class="br" style="left:200px;top:520px;border-right:0;border-bottom:0"></div><div class="br" style="left:810px;top:520px;border-left:0;border-bottom:0"></div><div class="br" style="left:200px;top:1250px;border-right:0;border-top:0"></div><div class="br" style="left:810px;top:1250px;border-left:0;border-top:0"></div></div>
+<img id="hand" src="img/hand.png">
+<div id="lens"></div>
+<div id="stamp">MAI SCATTATA</div>
+<div class="tag" id="t1" style="left:120px;top:620px">ORIGINE: ?</div>
+<div class="tag a" id="t2" style="left:120px;top:620px">ORIGINE: IMMAGINE AI</div>
+<div class="tag" id="t3" style="left:120px;top:690px">STRUMENTO: MIDJOURNEY</div>
+<div id="list"><div id="l1"><i></i>LE MANI</div><div id="l2"><i></i>PELLE TROPPO LISCIA</div><div id="l3"><i></i>DETTAGLI CHE NON TORNANO</div></div>
+<div id="search">🔍 <span id="sq"></span></div><div id="res"><div></div><div></div><div></div></div>
+<div id="ov"></div>
+<div id="hud"><div class="l"><span class="rec"></span>VERIFICA IMMAGINE</div><div class="r" id="tc">00:00</div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const C = $('copies'); for (let i = 0; i < 18; i++) C.insertAdjacentHTML('beforeend', `<b style="left:${40 + (i % 5) * 205}px;top:${300 + Math.floor(i / 5) * 250}px"><img src="img/puffer.png"></b>`);
+function buildText() {
+  tx(.05, 'Questa foto', 70, 300, 110, { until: B[1] });
+  tx(wt('ingannato') - .05, 'ha ingannato tantissimi', 70, 400, 56, { cls: 'c', until: B[1] });
+  tx(wt('marzo') - .05, 'Marzo 2023', 70, 300, 110, { until: B[2] });
+  tx(wt('reddit') - .05, 'pubblicata su Reddit', 70, 410, 56, { cls: 'm c', until: B[2] });
+  tx(wt('piumino') - .05, 'piumino bianco · da sfilata', 70, 470, 40, { cls: 'm', until: B[2] });
+  tx(B[2] + .05, 'Analisi', 70, 300, 110, { until: wt('ovunque') - .15 });
+  tx(wt('ovunque') - .1, 'Ovunque in poche ore', 70, 1180, 70, { cls: 'a', until: B[3] });
+  tx(wt('riconoscerla') - .1, 'Come riconoscerla', 70, 300, 92, { until: B[4] });
+  tx(wt('soprattutto') - .1, 'Cerca la fonte', 70, 300, 110, { until: B[5] });
+  tx(wt('nessuna') - .05, 'Nessuna testata seria?', 70, 1100, 60, { cls: 'c', until: B[5] });
+  tx(wt('fermati') - .05, 'Fermati.', 70, 1180, 140, { cls: 'a', until: B[5] });
+}
+const show = (id, on, p = 1) => { const e = $(id); e.style.opacity = on ? p : 0; return e; };
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  // foto
+  const ph = $('photo'); const phOn = k <= 2 || (k === 3 && t < wt('mani') - .2);
+  ph.style.opacity = phOn ? 1 : 0; ph.style.transform = `scale(${lerp(.92, 1, e5(seg(t, 0, .5))) * (k === 2 && t > wt('ovunque') - .2 ? lerp(1, .3, e5(seg(t, wt('ovunque') - .2, wt('ovunque') + .3))) : 1)})`;
+  const sc = ph.querySelector('.scan'); sc.style.top = (k === 2 ? (((t - B[2]) * 700) % 1000) - 140 : -200) + 'px'; ph.querySelector('.px').style.opacity = k === 2 && t > wt('creata') ? .9 : 0;
+  show('brk', k <= 2 && phOn, .9);
+  const sp = show('stamp', k === 0 && t > wt('scattata') - .1); sp.style.transform = `rotate(-8deg) scale(${pop(t, wt('scattata') - .1, .45)})`;
+  show('t1', k === 2 && t < wt('creata') - .1); show('t2', k === 2 && t >= wt('creata') - .1 && t < wt('ovunque') - .2); show('t3', k === 2 && t >= wt('midjourney') - .1 && t < wt('ovunque') - .2);
+  [...C.children].forEach((b, i) => { const a = wt('ovunque') - .1 + i * .04; b.style.opacity = k === 2 && t > a ? 1 : 0; b.style.transform = `scale(${pop(t, a, .35)}) rotate(${(rnd(i) - .5) * 10}deg)`; });
+  // controlli
+  const L = show('list', k === 3 && t > wt('mani') - .3); [['l1', wt('mani')], ['l2', wt('pelle')], ['l3', wt('dettagli')]].forEach(([id, a]) => { const e = $(id); e.style.opacity = t > a - .1 ? 1 : .25; e.firstChild.className = t > a + .25 ? 'ok' : ''; });
+  L.style.top = '1000px';
+  const hd = show('hand', k === 3 && t > wt('mani') - .2); hd.style.left = '320px'; hd.style.top = '380px'; hd.style.width = '440px'; hd.style.transform = `scale(${pop(t, wt('mani') - .2, .5)})`;
+  const ln = show('lens', k === 3 && t > wt('mani')); const lp = seg(t, wt('mani'), B[4]); ln.style.left = lerp(360, 470, Math.sin(lp * 6) * .5 + .5) + 'px'; ln.style.top = lerp(430, 560, lp) + 'px'; ln.style.transform = `scale(${pop(t, wt('mani'), .4)})`;
+  // la fonte
+  const S = show('search', k === 4 && t > wt('cerca') - .3); const q = 'chi l’ha pubblicata per primo?'; $('sq').textContent = q.slice(0, Math.floor(q.length * seg(t, wt('cerca') - .2, wt('fonte') + .6)));
+  const R = show('res', k === 4 && t > wt('se') - .1); [...R.children].forEach((d, i) => { d.style.transform = `scaleX(${e5(seg(t, wt('se') + i * .1, wt('se') + .4 + i * .1))})`; d.style.transformOrigin = '0 50%'; });
+  $('tc').textContent = '00:' + String(Math.floor(t)).padStart(2, '0'); $('hud').style.opacity = k < 5 ? 1 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+const imgs = ['puffer', 'hand'].map(n => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = `img/${n}.png`; }));
+Promise.all([...imgs, ...['700 100px "Chakra Petch"', '40px "Share Tech Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))]).then(() => {
+  buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

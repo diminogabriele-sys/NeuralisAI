@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Un uovo ha battuto Kylie Jenner."},
+ {"from": 1, "to": 2, "text": "Gennaio 2019: un account sconosciuto pubblica la foto di un uovo. Nient'altro."},
+ {"from": 2, "to": 3, "text": "La didascalia? Battiamo insieme il record di like di Kylie Jenner: diciotto milioni."},
+ {"from": 3, "to": 4, "text": "In dieci giorni l'uovo ci riesce, e diventa il post con più like di Instagram."},
+ {"from": 4, "to": 5, "text": "Nessun volto, nessun budget. Solo un'idea semplice… e una sfida a cui tutti volevano partecipare."},
+ {"from": 5, "to": 6, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

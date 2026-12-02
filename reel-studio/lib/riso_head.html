@@ -1,0 +1,33 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 10 · Hashtag</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@600;800&family=DM+Mono:wght@500&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--pk:#FF48B0;--bl:#0078BF;--pa:#F3EFE6;--ye:#FFE800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE6}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;z-index:10;mix-blend-mode:multiply}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1.02;padding:.06em .2em .12em .08em;margin-left:-.08em;font-family:'Rubik Mono One';color:var(--bl)}
+.kt>span{display:inline-block;text-shadow:.05em .035em 0 var(--pk)}
+.kt.p{color:var(--pk)}.kt.p>span{text-shadow:.05em .035em 0 var(--ye)}
+.kt.m{font-family:'DM Mono';font-weight:500;letter-spacing:.06em}.kt.m>span{text-shadow:none}
+#card{position:absolute;left:90px;right:90px;top:760px;z-index:9;opacity:0;mix-blend-mode:multiply}
+#card .in{border:6px solid var(--bl);border-radius:28px;padding:34px 36px;background:rgba(255,255,255,.35)}
+#card .hd{display:flex;align-items:center;gap:22px;margin-bottom:22px;font-family:'Rubik';font-weight:800;font-size:38px;color:var(--bl)}
+#card .av{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,var(--pk) 38%,transparent 40%) 0 0/12px 12px}
+#card .hd small{display:block;font-family:'DM Mono';font-weight:500;font-size:26px;opacity:.8}
+#card .tw{font-family:'DM Mono';font-weight:500;font-size:44px;line-height:1.3;color:#1d1d2b;min-height:4em}
+#card .tw b{color:var(--pk);font-weight:500}
+#card .cur{display:inline-block;width:.5em;height:1em;vertical-align:-.15em;background:var(--bl)}
+#hud{position:absolute;inset:0;z-index:20;font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.08em;color:var(--bl);mix-blend-mode:multiply}
+#hud .l{position:absolute;left:70px;top:240px}#hud .r{position:absolute;right:70px;top:240px}
+#hud .rule{position:absolute;left:70px;right:70px;top:290px;height:4px;background:repeating-linear-gradient(90deg,var(--pk) 0 14px,transparent 14px 22px)}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#0078BF;color:#fff;font-family:'Rubik';font-weight:800;font-size:62px;padding:10px 28px 16px;border-radius:14px;box-shadow:8px 6px 0 #FF48B0}
+#sub span{display:inline-block;margin:0 .16em;opacity:.4}#sub span.on{color:#FFE800}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div id="hud"><div class="l">#STORIA · EP.10</div><div class="r" id="yr">2007</div><div class="rule"></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>

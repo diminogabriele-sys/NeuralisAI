@@ -1,0 +1,89 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.592
+  ],
+  [
+   2,
+   12.261
+  ],
+  [
+   3,
+   17.321
+  ],
+  [
+   4,
+   20.977
+  ],
+  [
+   5,
+   27.175
+  ],
+  [
+   6,
+   32.876
+  ],
+  [
+   7,
+   40.734
+  ]
+ ],
+ "duration": 40.734,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 4.34,
+   "text": "Il primo SMS della storia aveva solo due parole."
+  },
+  {
+   "t": 4.642,
+   "file": "vo\\clip_01.wav",
+   "dur": 7.42,
+   "text": "\u00c8 il 3 dicembre 1992. Neil Papworth, un ingegnere di ventidue anni, scrive da un computer."
+  },
+  {
+   "t": 12.311,
+   "file": "vo\\clip_02.wav",
+   "dur": 4.81,
+   "text": "Destinatario: il telefono di Richard Jarvis, un dirigente di Vodafone."
+  },
+  {
+   "t": 17.371,
+   "file": "vo\\clip_03.wav",
+   "dur": 3.41,
+   "text": "Il messaggio? Merry Christmas. Buon Natale."
+  },
+  {
+   "t": 21.027,
+   "file": "vo\\clip_04.wav",
+   "dur": 5.95,
+   "text": "Jarvis non poteva nemmeno rispondere: il suo telefono non sapeva ancora scrivere messaggi."
+  },
+  {
+   "t": 27.225,
+   "file": "vo\\clip_05.wav",
+   "dur": 5.45,
+   "text": "Oggi ne mandiamo miliardi ogni giorno. E tutto \u00e8 partito da due parole."
+  },
+  {
+   "t": 32.926,
+   "file": "vo\\clip_06.wav",
+   "dur": 7.61,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  4.59,
+  12.26,
+  17.32,
+  20.98,
+  27.18,
+  32.88
+ ]
+}

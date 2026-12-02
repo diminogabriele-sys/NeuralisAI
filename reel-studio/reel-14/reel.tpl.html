@@ -1,0 +1,84 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 14 · Cinque lettere</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F25C3B}
+#bgA,#bgB{position:absolute;inset:0}
+#st{position:absolute;inset:0;perspective:1600px}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:.95;padding:.06em .14em .1em .08em;margin-left:-.08em;color:var(--fg,#1E1E24);font-family:'Syne';font-weight:800;letter-spacing:-.02em}
+.kt>span{display:inline-block}
+.kt.m{font-family:'Space Mono';font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.row{position:absolute;display:flex;gap:14px;transform-style:preserve-3d}
+.tl{position:relative;transform-style:preserve-3d}
+.tl>b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne';font-weight:800;backface-visibility:hidden;border-radius:10px}
+.tl>b.f{background:#FFF8EC;border:6px solid #1E1E24;color:#1E1E24}
+.tl>b.k{transform:rotateX(180deg);color:#1E1E24;border:6px solid #1E1E24}
+.mini{position:absolute;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mini i{display:block;width:22px;height:22px;border-radius:4px}
+#hud{position:absolute;inset:0;z-index:20;font-family:'Space Mono';font-weight:700;font-size:28px;color:var(--fg,#1E1E24)}
+#hud .l{position:absolute;left:70px;top:240px}#hud .r{position:absolute;right:70px;top:240px}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#1E1E24;color:#FFF8EC;font-family:'Syne';font-weight:800;font-size:50px;padding:10px 24px 16px;border-radius:14px}
+#sub span{display:inline-block;margin:0 .16em;opacity:.35}#sub span.on{color:#FFD23F}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="bgA"></div><div id="bgB"></div>
+<div id="st"></div>
+<div id="ov"></div>
+<div id="hud"><div class="l" id="ch">01 / 05</div><div class="r">5 LETTERE</div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const BG = ['#F25C3B', '#8E7CF5', '#1E1E24', '#F2B134', '#2E8B6E'], FG = ['#1E1E24', '#1E1E24', '#FFF8EC', '#1E1E24', '#FFF8EC'];
+const HIT = '#FFD23F', NEAR = '#7FD1C4', MISS = '#B9B4AA';
+const ST = $('st'), ROWS = [];
+// riga di tessere: lettere che compaiono a tl e si girano a tf con il colore della tessera
+function row(a, z, word, x, y, s, tl, tf, cols, step = .09) { const d = document.createElement('div'); d.className = 'row'; d.style.left = x + 'px'; d.style.top = y + 'px'; ST.appendChild(d);
+  [...word].forEach((ch, i) => { const t = document.createElement('div'); t.className = 'tl'; t.style.width = t.style.height = s + 'px'; t.innerHTML = `<b class="f" style="font-size:${s * .56}px">${ch}</b><b class="k" style="font-size:${s * .56}px;background:${cols[i % cols.length]}">${ch}</b>`; d.appendChild(t); });
+  ROWS.push({ d, a, z, tl, tf, step, n: word.length }); }
+function rowsRender(t) { ROWS.forEach(r => { const on = t >= r.a && t < r.z; r.d.style.opacity = on ? 1 : 0; if (!on) return;
+  [...r.d.children].forEach((c, i) => { const tli = r.tl + i * .07, tfi = r.tf + i * r.step; const shown = t >= tli; c.firstChild.textContent = shown ? c.lastChild.textContent : '';
+    const s = shown ? 1 + .12 * Math.max(0, 1 - (t - tli) / .12) : 1; const fl = eio(seg(t, tfi, tfi + .35)) * 180; c.style.transform = `scale(${s}) rotateX(${fl}deg)`; }); }); }
+const MINI = [];
+function mini(a, z, x, y, sd) { const d = document.createElement('div'); d.className = 'mini'; d.style.left = x + 'px'; d.style.top = y + 'px'; const rows = 3 + Math.floor(rnd(sd) * 3);
+  let h = ''; for (let r = 0; r < rows; r++) for (let c = 0; c < 5; c++) { const v = r === rows - 1 ? HIT : [MISS, NEAR, HIT, MISS][Math.floor(rnd(sd * 7 + r * 5 + c) * 4)]; h += `<i style="background:${v}"></i>`; } d.innerHTML = h; ST.appendChild(d); MINI.push({ d, a, z }); }
+function build() {
+  row(.2, B[1], 'GIOCO', 145, 640, 150, .3, wt('lettere') - .1, [HIT, NEAR, MISS, HIT, HIT]);
+  row(B[1], B[2], 'AMORE', 145, 700, 150, wt('compagna') - .4, wt('appassionata'), [HIT]);
+  for (let r = 0; r < 6; r++) row(B[2] + .2, B[3], ['SOCIO', 'PANCA', 'TRENO', 'NUOVO', 'PARCO', 'FESTA'][r], 260, 520 + r * 112, 98, B[2] + .3 + r * .12, wt('sei') + r * .32, r === 5 ? [HIT] : [[MISS, NEAR, MISS, MISS, HIT], [NEAR, MISS, HIT, MISS, MISS], [MISS, HIT, NEAR, NEAR, MISS], [HIT, MISS, HIT, NEAR, MISS], [HIT, HIT, MISS, HIT, NEAR]][r], .05);
+  for (let i = 0; i < 20; i++) mini(wt('centinaia') - .1 + i * .05, B[4], 70 + (i % 5) * 190, 560 + Math.floor(i / 5) * 175, i + 3);
+  row(wt('sette') - .1, wt('gratis') - .1, '0000000', 70, 760, 118, wt('sette') - .1, wt('zeri'), [HIT], .05);
+  row(wt('gratis') - .15, B[5], 'GRATIS', 100, 760, 135, wt('gratis') - .15, wt('gratis') + .25, [HIT, HIT, HIT, HIT, HIT, HIT], .06);
+}
+function buildText() {
+  tx(.05, 'Un gioco', 70, 320, 130, { until: B[1] });
+  tx(wt('cinque') - .05, '5 lettere', 70, 475, 90, { cls: 'm', until: B[1] });
+  tx(wt('comprato') - .05, 'comprato dal', 70, 900, 84, { until: B[1] });
+  tx(wt('new') - .05, 'New York Times', 70, 1000, 100, { until: B[1] });
+  tx(wt('josh') - .05, 'Josh Wardle', 70, 320, 140, { until: B[2] });
+  tx(wt('compagna') - .1, 'per la sua compagna', 70, 900, 80, { until: B[2] });
+  tx(wt('giochi') - .05, 'amante dei giochi di parole', 70, 1010, 50, { cls: 'm', until: B[2] });
+  tx(wt('ottobre') - .05, 'Ottobre 2021', 70, 300, 120, { until: B[3] });
+  tx(wt('parola') - .05, '1 parola al giorno · 6 tentativi', 70, 430, 40, { cls: 'm', until: B[3] });
+  tx(wt('niente') - .05, 'Niente pubblicità', 70, 1220, 76, { until: B[3] });
+  tx(wt('novembre') - .05, 'Novembre', 70, 300, 120, { until: wt('due') - .1 });
+  tx(wt('novanta') - .1, '90', 70, 560, 420, { until: wt('due') - .1 });
+  tx(wt('novanta') + .2, 'giocatori', 70, 1000, 90, { cls: 'm', until: wt('due') - .1 });
+  tx(wt('due') - .05, 'Due mesi dopo', 70, 300, 110, { until: B[4] });
+  tx(wt('centinaia') - .05, 'centinaia di migliaia', 70, 1290 - 90, 64, { cls: 'm', until: B[4] });
+  tx(wt('fine') - .05, 'Gennaio 2022', 70, 300, 120, { until: B[5] });
+  tx(wt('compra') - .05, 'Il NYT lo compra', 70, 450, 92, { until: B[5] });
+  tx(wt('cifra') - .05, 'una cifra a', 70, 640, 60, { cls: 'm', until: wt('gratis') - .1 });
+  tx(wt('resta') - .1, 'e resta', 70, 640, 80, { until: B[5] });
+}
+window.renderAt = function (t) { const k = Math.min(scn(t), 4), f = Math.round(t * 30);
+  $('bgA').style.background = BG[Math.max(0, k - 1)]; const b2 = $('bgB'); b2.style.background = BG[k]; b2.style.clipPath = `inset(0 0 ${k === 0 ? 0 : (1 - e5(seg(t, B[k], B[k] + .45))) * 100}% 0)`;
+  document.documentElement.style.setProperty('--fg', FG[k]); $('ch').textContent = `0${k + 1} / 05`; $('hud').style.opacity = scn(t) < 5 ? 1 : 0;
+  rowsRender(t); MINI.forEach((m, i) => { const on = t >= m.a && t < m.z; m.d.style.opacity = on ? 1 : 0; m.d.style.transform = `scale(${pop(t, m.a, .4)}) rotate(${(rnd(i) - .5) * 8}deg)`; });
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['800 100px "Syne"', '700 40px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  build(); buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

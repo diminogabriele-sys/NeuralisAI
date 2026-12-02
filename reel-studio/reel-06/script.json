@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Blu e nero, o bianco e oro? Nel 2015 un vestito ha diviso internet."},
+ {"from": 1, "to": 2, "text": "Una foto su Tumblr, e milioni di persone a litigare: chi giurava blu, chi giurava oro."},
+ {"from": 2, "to": 3, "text": "Il vestito vero era blu e nero. E allora perché tanti lo vedevano bianco e oro?"},
+ {"from": 3, "to": 4, "text": "Il cervello prova a togliere il colore della luce. Se pensa che il vestito sia in ombra, toglie il blu: e vedi bianco e oro."},
+ {"from": 4, "to": 5, "text": "Se invece immagina una luce calda, toglie il giallo: e vedi blu e nero. Stessa foto, due cervelli."},
+ {"from": 5, "to": 6, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Perché su internet il gatto è il re dei meme?"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Nel 1984 Charlie Schmidt filma il suo gatto Fatso che suona una tastiera. Nel 2007 lo carica su YouTube."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Diventa Keyboard Cat: il gatto che chiude in musica i video imbarazzanti."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Nel 2012, su Reddit, compaiono le foto di Tardar Sauce. Per tutti, Grumpy Cat."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Facce buffe, nessuna parola: un gatto lo capiscono tutti, in ogni lingua."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

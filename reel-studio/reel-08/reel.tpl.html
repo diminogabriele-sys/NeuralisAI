@@ -1,0 +1,122 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 08 · Prime emoji</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@500;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1B1F3B}
+#px{position:absolute;left:0;top:0;width:1080px;height:1920px;image-rendering:pixelated}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1;padding:.06em .14em .1em .08em;margin-left:-.08em;font-family:'Silkscreen';font-weight:700;letter-spacing:.02em}
+.kt>span{display:inline-block;background:#0E0E14;color:#F4E9CD;padding:.12em .28em .16em;box-shadow:.12em .12em 0 #E2483D}
+.kt.y>span{background:#F7C548;color:#0E0E14;box-shadow:.12em .12em 0 #0E0E14}
+.kt.c>span{background:#F4E9CD;color:#0E0E14;box-shadow:.12em .12em 0 #0E0E14}
+.kt.s>span{font-family:'Pixelify Sans';font-weight:700;letter-spacing:0}
+#cnt{position:absolute;left:0;right:0;top:560px;text-align:center;z-index:11;opacity:0}
+#cnt span{display:inline-block;font-family:'Silkscreen';font-weight:700;font-size:330px;line-height:1;background:#0E0E14;color:#F7C548;padding:20px 50px 40px;box-shadow:24px 24px 0 #E2483D}
+#hud{position:absolute;inset:0;z-index:20;font-family:'Silkscreen';font-size:30px;color:#F4E9CD}
+#hud div{position:absolute;top:236px;background:#0E0E14;padding:6px 14px}
+#hud .l{left:60px}#hud .r{right:60px}
+#hud .bar{top:290px;left:60px;padding:6px;display:flex;gap:6px}#hud .bar i{display:block;width:34px;height:16px;background:#3A2E5C}#hud .bar i.on{background:#F7C548}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#0E0E14;color:#F4E9CD;font-family:'Pixelify Sans';font-weight:700;font-size:64px;padding:10px 26px 16px;box-shadow:10px 10px 0 #E2483D}
+#sub span{display:inline-block;margin:0 .18em;opacity:.35}#sub span.on{color:#F7C548}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.035;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="px" width="135" height="240"></canvas>
+<div id="ov"></div>
+<div id="cnt"><span id="cntv">0</span></div>
+<div id="hud"><div class="l">EMOJI.EXE</div><div class="r" id="yr">1999</div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const W = 135, H = 240, g = $('px').getContext('2d');
+const P = { K: '#0E0E14', N: '#1B1F3B', U: '#3A2E5C', C: '#F4E9CD', Y: '#F7C548', O: '#E8892B', R: '#E2483D', P: '#F59AB0', W: '#FFFFFF', S: '#9FB3C8', B: '#4A7FD6', G: '#7BD389', T: '#2B8C83', L: '#E9E4D8', D: '#8A5A3B', M: '#6B4A8F' };
+const ICON = {
+  sun: ['....Y..Y....', 'Y..........Y', '...YYYYYY...', '..YYYYYYYY..', '.YYYYYYYYYO.', '.YYYYYYYYYO.', '.YYYYYYYYYO.', '.YYYYYYYYOO.', '..YYYYYYOO..', '...OOOOOO...', 'Y..........Y', '....Y..Y....'],
+  cloud: ['............', '............', '....WWW.....', '...WWWWW.WW.', '..WWWWWWWWWW', '.WWWWWWWWWWW', 'WWWWWWWWWWWW', 'WWWWWWWWWWWW', 'SWWWWWWWWWWS', '.SSSSSSSSSS.', '............', '............'],
+  heart: ['............', '..RRR..RRR..', '.RPPRRRRRRR.', '.RPRRRRRRRR.', '.RRRRRRRRRR.', '.RRRRRRRRRR.', '..RRRRRRRR..', '...RRRRRR...', '....RRRR....', '.....RR.....', '............', '............'],
+  smile: ['...YYYYYY...', '..YYYYYYYY..', '.YYYYYYYYYY.', 'YYYKYYYYKYYY', 'YYYKYYYYKYYY', 'YYYYYYYYYYYY', 'YYYYYYYYYYYY', 'YYKYYYYYYKYY', 'YYYKKKKKKYYY', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...'],
+  umb: ['.....KK.....', '...BBBBBB...', '.BBBBBBBBBB.', 'BBBBBBBBBBBB', 'BBBBBBBBBBBB', 'B..B..B..B.B', '.....K......', '.....K......', '.....K......', '.....K......', '..K..K......', '...KK.......'],
+  note: ['......KKKK..', '......KKKKK.', '......K..KK.', '......K...K.', '......K.....', '......K.....', '......K.....', '...KKKK.....', '..KKKKK.....', '..KKKKK.....', '...KKK......', '............'],
+  star: ['.....YY.....', '.....YY.....', '....YYYY....', 'YYYYYYYYYYYY', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '..YYYYYYYY..', '..YYY..YYY..', '.YYY....YYY.', '.YY......YY.', '............'],
+  bolt: ['.......OO...', '......OOO...', '.....OOO....', '....OOO.....', '...OOOOOOO..', '..OOOOOOO...', '.....OOO....', '....OOO.....', '...OOO......', '...OO.......', '..O.........', '............'],
+};
+const KEYS = Object.keys(ICON);
+const rect = (x, y, w, h, c) => { g.fillStyle = P[c] || c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+function icon(n, x, y, s = 1, rev = 1, tint = null) { const m = ICON[n]; let k = 0; const tot = 144 * rev;
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++, k++) { if (k >= tot) return; const ch = m[r][c]; if (ch === '.') continue; rect(x + c * s, y + r * s, s, s, tint || ch); } }
+function dither(y0, y1, c1, c2) { // banda a scacchi tra due colori
+  for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) rect(x, y, 1, 1, (x + y) % 2 ? c1 : c2); }
+let cntOn = false;
+
+// ---------- scene ----------
+function s0(t) { rect(0, 0, W, H, 'N');
+  for (let i = 0; i < 176; i++) { const ti = .15 + i / 175 * 2.85; if (t < ti) break; const c = i % 11, r = Math.floor(i / 11);
+    const bob = t > wt('centosettantasei') ? Math.round(Math.sin((t - ti) * 6 + i * .5) * .6) : 0;
+    icon(KEYS[Math.floor(rnd(i + 3) * KEYS.length)], 1 + c * 12, 42 + r * 12 + bob, 1, Math.min(1, (t - ti) / .12)); }
+  const n = Math.min(176, Math.max(0, Math.floor((t - .15) / 2.85 * 175) + 1)); $('cntv').textContent = n; cntOn = t > wt('emoji') - .1;
+  const p = pop(t, wt('centosettantasei') - .05, .5); $('cnt').style.transform = `scale(${t < wt('centosettantasei') - .05 ? .9 : .9 + p * .1})`;
+  $('cntv').style.color = t >= wt('centosettantasei') - .05 ? '#F7C548' : '#F4E9CD'; }
+function s1(t) { // Giappone, tramonto in pixel
+  const bands = ['U', 'M', 'R', 'O', 'Y']; for (let i = 0; i < 5; i++) { rect(0, i * 32, W, 32, bands[i]); if (i < 4) dither(i * 32 + 29, i * 32 + 32, bands[i], bands[i + 1]); }
+  const sy = Math.round(lerp(150, 62, eo(seg(t, B[1], wt('1999'))))); for (let y = -22; y <= 22; y++) { const hw = Math.round(Math.sqrt(22 * 22 - y * y)); rect(67 - hw, sy + y, hw * 2, 1, 'R'); }
+  for (let x = 0; x < W; x++) { const d = Math.abs(x - 67), h = Math.max(0, 70 - d * 1.05); rect(x, 160 - h, 1, h + 2, 'U'); if (h > 52) rect(x, 160 - h, 1, Math.min(8, h - 52 + 2), d % 3 === 0 ? 'S' : 'W'); }
+  rect(0, 160, W, 80, 'K'); for (let i = 0; i < 18; i++) rect(4 + i * 7.5, 168 + (i % 3) * 7, 4, 2, 'U');
+  if (t >= wt('telefonini') - .1) { const p = e5(seg(t, wt('telefonini') - .1, wt('telefonini') + .35)); const y = Math.round(lerp(240, 92, p)); const x = 46;
+    rect(x - 2, y - 2, 46, 80, 'K'); rect(x, y, 42, 76, 'S'); rect(x + 2, y + 2, 38, 34, 'K'); rect(x + 4, y + 4, 34, 30, 'G'); for (let xx = x + 4; xx < x + 38; xx++) rect(xx, y + 4 + (xx % 2), 1, 1, 'T');
+    if (Math.floor(t * 3) % 2 === 0 || t > wt('docomo')) icon('heart', x + 11, y + 13, 1); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) rect(x + 6 + c * 11, y + 40 + r * 8, 8, 5, 'C');
+    rect(x + 30, y - 12, 3, 12, 'K'); } }
+function s2(t) { rect(0, 0, W, H, 'K'); const cs = 8, x0 = 20, y0 = 52; const m = ICON.smile; const a = wt('griglia') - .1, b = wt('dodici', 1) + .35;
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++) { const k = r * 12 + c; const lineT = wt('ogni') + (r + c) * .025; if (t < lineT) continue;
+    rect(x0 + c * cs, y0 + r * cs, cs - 1, cs - 1, 'U'); const ft = lerp(a, b, k / 143); const ch = m[r][c]; if (t >= ft && ch !== '.') rect(x0 + c * cs, y0 + r * cs, cs - 1, cs - 1, ch);
+    if (t >= ft && t < ft + .08) rect(x0 + c * cs, y0 + r * cs, cs - 1, cs - 1, 'W'); }
+  const dt = wt('dodici'); if (t >= dt) { const p = e5(seg(t, dt, dt + .4)); rect(x0, y0 - 4, 95 * p, 2, 'Y'); }
+  const d2 = wt('dodici', 1); if (t >= d2) { const p = e5(seg(t, d2, d2 + .4)); rect(x0 - 4, y0, 2, 95 * p, 'Y'); } }
+function s3(t) { const ws = [wt('sole'), wt('nuvola'), wt('cuore')], bgs = ['B', 'T', 'P'], ic = ['sun', 'cloud', 'heart']; const ta = wt('tanto'), tp = wt('pochissimo');
+  let k = 0; for (let i = 0; i < 3; i++) if (t >= ws[i] - .08) k = i;
+  if (t < ta) { rect(0, 0, W, H, bgs[k]); const p = pop(t, ws[k] - .08, .4); const s = Math.max(1, Math.round(8 * cl(p, 0, 1.15))); icon(ic[k], Math.round(67 - 6 * s), Math.round(104 - 6 * s), s); return; }
+  rect(0, 0, W, H, 'N'); const p = e5(seg(t, ta, ta + .5)), q = e5(seg(t, tp, tp + .5)); const s = Math.max(1, Math.round(lerp(3, 1, q)));
+  const gap = Math.round(lerp(4, 3, q)); const tw = 3 * 12 * s + 2 * gap; for (let i = 0; i < 3; i++) icon(ic[i], Math.round(67 - tw / 2 + i * (12 * s + gap)), Math.round(100 - 6 * s), s);
+  if (t > tp + .4) { const bx = Math.round(67 - tw / 2) - 2, by = 100 - 6 * s - 2; const bl = Math.floor(t * 4) % 2 ? 'Y' : 'R'; rect(bx, by, tw + 4, 1, bl); rect(bx, by + 12 * s + 3, tw + 4, 1, bl); rect(bx, by, 1, 12 * s + 4, bl); rect(bx + tw + 3, by, 1, 12 * s + 4, bl); } }
+function s4(t) { rect(0, 0, W, H, 'L'); dither(150, 154, 'L', 'D'); rect(0, 154, W, 86, 'D'); for (let i = 0; i < 9; i++) rect(0, 160 + i * 9, W, 1, '#734a30');
+  const sp = seg(t, B[4], B[4] + .6); for (let y = 0; y < 150; y++) { const hw = Math.round((10 + y * .28) * sp); for (let x = 67 - hw; x < 67 + hw; x++) if ((x + y) % 2) rect(x, y, 1, 1, '#F7EFD9'); }
+  const fx = 27, fy = 66, fw = 81, fh = 64; const fp = e5(seg(t, wt('2016') - .2, wt('2016') + .35)); const fyy = Math.round(lerp(-90, fy, fp));
+  rect(fx - 4, fyy - 4, fw + 8, fh + 8, 'O'); rect(fx - 3, fyy - 3, fw + 6, fh + 6, 'Y'); rect(fx, fyy, fw, fh, 'K');
+  for (let i = 0; i < 24; i++) { const c = i % 6, r = Math.floor(i / 6); icon(KEYS[Math.floor(rnd(i + 3) * KEYS.length)], fx + 1.5 + c * 13, fyy + 3 + r * 15, 1); }
+  rect(fx + fw / 2 - 8, fyy + fh + 8, 16, 3, 'C'); // targhetta
+  for (let v = 0; v < 2; v++) { const vx = Math.round(v ? lerp(120, 82, seg(t, B[4], B[5])) : lerp(-10, 30, seg(t, B[4], B[5]))); const bob = Math.floor(t * 4 + v) % 2; const vy = 170 + bob;
+    rect(vx, vy - 26, 8, 8, v ? 'D' : 'K'); rect(vx - 1, vy - 18, 10, 14, v ? 'B' : 'R'); rect(vx, vy - 4, 3, 10, 'K'); rect(vx + 5, vy - 4, 3, 10, 'K'); } }
+// dissolvenza a blocchi tra le scene
+function wipe(t) { for (let k = 1; k <= 4; k++) { const d = t - B[k]; if (d < 0 || d > .3) continue; const prev = ['N', 'U', 'K', 'N'][k - 1];
+  for (let i = 0; i < 15 * 24; i++) { if (rnd(i * 1.7 + k) < d / .3) continue; rect((i % 15) * 9, Math.floor(i / 15) * 10, 9, 10, prev); } } }
+
+// ---------- testi ----------
+function buildText() {
+  tx(.05, 'LE PRIME EMOJI', 70, 240, 76, { until: B[1] });
+  tx(wt('giappone'), 'GIAPPONE', 70, 330, 110, { until: B[2] });
+  tx(wt('1999') - .1, '1999', 70, 470, 150, { until: B[2], cls: 'y' });
+  tx(wt('shigetaka'), 'SHIGETAKA KURITA', 70, 650, 60, { until: wt('telefonini') - .1, cls: 'c' });
+  tx(wt('docomo') - .1, 'NTT DOCOMO', 70, 650, 60, { until: B[2], cls: 'c' });
+  tx(wt('griglia') - .1, 'UNA GRIGLIA', 70, 320, 76, { until: B[3] });
+  tx(wt('dodici'), '12', 300, 1196, 120, { until: B[3], cls: 'y', fit: false });
+  tx(wt('dodici', 1), '× 12', 520, 1196, 120, { until: B[3], cls: 'y', fit: false });
+  tx(wt('sole') - .08, 'SOLE', 70, 300, 120, { until: wt('nuvola') - .08 });
+  tx(wt('nuvola') - .08, 'NUVOLA', 70, 300, 120, { until: wt('cuore') - .08 });
+  tx(wt('cuore') - .08, 'CUORE', 70, 300, 120, { until: wt('tanto') });
+  tx(wt('tanto'), 'TANTO SIGNIFICATO', 70, 330, 70, { until: B[4] });
+  tx(wt('pochissimo'), 'POCHISSIMO SPAZIO', 70, 1130, 70, { until: B[4], cls: 'y' });
+  tx(wt('2016') - .1, '2016', 70, 290, 120, { until: B[5], cls: 'y' });
+  tx(wt('moma') - .05, 'MOMA · NEW YORK', 70, 440, 64, { until: B[5], cls: 'c' });
+  tx(wt('pixel', 1) - .05, 'DA PIXEL', 70, 1110, 80, { until: B[5] });
+  tx(wt('opera') - .05, "A OPERA D'ARTE", 70, 1215, 80, { until: B[5], cls: 'y' });
+}
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  [s0, s1, s2, s3, s4][Math.min(k, 4)](t); if (k < 5) wipe(t);
+  $('cnt').style.opacity = k === 0 && cntOn ? 1 : 0;
+  $('yr').textContent = t < B[4] ? '1999' : '2016'; 
+  $('hud').style.opacity = k > 0 && k < 5 ? 1 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['700 100px "Silkscreen"', '700 60px "Pixelify Sans"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

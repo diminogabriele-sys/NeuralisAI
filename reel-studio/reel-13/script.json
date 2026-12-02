@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Più cerchi di nascondere qualcosa online, più la gente la vuole vedere."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "2003. Un fotografo pubblica migliaia di foto della costa della California, per studiare l'erosione."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "In una si vede la villa di Barbra Streisand. Lei fa causa per cinquanta milioni di dollari."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Prima della causa, quella foto era stata scaricata pochissime volte. Dopo, finisce su tutti i giornali."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Nel 2005 Mike Masnick gli dà un nome: effetto Streisand."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

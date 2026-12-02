@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Il pulsante Mi piace doveva chiamarsi in un altro modo."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Nel 2007, a Facebook, ci lavorano con un nome provvisorio: il pulsante Awesome. Fantastico."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Si provano una stella, un più… alla fine vince il pollice in su."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Febbraio 2009: il Mi piace arriva su Facebook. E cambia il modo in cui misuriamo tutto."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Un clic che costa zero fatica. Ed è proprio per questo che funziona così bene."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

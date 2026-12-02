@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Trenta secondi di video hanno portato una canzone al numero uno."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Febbraio 2013: esplode l'Harlem Shake. Una persona balla da sola, poi lo stacco, e impazziscono tutti."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Migliaia di persone girano la loro versione: in ufficio, in palestra, a scuola."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Proprio quel mese, Billboard inizia a contare anche le visualizzazioni di YouTube."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "E la canzone di Baauer debutta direttamente al primo posto della classifica americana."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

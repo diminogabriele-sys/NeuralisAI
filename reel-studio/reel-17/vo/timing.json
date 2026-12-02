@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.711
+  ],
+  [
+   2,
+   12.56
+  ],
+  [
+   3,
+   17.387
+  ],
+  [
+   4,
+   25.172
+  ],
+  [
+   5,
+   31.895
+  ],
+  [
+   6,
+   39.056
+  ]
+ ],
+ "duration": 39.056,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 5.46,
+   "text": "Quanti amici puoi avere davvero? Secondo la scienza, circa centocinquanta."
+  },
+  {
+   "t": 5.761,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.6,
+   "text": "Negli anni Novanta l'antropologo Robin Dunbar confronta il cervello dei primati con la grandezza dei loro gruppi."
+  },
+  {
+   "t": 12.61,
+   "file": "vo\\clip_02.wav",
+   "dur": 4.58,
+   "text": "Per gli esseri umani, il calcolo d\u00e0 circa centocinquanta relazioni stabili."
+  },
+  {
+   "t": 17.437,
+   "file": "vo\\clip_03.wav",
+   "dur": 7.54,
+   "text": "E sono a cerchi: cinque persone intime, quindici amici stretti, cinquanta buoni amici, centocinquanta con cui hai un legame."
+  },
+  {
+   "t": 25.222,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.47,
+   "text": "Il numero \u00e8 discusso, ma l'idea resta: le relazioni costano tempo. Scegli bene dove metterlo."
+  },
+  {
+   "t": 31.945,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.91,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  5.71,
+  12.56,
+  17.39,
+  25.17,
+  31.89
+ ]
+}

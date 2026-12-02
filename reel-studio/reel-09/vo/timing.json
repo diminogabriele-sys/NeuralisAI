@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   2.658
+  ],
+  [
+   2,
+   9.657
+  ],
+  [
+   3,
+   15.865
+  ],
+  [
+   4,
+   21.447
+  ],
+  [
+   5,
+   28.437
+  ],
+  [
+   6,
+   35.054
+  ]
+ ],
+ "duration": 35.054,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 2.41,
+   "text": "Un uovo ha battuto Kylie Jenner."
+  },
+  {
+   "t": 2.708,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.75,
+   "text": "Gennaio 2019: un account sconosciuto pubblica la foto di un uovo. Nient'altro."
+  },
+  {
+   "t": 9.707,
+   "file": "vo\\clip_02.wav",
+   "dur": 5.96,
+   "text": "La didascalia? Battiamo insieme il record di like di Kylie Jenner: diciotto milioni."
+  },
+  {
+   "t": 15.915,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.33,
+   "text": "In dieci giorni l'uovo ci riesce, e diventa il post con pi\u00f9 like di Instagram."
+  },
+  {
+   "t": 21.497,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.74,
+   "text": "Nessun volto, nessun budget. Solo un'idea semplice\u2026 e una sfida a cui tutti volevano partecipare."
+  },
+  {
+   "t": 28.487,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.37,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  2.66,
+  9.66,
+  15.87,
+  21.45,
+  28.44
+ ]
+}

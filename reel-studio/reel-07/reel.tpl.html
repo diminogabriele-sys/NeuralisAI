@@ -1,0 +1,112 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 07 · Primo selfie</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Anton&family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=La+Belle+Aurore&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--pa:#ECE4D3;--ve:#D9472B;--te:#2F6E73;--ink:#1E1B17;--wh:#FBF8F1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--pa)}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+.pc{position:absolute;transform-origin:50% 50%;opacity:0}
+.st img{width:100%;display:block;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 8px rgba(40,25,10,.28))}
+.torn{background:var(--wh);filter:drop-shadow(8px 12px 8px rgba(40,25,10,.25))}
+.tape{font-family:'Courier Prime';font-weight:700;letter-spacing:.06em;color:var(--ink);background:#F6EFD9;padding:.25em .6em .3em;box-shadow:4px 6px 8px rgba(40,25,10,.25);white-space:nowrap}
+.tape.r{background:var(--ve);color:#fff}
+.stamp{font-family:'Anton';color:var(--ve);border:10px solid var(--ve);padding:.05em .3em .1em;letter-spacing:.02em;white-space:nowrap;mix-blend-mode:multiply}
+.rl{display:flex;gap:10px}.rl span{display:inline-block;padding:.02em .14em .08em;box-shadow:6px 8px 8px rgba(40,25,10,.25);line-height:1}
+.big{font-family:'DM Serif Display';color:var(--ink);line-height:.95;white-space:nowrap}
+.anton{font-family:'Anton';color:var(--ink);line-height:1;white-space:nowrap;letter-spacing:.01em}
+#card{position:absolute;left:150px;top:500px;width:780px;height:560px;opacity:0;transform-origin:50% 50%}
+#card .f,#card .b{position:absolute;inset:0;background:#F4EBD6;filter:drop-shadow(10px 14px 10px rgba(40,25,10,.3))}
+#card .f img{position:absolute;left:50%;top:30px;height:500px;transform:translateX(-50%)}
+#card .b{padding:70px 60px;font-family:'La Belle Aurore';font-size:74px;line-height:1.25;color:#3a2a1a}
+#arrow{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#F6EFD9;color:#1E1B17;font-family:'Courier Prime';font-weight:700;font-size:58px;padding:12px 26px 16px;box-shadow:6px 8px 10px rgba(40,25,10,.3);transform:rotate(-1deg)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{background:#D9472B;color:#fff}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.13;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+</style></head><body>
+<div id="st"></div>
+<div id="flash"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const ST = $('st'), PCS = [];
+// bordo strappato deterministico
+function tornPath(w, h, sd, j = 10) { const p = []; const n = (a, b) => Math.max(3, Math.round((b) / 26));
+  const ed = (x0, y0, x1, y1, k) => { const m = n(0, Math.hypot(x1 - x0, y1 - y0)); for (let i = 0; i < m; i++) { const u = i / m; const r = (rnd(sd * 13 + k * 101 + i) - .5) * j; p.push([x0 + (x1 - x0) * u + (y1 === y0 ? 0 : r), y0 + (y1 - y0) * u + (y1 === y0 ? r : 0)]); } };
+  ed(0, 0, w, 0, 1); ed(w, 0, w, h, 2); ed(w, h, 0, h, 3); ed(0, h, 0, 0, 4); return 'polygon(' + p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',') + ')'; }
+// pezzo di collage: entra al tempo a, esce a z
+function pc(a, z, html, x, y, o = {}) { const d = document.createElement('div'); d.className = 'pc ' + (o.cls || ''); d.style.left = x + 'px'; d.style.top = y + 'px'; if (o.w) d.style.width = o.w + 'px'; if (o.h) d.style.height = o.h + 'px';
+  if (o.fs) d.style.fontSize = o.fs + 'px'; if (o.bg) d.style.background = o.bg; if (o.zi) d.style.zIndex = o.zi; d.innerHTML = html;
+  if (o.torn) d.style.clipPath = tornPath(o.w, o.h, PCS.length + 1, o.j || 14); ST.appendChild(d); const it = Object.assign({ d, a, z, rot: 0, from: 'drop' }, o); PCS.push(it); return it; }
+const img = n => `<img src="img/${n}.png">`;
+let FREEZE = -1;
+function pcRender(t) { const tq = (FREEZE > 0 && t > FREEZE && t < B[3]) ? FREEZE : Math.floor(t * 12) / 12; // passo da stop-motion
+  PCS.forEach((it, i) => { const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return; const lt = t - it.a;
+    const p = it.from === 'pop' ? pop(t, it.a, .45) : e5(seg(t, it.a, it.a + (it.dur || .4)));
+    let tx = 0, ty = 0, sc = 1, r = it.rot; if (it.from === 'drop') { ty = (1 - p) * -140; sc = lerp(1.25, 1, p); it.d.style.opacity = cl(p * 3); }
+    else if (it.from === 'down') ty = (1 - p) * 1300; else if (it.from === 'right') tx = (1 - p) * 1200; else if (it.from === 'left') tx = (1 - p) * -1200; else if (it.from === 'pop') sc = p;
+    const jit = (rnd(Math.floor(tq * 12) + i * 7) - .5) * 1.2; // tremolio da stop-motion
+    if (it.out && t > it.z - .3) { const q = e5(seg(t, it.z - .3, it.z)); tx += q * (it.out === 'left' ? -1200 : 1200); }
+    if (it.fn) { const r2 = it.fn(t, lt); if (r2) { tx += r2.x || 0; ty += r2.y || 0; sc *= r2.s || 1; r += r2.r || 0; } }
+    it.d.style.transform = `translate(${tx}px,${ty}px) rotate(${r + jit}deg) scale(${sc})`; }); }
+function ransom(word, fs) { const F = [["'Anton'", '#1E1B17', '#F6EFD9'], ["'DM Serif Display'", '#fff', '#D9472B'], ["'Courier Prime'", '#1E1B17', '#E8D9B5'], ["'Abril Fatface'", '#F6EFD9', '#2F6E73'], ["'Anton'", '#D9472B', '#FBF8F1'], ["'DM Serif Display'", '#1E1B17', '#C9D8C5']];
+  return [...word].map((c, i) => { const f = F[(i * 5 + 1) % F.length]; return `<span style="font-family:${f[0]};color:${f[1]};background:${f[2]};font-size:${fs * (.9 + rnd(i + 40) * .25)}px;transform:rotate(${(rnd(i + 7) - .5) * 14}deg) translateY(${(rnd(i + 3) - .5) * 24}px)">${c}</span>`; }); }
+
+function build() {
+  // scena 0
+  pc(0, B[1], '', -60, 640, { w: 1200, h: 640, torn: true, bg: '#2F6E73', rot: -4, from: 'left', dur: .5, cls: 'torn' });
+  pc(.05, B[1], '<div class="tape" style="font-size:44px">IL PRIMO</div>', 90, 320, { rot: -3 });
+  ransom('SELFIE', 150).forEach((s, i) => pc(wt('selfie') - .05 + i * .07, B[1], `<div class="rl">${s}</div>`, 80 + i * 152, 410, { from: 'drop', dur: .25 }));
+  pc(wt('storia') - .1, B[1], img('camera'), 110, 700, { w: 270, cls: 'st', rot: -5, from: 'left' });
+  pc(wt('storia') + .15, B[1], img('phone'), 560, 690, { w: 370, cls: 'st', rot: 6, from: 'right' });
+  pc(wt('duecento') - .1, B[1], '<div class="stamp" style="font-size:96px">QUASI 200 ANNI</div>', 120, 1120, { rot: -6, from: 'pop' });
+  // scena 1
+  pc(B[1], B[2], '', 0, 270, { w: 1080, h: 330, torn: true, bg: '#D9472B', rot: 0, from: 'left', dur: .35, cls: 'torn' });
+  pc(wt('1839') - .1, B[2], '<div class="big" style="font-size:230px;color:#FBF8F1">1839</div>', 90, 310, { rot: -2, from: 'drop', dur: .3 });
+  pc(wt('filadelfia') - .1, B[2], img('street'), 60, 640, { w: 560, cls: 'st', rot: -3, from: 'left' });
+  pc(wt('filadelfia'), wt('robert') + .2, '<div class="tape" style="font-size:46px">FILADELFIA</div>', 90, 600, { rot: -4, from: 'pop' });
+  pc(wt('robert') - .15, B[2], img('man'), 520, 600, { w: 470, cls: 'st', rot: 3, from: 'right' });
+  pc(wt('cornelius'), B[2], '<div class="tape r" style="font-size:44px">ROBERT CORNELIUS</div>', 380, 1215, { rot: -2, from: 'pop' });
+  pc(wt('macchina') - .15, B[2], img('camera'), 70, 760, { w: 300, cls: 'st', rot: -6, from: 'down', zi: 2 });
+  pc(wt('verso') - .1, B[2], '<div class="stamp" style="font-size:66px;background:#FBF8F1">VERSO SE STESSO</div>', 90, 1080, { rot: -3, from: 'pop', zi: 3 });
+  // scena 2
+  pc(B[2], B[3], '', 140, 420, { w: 800, h: 800, torn: true, bg: '#2F6E73', rot: 8, from: 'pop', cls: 'torn', j: 22, fn: (t) => ({ r: t * 4 }) });
+  pc(B[2] + .05, wt('minuti') - .1, img('camera'), 330, 470, { w: 330, cls: 'st', rot: -3, from: 'drop', fn: (t) => t > wt('minuti') - .4 ? { x: -e5(seg(t, wt('minuti') - .4, wt('minuti') - .1)) * 900 } : null });
+  pc(wt('tappo') - .05, wt('corre'), '<div style="width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6b5a3a,#1E1B17 60%);box-shadow:0 0 0 6px #fff,6px 8px 8px rgba(0,0,0,.3)"></div>', 600, 540, { from: 'pop', fn: (t, lt) => lt > .35 ? { x: (lt - .35) * 700, y: -(lt - .35) * 900 + (lt - .35) * (lt - .35) * 900, r: lt * 400 } : null });
+  pc(wt('corre') - .1, wt('minuti') - .1, img('man'), 560, 560, { w: 420, cls: 'st', rot: 2, from: 'right', dur: .25 });
+  pc(wt('immobile') - .05, B[3], '<div class="anton" style="font-size:210px">IMMOBILE</div>', 80, 270, { rot: -2, from: 'drop', dur: .2 });
+  pc(wt('minuti') - .1, B[3], img('watch') + '<i id="hand" style="position:absolute;left:50%;top:56%;width:10px;height:230px;margin-left:-5px;background:#D9472B;transform-origin:50% 100%;border-radius:5px"></i>', 230, 640, { w: 620, cls: 'st', from: 'pop' });
+  pc(wt('interi') - .05, B[3], '<div class="tape r" style="font-size:64px">MINUTI INTERI</div>', 100, 1190, { rot: -3, from: 'pop' });
+  // scena 3
+  pc(B[3], B[4], '', -40, 230, { w: 1160, h: 1150, torn: true, bg: '#CDBB9A', from: 'left', dur: .35, cls: 'torn', j: 30 });
+  pc(wt('retro') - .1, B[4], '<div class="tape" style="font-size:46px">SUL RETRO:</div>', 90, 330, { rot: -3, from: 'pop' });
+  pc(wt('prima') - .05, B[4], '<div class="tape" style="font-size:40px">«la prima foto di luce mai scattata»</div>', 70, 1140, { rot: 1.5, from: 'pop' });
+  pc(wt('1839', 1) - .05, B[4], '<div class="stamp" style="font-size:110px">1839</div>', 680, 300, { rot: 8, from: 'pop' });
+  // scena 4
+  pc(B[4], wt('noi'), img('library'), 70, 470, { w: 940, cls: 'st', rot: -2, from: 'drop', out: 'left' });
+  pc(wt('library') - .1, wt('noi'), '<div class="tape r" style="font-size:52px">LIBRARY OF CONGRESS</div>', 90, 360, { rot: -2, from: 'pop', out: 'left' });
+  pc(wt('congress'), wt('noi'), '<div class="tape" style="font-size:40px">WASHINGTON · USA</div>', 120, 1040, { rot: 2, from: 'pop', out: 'left' });
+  pc(wt('noi') - .1, B[5], '', 120, 330, { w: 840, h: 880, torn: true, bg: '#D9472B', rot: -5, from: 'pop', cls: 'torn', j: 24 });
+  pc(wt('noi') - .05, B[5], img('phone'), 310, 360, { w: 470, cls: 'st', rot: 4, from: 'down', dur: .35 });
+  pc(wt('rifacciamo') - .05, B[5], '<div class="anton" style="font-size:120px;color:#1E1B17;background:#F6EFD9;padding:0 .2em;position:relative">MINUTI<i id="strike" style="position:absolute;left:-10px;right:-10px;top:52%;height:16px;background:#D9472B;transform-origin:0 50%;transform:scaleX(0) rotate(-4deg)"></i></div>', 90, 1050, { rot: -3, from: 'pop' });
+  pc(wt('secondo') - .05, B[5], '<div class="anton" style="font-size:140px;color:#fff;background:#1E1B17;padding:0 .2em">1 SECONDO</div>', 360, 1150, { rot: 2, from: 'pop' });
+}
+function buildCard() { const d = document.createElement('div'); d.id = 'card'; d.innerHTML = `<div class="f" style="clip-path:${tornPath(780, 560, 77, 10)}">${img('man')}</div><div class="b" style="clip-path:${tornPath(780, 560, 78, 10)}">The first light Picture<br>ever taken. 1839.</div>`; ST.appendChild(d); }
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30); FREEZE = wt('immobile');
+  ST.style.transform = `scale(${1 + .035 * seg(t, B[Math.min(k, 5)], B[Math.min(k + 1, 6)])})`;
+  pcRender(t);
+  const hd = $('hand'); if (hd) hd.style.transform = `rotate(${(t - wt('minuti')) * 540}deg)`;
+  const sk = $('strike'); if (sk) sk.style.transform = `scaleX(${e5(seg(t, wt('ogni'), wt('ogni') + .35))}) rotate(-4deg)`;
+  const C = $('card'); if (k === 3) { C.style.opacity = 1; const fl = eio(seg(t, wt('retro'), wt('retro') + .6)); const sx = Math.cos(fl * Math.PI); C.querySelector('.f').style.opacity = sx > 0 ? 1 : 0; C.querySelector('.b').style.opacity = sx > 0 ? 0 : 1;
+    const pIn = e5(seg(t, B[3], B[3] + .4)); C.style.transform = `translateY(${(1 - pIn) * 1300}px) rotate(${-2 + fl * 4}deg) scaleX(${Math.max(.02, Math.abs(sx))})`; } else C.style.opacity = 0;
+  $('flash').style.opacity = t > wt('secondo') - .05 && t < wt('secondo') + .4 ? 1 - seg(t, wt('secondo') - .05, wt('secondo') + .4) : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+const imgs = ['camera', 'man', 'street', 'watch', 'phone', 'library'].map(n => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = `img/${n}.png`; }));
+Promise.all([...imgs, ...['400 100px "DM Serif Display"', '100px "Anton"', '100px "Abril Fatface"', '700 50px "Courier Prime"', '70px "La Belle Aurore"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))]).then(() => {
+  build(); buildCard(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

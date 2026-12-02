@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Hai paura di perderti qualcosa? Ha un nome: FOMO."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Fear of missing out: la paura di restare fuori."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Nel 2004 Patrick McGinnis, studente di Harvard, la rende famosa con un articolo per il giornale della scuola."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Nel 2013 entra nei dizionari Oxford, spinta dai social: vedi gli altri, e ti sembra di perderti qualcosa."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Il rimedio? Ogni tanto scegli tu cosa perderti. Si chiama JOMO: la gioia di perderselo."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

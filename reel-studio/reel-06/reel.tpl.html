@@ -1,0 +1,146 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 06 · The Dress</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Space+Mono:wght@400;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--fg:#141414}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#141414}
+#split{position:absolute;inset:0;display:flex}#split i{flex:1}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:.95;padding:.06em .14em .1em .08em;margin-left:-.08em;color:var(--fg)}
+.kt>span{display:inline-block}
+.W{font-family:'Syne';font-weight:800;letter-spacing:-.03em;text-transform:uppercase}
+.F{font-family:'Fraunces';font-style:italic;font-weight:600;letter-spacing:-.02em}
+.M{font-family:'Space Mono';font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ol>span{-webkit-text-stroke:4px var(--fg);color:transparent!important}
+#hud{position:absolute;inset:0;z-index:20;font-family:'Space Mono';font-size:26px;color:var(--fg);letter-spacing:.06em;text-transform:uppercase}
+#hud .c{position:absolute;width:64px;height:64px;border:5px solid currentColor}
+#hud .tl{position:absolute;left:96px;top:250px;font-weight:700}#hud .tr{position:absolute;right:96px;top:250px;text-align:right}
+#hud .row{position:absolute;left:96px;right:96px;top:296px;display:flex;justify-content:space-between;align-items:center;font-size:24px}
+#hud .bt{display:flex;gap:8px}#hud .bt i{width:14px;height:14px;border:2px solid currentColor}#hud .bt i.on{background:currentColor}
+#hud .sw{display:inline-block;width:26px;height:26px;border:3px solid currentColor;vertical-align:-6px;margin-right:10px}
+#eq{position:absolute;left:60px;right:60px;top:1010px;z-index:12;display:flex;align-items:center;justify-content:space-between;opacity:0}
+#eq .ch{width:270px;border:5px solid #141414;background:#fff;border-radius:22px;overflow:hidden;font-family:'Space Mono';font-weight:700;font-size:26px;text-transform:uppercase;color:#141414;text-align:center}
+#eq .ch .s{height:150px;display:flex}#eq .ch .s i{flex:1}#eq .ch p{padding:10px 4px}
+#eq .op{font-family:'Syne';font-weight:800;font-size:90px;color:var(--fg)}
+#photo{position:absolute;left:250px;top:620px;width:580px;height:660px;background:#fff;border:6px solid #141414;padding:24px 24px 90px;z-index:11;opacity:0;font-family:'Space Mono';font-weight:700;font-size:26px}
+#photo .img{width:100%;height:100%;background:repeating-linear-gradient(180deg,#9AA6E8 0 60px,#7A6A4A 60px 92px)}
+#photo p{position:absolute;left:24px;bottom:28px}
+#bub{position:absolute;inset:0;z-index:11;pointer-events:none}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#141414;color:#fff;font-family:'Syne';font-weight:700;font-size:58px;padding:12px 24px 16px;border-radius:16px;border:4px solid #fff}
+#sub span{display:inline-block;margin:0 .15em;padding:0 .08em;border-radius:8px}#sub span.on{background:#FFD23F;color:#141414}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="split"><i id="sl"></i><i id="sr"></i></div>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="photo"><div class="img"></div><p>TUMBLR · FEB 2015</p></div>
+<canvas id="bub" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div id="eq"><div class="ch" id="e1"><div class="s"></div><p></p></div><div class="op">−</div><div class="ch" id="e2"><div class="s"></div><p></p></div><div class="op">=</div><div class="ch" id="e3"><div class="s"></div><p></p></div></div>
+<div id="hud"><div class="c" style="left:60px;top:220px;border-right:0;border-bottom:0"></div><div class="c" style="right:60px;top:220px;border-left:0;border-bottom:0"></div><div class="c" style="left:60px;top:1560px;border-right:0;border-top:0"></div><div class="c" style="right:60px;top:1560px;border-left:0;border-top:0"></div>
+ <div class="tl">TEST VISIVO · EP.03</div><div class="tr" id="chap"></div>
+ <div class="row"><span><span class="sw" id="sw"></span><span id="hex"></span></span><span class="bt" id="bt"><i></i><i></i><i></i><i></i></span><span id="tc"></span></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640" style="width:1080px;height:1920px"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const BLUE = '#2F4BD8', BLK = '#141414', WHT = '#F7F6FB', GOLD = '#D9A93A', AMBER = '#FF9A3C', SHADE = '#9DB4FF', LILA = '#E7DDFF';
+const BB = [BLUE, BLK], WG = [WHT, GOLD];
+const CHAP = ['01 · IL DILEMMA', '02 · LA LITE', '03 · LA VERITÀ', '04 · IL CERVELLO', '05 · LA LUCE', ''];
+const DARKS = [BLK, BLUE, '#15170F'];
+let CUTS;
+let R, scene, cam; const O = {};
+function dressTex() { const c = document.createElement('canvas'); c.width = 8; c.height = 256; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.c = c; t.key = ''; return t; }
+function paint(t, cols) { const key = cols.join(); if (t.key === key) return; t.key = key; const g = t.c.getContext('2d'); g.fillStyle = cols[0]; g.fillRect(0, 0, 8, 256);
+  g.fillStyle = cols[1]; [[0, .07], [.28, .36], [.52, .57], [.7, .76], [.86, .9], [.95, 1]].forEach(([a, b]) => g.fillRect(0, a * 256, 8, (b - a) * 256)); t.needsUpdate = true; }
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0, 0);
+  scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(34, 1080 / 1920, .1, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, .85)); const dl = new THREE.DirectionalLight(0xffffff, .5); dl.position.set(3, 4, 6); scene.add(dl);
+  const prof = [[.01, 2.35], [.38, 2.3], [.56, 2.05], [.6, 1.65], [.5, 1.05], [.44, .72], [.58, .4], [.86, -.35], [1.15, -1.2], [1.42, -2.0], [.01, -2.0]].map(([x, y]) => new THREE.Vector2(x, y));
+  O.texA = dressTex(); O.texB = dressTex();
+  O.matA = new THREE.MeshLambertMaterial({ map: O.texA, side: THREE.DoubleSide }); O.matB = new THREE.MeshLambertMaterial({ map: O.texB, side: THREE.DoubleSide });
+  O.dress = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), O.matA); scene.add(O.dress);
+  // cervello di punti
+  const p = []; const N = 2600; for (let k = 0; k < N; k++) { const y = 1 - 2 * (k + .5) / N, r = Math.sqrt(1 - y * y), th = k * 2.39996; let x = Math.cos(th) * r, z = Math.sin(th) * r; const g = 1 + .07 * Math.sin(th * 9) * Math.sin(y * 14); x *= g * 1.25; const yy = y * g * .95; const zz = z * g * 1.55; p.push(x + Math.sign(x) * .08, yy, zz); }
+  O.brain = new THREE.Points(ptsGeo(p), ptsMat(.065, BLK)); scene.add(O.brain);
+}
+const T = {};
+function buildText() {
+  T.b1 = tx(.05, 'BLU', 70, 430, 260, { cls: 'W', until: wt('bianco') , color: WHT });
+  T.b2 = tx(wt('e'), 'E NERO', 70, 690, 180, { cls: 'W', until: wt('bianco'), color: BLK });
+  T.w1 = tx(wt('bianco'), 'BIANCO', 60, 430, 180, { cls: 'W', until: wt('2015'), color: BLK });
+  T.w2 = tx(wt('oro'), 'E ORO?', 70, 640, 180, { cls: 'W', until: wt('2015'), color: GOLD });
+  T.y = tx(wt('2015'), 'NEL 2015', 70, 430, 138, { cls: 'W', until: wt('diviso'), color: WHT });
+  T.dv = tx(wt('diviso'), 'HA DIVISO', 70, 430, 122, { cls: 'W', until: B[1], color: WHT });
+  T.dv2 = tx(wt('internet'), 'internet.', 80, 600, 150, { cls: 'F', until: B[1], color: WHT });
+  // C2
+  T.uf = tx(B[1] + .05, 'una foto', 70, 430, 140, { cls: 'F', until: wt('milioni') });
+  T.mi = tx(wt('milioni'), 'MILIONI', 50, 430, 160, { cls: 'W', until: wt('blu', 0, 1) });
+  T.mi2 = tx(wt('litigare'), 'a litigare', 70, 660, 130, { cls: 'F', until: wt('blu', 0, 1) });
+  T.gb = tx(wt('blu', 0, 1), 'BLU!', 70, 600, 270, { cls: 'W', until: wt('oro', 0, 1), color: WHT, from: 'scale', dur: .2 });
+  T.go = tx(wt('oro', 0, 1), 'ORO!', 70, 600, 270, { cls: 'W', until: B[2], color: BLK, from: 'scale', dur: .2 });
+  // C3
+  T.vv = tx(B[2] + .05, 'IL VESTITO VERO', 70, 430, 76, { cls: 'W', until: wt('perché') });
+  T.bn = tx(wt('blu', 0, 2), 'BLU E NERO', 70, 540, 110, { cls: 'W', until: wt('perché'), color: BLUE });
+  T.pe = tx(wt('perché'), 'PERCHÉ', 60, 430, 175, { cls: 'W', until: B[3], color: WHT });
+  T.pe2 = tx(wt('vedevano'), 'tanti lo vedevano', 70, 610, 88, { cls: 'F', until: B[3], color: WHT });
+  T.pe3 = tx(wt('bianco', 0, 2), 'bianco e oro?', 70, 700, 100, { cls: 'F', until: B[3], color: GOLD });
+  // C4
+  T.ce = tx(B[3] + .05, 'IL CERVELLO', 70, 430, 98, { cls: 'W', until: wt('se', 0, 3) });
+  T.to = tx(wt('togliere'), 'toglie la luce', 70, 600, 120, { cls: 'F', until: wt('se', 0, 3) });
+  T.om = tx(wt('se', 0, 3), 'SE PENSA:', 70, 430, 90, { cls: 'M', until: wt('bianco', 0, 3) });
+  T.om2 = tx(wt('ombra'), 'OMBRA', 60, 530, 215, { cls: 'W', until: wt('bianco', 0, 3) });
+  T.bo = tx(wt('bianco', 0, 3), 'BIANCO E ORO', 60, 430, 92, { cls: 'W', until: B[4], color: GOLD });
+  // C5
+  T.im = tx(B[4] + .05, 'SE IMMAGINA:', 70, 430, 90, { cls: 'M', until: wt('blu', 0, 4) });
+  T.lc = tx(wt('luce', 0, 4), 'LUCE CALDA', 60, 530, 110, { cls: 'W', until: wt('blu', 0, 4) });
+  T.bn2 = tx(wt('blu', 0, 4), 'BLU E NERO', 60, 430, 110, { cls: 'W', until: wt('stessa'), color: WHT });
+  T.sf = tx(wt('stessa'), 'STESSA FOTO,', 60, 430, 92, { cls: 'W', until: B[5], color: WHT });
+  T.dc = tx(wt('due'), 'due cervelli.', 70, 580, 140, { cls: 'F', until: B[5], color: WHT });
+}
+function eq(t, a, items) { const E = $('eq'); E.style.opacity = 1; items.forEach((it, i) => { const el = $('e' + (i + 1)); el.querySelector('.s').innerHTML = it[0].map(c => `<i style="background:${c}"></i>`).join(''); el.querySelector('p').textContent = it[1]; el.style.transform = `scale(${pop(t, it[2], .4)})`; }); [...E.querySelectorAll('.op')].forEach((o, i) => o.style.opacity = t > items[i + 1][2] ? 1 : 0); }
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30), lt = t - B[k]; let bg = BLK; for (const [c0, c] of CUTS) if (t >= c0) bg = c;
+  const dark = DARKS.includes(bg); document.documentElement.style.setProperty('--fg', dark ? WHT : BLK);
+  $('sl').style.background = $('sr').style.background = bg; document.body.style.background = bg;
+  $('hud').style.opacity = k < 5 ? 1 : 0; $('chap').textContent = CHAP[k]; $('hex').textContent = bg.toUpperCase(); $('sw').style.background = bg;
+  const bt = Math.floor(t * BPM / 60); [...$('bt').children].forEach((b, i) => b.className = bt % 4 === i ? 'on' : ''); $('tc').textContent = String(Math.floor(t)).padStart(2, '0') + ':' + String(f % 30).padStart(2, '0') + ' · ' + BPM + ' BPM';
+  txRender(t);
+  O.dress.visible = false; O.brain.visible = false; $('eq').style.opacity = 0; $('photo').style.opacity = 0; const bc = $('bub').getContext('2d'); bc.clearRect(0, 0, 1080, 1920);
+  let split = null, cols = BB;
+  const dress = (x, y, s, rot, c) => { O.dress.visible = true; O.dress.position.set(x * .7, -.85, 0); O.dress.scale.setScalar(Math.max(.001, s * .6)); O.dress.rotation.set(.12, rot, Math.sin(t * 1.7) * .04); cols = c; };
+  cam.position.set(0, 0, 14); cam.lookAt(0, 0, 0);
+  if (k === 0 && t >= wt('2015')) { const flip = Math.floor(t * BPM / 60 * 2) % 2; dress(0, -2.2, pop(t, wt('2015'), .5) * 1.25, t * 1.3, flip ? WG : BB);
+    if (t >= wt('diviso')) { const p = e5(seg(t, wt('diviso'), wt('diviso') + .4)); split = p; $('sl').style.background = BLUE; $('sr').style.background = GOLD; } }
+  if (k === 1) { if (t < wt('milioni')) { const P = $('photo'); P.style.opacity = 1; P.style.transform = `rotate(${lerp(-14, -4, e5(seg(t, B[1], B[1] + .5)))}deg) scale(${pop(t, B[1] + .05, .5)})`; }
+    else if (t < wt('blu', 0, 1)) { for (let i = 0; i < 40; i++) { const a = wt('milioni') + rnd(i) * 2.2; const d = t - a; if (d < 0) continue; const x = 90 + rnd(i + 1) * 820, y = 860 + rnd(i + 2) * 430 - d * 40; const s = spr(cl(d / .3) * 1.6); const blu = i % 2; bc.save(); bc.translate(x, y); bc.scale(s, s); bc.rotate((rnd(i + 3) - .5) * .4); bc.fillStyle = blu ? BLUE : WHT; bc.strokeStyle = BLK; bc.lineWidth = 5; bc.beginPath(); bc.roundRect(-85, -40, 170, 80, 26); bc.fill(); bc.stroke(); bc.fillStyle = blu ? WHT : GOLD; bc.font = '800 40px Syne'; bc.textAlign = 'center'; bc.textBaseline = 'middle'; bc.fillText(blu ? 'BLU!' : 'ORO!', 0, 3); bc.restore(); } } }
+  if (k === 2) { const truth = t < wt('perché'); dress(truth ? 1.2 : 0, -2.4, (truth ? pop(t, B[2], .5) : 1) * 1.1, lt * 1.1, truth ? BB : (t >= wt('bianco', 0, 2) ? WG : BB));
+    if (truth && t > wt('nero', 0, 2)) { const s = pop(t, wt('nero', 0, 2) + .1, .35); bc.save(); bc.translate(260, 1050); bc.rotate(-.18); bc.scale(s * 1.4, s * 1.4); bc.strokeStyle = BLUE; bc.lineWidth = 9; bc.strokeRect(-150, -55, 300, 110); bc.fillStyle = BLUE; bc.font = '800 46px Syne'; bc.textAlign = 'center'; bc.textBaseline = 'middle'; bc.fillText('VERO ✓', 0, 4); bc.restore(); } }
+  if (k === 3) { const se = wt('se', 0, 3), bi = wt('bianco', 0, 3);
+    if (t < se) { O.brain.visible = true; O.brain.material.color = lin(BLK); O.brain.scale.setScalar(pop(t, B[3] + .1, .6) * 1.05); O.brain.rotation.set(.3, lt * .9, 0); O.brain.position.set(0, -.2, 0);
+      if (t > wt('luce', 0, 3)) O.brain.position.y = -1.3; O.brain.scale.multiplyScalar(.8); eq(t, 0, [[[SHADE, GOLD], 'foto', wt('luce', 0, 3)], [[SHADE], 'luce', wt('luce', 0, 3) + .25], [['#fff', '#ddd'], 'colore', wt('luce', 0, 3) + .5]]); }
+    else if (t < bi) { eq(t, 0, [[[SHADE, GOLD], 'foto', se], [[SHADE], 'ombra blu', wt('toglie', 0, 3)], [[WHT, GOLD], 'bianco+oro', wt('blu', 0, 3) + .15]]); }
+    else dress(0, -2.3, pop(t, bi, .5) * 1.2, (t - bi) * 1.3, WG); }
+  if (k === 4) { const bl = wt('blu', 0, 4), st = wt('stessa');
+    if (t < bl) eq(t, 0, [[[SHADE, GOLD], 'foto', B[4] + .2], [[AMBER], 'luce gialla', wt('toglie', 0, 4)], [[BLUE, BLK], 'blu+nero', wt('giallo') + .2]]);
+    else if (t < st) dress(0, -2.3, pop(t, bl, .5) * 1.2, (t - bl) * 1.3, BB);
+    else { dress(0, -2.3, 1.2, t * 1.1, BB); split = e5(seg(t, st, st + .35)); $('sl').style.background = BLUE; $('sr').style.background = GOLD; } }
+  // render (diviso: metà sinistra blu e nero, metà destra bianco e oro)
+  if (split !== null) { const w = Math.round(540 * split + 540 * (1 - split) * 2); $('sl').style.flex = '0 0 ' + Math.round(1080 - w + 540) / 1 + 'px'; }
+  else $('sl').style.flex = '1';
+  if (split !== null) { const cx = Math.round(lerp(1080, 540, split)); paint(O.texA, BB); paint(O.texB, WG); R.setScissorTest(true); R.clear();
+    O.dress.material = O.matA; R.setScissor(0, 0, cx, 1920); R.render(scene, cam); O.dress.material = O.matB; R.setScissor(cx, 0, 1080 - cx, 1920); R.render(scene, cam); R.setScissorTest(false);
+    $('sl').style.flex = '0 0 ' + cx + 'px'; }
+  else { paint(O.texA, cols); O.dress.material = O.matA; R.render(scene, cam); }
+  subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f);
+};
+Promise.all(['800 100px Syne', '700 60px Syne', 'italic 600 100px Fraunces', '700 30px "Space Mono"', '400 30px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  CUTS = [[0, BLUE], [wt('bianco'), WHT], [wt('2015'), BLK], [B[1], LILA], [wt('milioni'), AMBER], [wt('blu', 0, 1), BLUE], [wt('oro', 0, 1), GOLD], [B[2], WHT], [wt('perché'), BLK],
+    [B[3], LILA], [wt('se', 0, 3), SHADE], [wt('bianco', 0, 3), BLK], [B[4], AMBER], [wt('blu', 0, 4), BLUE], [wt('stessa'), BLK], [B[5], '#15170F']];
+  init(); buildText(); ctaBuild(); window.DURATION = END;
+});
+</script></body></html>

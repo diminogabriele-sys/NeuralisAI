@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Questa foto ha ingannato tantissime persone. Ma non è mai stata scattata."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Marzo 2023: su Reddit compare il Papa con un enorme piumino bianco, da sfilata."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "L'immagine è stata creata con Midjourney, un'intelligenza artificiale. In poche ore è ovunque."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Come riconoscerla? Guarda le mani, la pelle troppo liscia, i dettagli che non tornano."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "E soprattutto cerca la fonte: se nessuna testata seria la riporta, fermati prima di condividere."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

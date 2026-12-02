@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Questo gesto è stato progettato per non farti smettere."},
+ {"from": 1, "to": 2, "text": "Nel 2006 Aza Raskin inventa lo scroll infinito: la pagina non finisce più."},
+ {"from": 2, "to": 3, "text": "Due anni dopo arriva il “tira per aggiornare”. E funziona come una slot machine."},
+ {"from": 3, "to": 4, "text": "Tiri… e non sai cosa uscirà. Un like? Un messaggio? Niente?"},
+ {"from": 4, "to": 5, "text": "È proprio la sorpresa che ti tiene incollato. E oggi Raskin si è pentito."},
+ {"from": 5, "to": 6, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

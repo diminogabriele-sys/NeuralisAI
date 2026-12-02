@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.211
+  ],
+  [
+   2,
+   13.325
+  ],
+  [
+   3,
+   17.861
+  ],
+  [
+   4,
+   24.695
+  ],
+  [
+   5,
+   30.604
+  ],
+  [
+   6,
+   37.995
+  ]
+ ],
+ "duration": 37.995,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 4.96,
+   "text": "Un video ha avuto cos\u00ec tante visualizzazioni da superare il contatore di YouTube."
+  },
+  {
+   "t": 5.261,
+   "file": "vo\\clip_01.wav",
+   "dur": 7.86,
+   "text": "\u00c8 Gangnam Style. Nel dicembre 2014 supera i due miliardi e centoquarantasette milioni di visualizzazioni."
+  },
+  {
+   "t": 13.376,
+   "file": "vo\\clip_02.wav",
+   "dur": 4.29,
+   "text": "Era il numero pi\u00f9 alto che un contatore a trentadue bit poteva mostrare."
+  },
+  {
+   "t": 17.911,
+   "file": "vo\\clip_03.wav",
+   "dur": 6.58,
+   "text": "YouTube ci scherza su: non pensavamo che un video arrivasse fin l\u00ec. Il contatore passa a sessantaquattro bit."
+  },
+  {
+   "t": 24.745,
+   "file": "vo\\clip_04.wav",
+   "dur": 5.66,
+   "text": "Il nuovo limite? Oltre nove miliardi di miliardi. Per ora, nessuno ci \u00e8 andato vicino."
+  },
+  {
+   "t": 30.654,
+   "file": "vo\\clip_05.wav",
+   "dur": 7.14,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  5.21,
+  13.33,
+  17.86,
+  24.7,
+  30.6
+ ]
+}

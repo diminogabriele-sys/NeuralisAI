@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.05, "tail": 0.2, "segments": [
+ {"from": 0, "to": 1, "text": "Il cancelletto che usi ogni giorno è nato da un tweet."},
+ {"from": 1, "to": 2, "text": "23 agosto 2007. Chris Messina chiede su Twitter: e se usassimo il cancelletto per i gruppi?"},
+ {"from": 2, "to": 3, "text": "Il suo esempio è hashtag barcamp. Ma Twitter all'inizio risponde: è roba da nerd."},
+ {"from": 3, "to": 4, "text": "Due mesi dopo, durante gli incendi di San Diego, la gente usa l'hashtag per seguire le notizie."},
+ {"from": 4, "to": 5, "text": "Nel 2009 Twitter rende gli hashtag cliccabili. E oggi sono ovunque."},
+ {"from": 5, "to": 6, "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."}
+]}

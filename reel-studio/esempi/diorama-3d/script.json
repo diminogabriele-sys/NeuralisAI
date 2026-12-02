@@ -1,0 +1,11 @@
+{"voice": "echo", "tempo": 1.12, "lead": 0.1, "tail": 0.3, "segments": [
+ {"from": 0, "to": 1, "text": "Lo sapevi? Il primo video di YouTube dura diciannove secondi… e parla di proboscidi."},
+ {"from": 1, "to": 2, "text": "È il 23 aprile 2005. Un ragazzo, Jawed Karim, è allo zoo di San Diego."},
+ {"from": 2, "to": 3, "text": "Accende la videocamera, si mette davanti agli elefanti e dice, più o meno: la cosa bella di questi tizi è che hanno delle proboscidi davvero, davvero, davvero lunghe."},
+ {"from": 3, "to": 4, "text": "Fine. Diciannove secondi. Niente montaggio, niente musica."},
+ {"from": 4, "to": 5, "text": "Ma Jawed non era un ragazzo qualsiasi: era uno dei tre fondatori di YouTube."},
+ {"from": 5, "to": 6, "text": "E un anno e mezzo dopo, Google compra YouTube per un miliardo e 650 milioni di dollari."},
+ {"from": 6, "to": 7, "text": "Quel video è ancora online, con centinaia di milioni di visualizzazioni."},
+ {"from": 7, "to": 8, "text": "La morale? Non serve il video perfetto per iniziare. Serve iniziare."},
+ {"from": 8, "to": 9, "text": "E se vuoi portare l'intelligenza artificiale nella tua attività, trovi tutto al link in bio."}
+]}

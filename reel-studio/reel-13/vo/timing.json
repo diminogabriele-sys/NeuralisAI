@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.533
+  ],
+  [
+   2,
+   11.551
+  ],
+  [
+   3,
+   17.508
+  ],
+  [
+   4,
+   25.181
+  ],
+  [
+   5,
+   29.702
+  ],
+  [
+   6,
+   36.185
+  ]
+ ],
+ "duration": 36.185,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 4.28,
+   "text": "Pi\u00f9 cerchi di nascondere qualcosa online, pi\u00f9 la gente la vuole vedere."
+  },
+  {
+   "t": 4.583,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.77,
+   "text": "2003. Un fotografo pubblica migliaia di foto della costa della California, per studiare l'erosione."
+  },
+  {
+   "t": 11.601,
+   "file": "vo\\clip_02.wav",
+   "dur": 5.71,
+   "text": "In una si vede la villa di Barbra Streisand. Lei fa causa per cinquanta milioni di dollari."
+  },
+  {
+   "t": 17.558,
+   "file": "vo\\clip_03.wav",
+   "dur": 7.42,
+   "text": "Prima della causa, quella foto era stata scaricata pochissime volte. Dopo, finisce su tutti i giornali."
+  },
+  {
+   "t": 25.231,
+   "file": "vo\\clip_04.wav",
+   "dur": 4.27,
+   "text": "Nel 2005 Mike Masnick gli d\u00e0 un nome: effetto Streisand."
+  },
+  {
+   "t": 29.752,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.23,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  4.53,
+  11.55,
+  17.51,
+  25.18,
+  29.7
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   3.824
+  ],
+  [
+   2,
+   10.591
+  ],
+  [
+   3,
+   16.85
+  ],
+  [
+   4,
+   22.602
+  ],
+  [
+   5,
+   28.21
+  ],
+  [
+   6,
+   35.701
+  ]
+ ],
+ "duration": 35.701,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.57,
+   "text": "Il cancelletto che usi ogni giorno \u00e8 nato da un tweet."
+  },
+  {
+   "t": 3.874,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.52,
+   "text": "23 agosto 2007. Chris Messina chiede su Twitter: e se usassimo il cancelletto per i gruppi?"
+  },
+  {
+   "t": 10.641,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.01,
+   "text": "Il suo esempio \u00e8 hashtag barcamp. Ma Twitter all'inizio risponde: \u00e8 roba da nerd."
+  },
+  {
+   "t": 16.9,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.5,
+   "text": "Due mesi dopo, durante gli incendi di San Diego, la gente usa l'hashtag per seguire le notizie."
+  },
+  {
+   "t": 22.652,
+   "file": "vo\\clip_04.wav",
+   "dur": 5.36,
+   "text": "Nel 2009 Twitter rende gli hashtag cliccabili. E oggi sono ovunque."
+  },
+  {
+   "t": 28.261,
+   "file": "vo\\clip_05.wav",
+   "dur": 7.24,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  3.82,
+  10.59,
+  16.85,
+  22.6,
+  28.21
+ ]
+}

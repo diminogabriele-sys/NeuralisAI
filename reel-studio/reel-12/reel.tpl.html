@@ -1,0 +1,91 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 12 · Il contatore</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@500;600;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2F3F5}
+#bg{position:absolute;inset:0;background:#F2F3F5}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.06) 2px,transparent 2px);background-size:90px 90px}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:.98;padding:.04em .14em .12em .08em;margin-left:-.08em;color:var(--fg)}
+.kt>span{display:inline-block}
+.G{font-family:'Bricolage Grotesque';font-weight:700;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.M{font-family:'IBM Plex Mono';font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+#odo{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:4px;z-index:9;font-family:'IBM Plex Mono';font-weight:700;font-size:92px;opacity:0}
+#odo .w{width:66px;height:118px;overflow:hidden;border-radius:10px;background:var(--fg);color:var(--bgc);position:relative}
+#odo .w>div{position:absolute;left:0;right:0;top:0}
+#odo .w span{display:block;height:118px;line-height:118px;text-align:center}
+#odo .sep{width:18px;align-self:flex-end;font-size:92px;line-height:1;color:var(--fg)}
+#odo .sg{width:50px;text-align:center;line-height:118px;color:var(--fg)}
+#bits{position:absolute;left:90px;right:90px;top:820px;display:grid;grid-template-columns:repeat(16,1fr);gap:10px;z-index:9;opacity:0}
+#bits i{display:block;aspect-ratio:1;border:4px solid var(--fg);border-radius:6px}
+#bits i.on{background:var(--fg)}
+#quote{position:absolute;left:80px;right:80px;top:640px;z-index:12;opacity:0;border:5px solid var(--fg);border-radius:24px;padding:36px 40px;font-family:'IBM Plex Mono';font-weight:600;font-size:52px;line-height:1.25;color:var(--fg);background:var(--bgc)}
+#quote small{display:block;font-size:28px;letter-spacing:.14em;opacity:.6;margin-bottom:16px}
+#big{position:absolute;left:0;right:0;top:860px;text-align:center;z-index:9;font-family:'IBM Plex Mono';font-weight:700;font-size:64px;color:var(--fg);opacity:0;letter-spacing:-.03em}
+#bar{position:absolute;left:90px;right:90px;top:1060px;height:36px;border:5px solid var(--fg);border-radius:18px;z-index:9;opacity:0}
+#bar i{position:absolute;left:4px;top:4px;bottom:4px;width:10px;border-radius:10px;background:var(--fg)}
+#hud{position:absolute;inset:0;z-index:20;font-family:'IBM Plex Mono';font-weight:500;font-size:28px;letter-spacing:.04em;color:var(--fg)}
+#hud .l{position:absolute;left:70px;top:248px}#hud .r{position:absolute;right:70px;top:248px}
+#hud .rule{position:absolute;left:70px;right:70px;top:298px;height:2px;background:currentColor}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:var(--sbg);color:var(--sfg);font-family:'Bricolage Grotesque';font-weight:700;font-size:62px;letter-spacing:-.02em;padding:10px 26px 16px;border-radius:12px}
+#sub span{display:inline-block;margin:0 .16em;opacity:.35}#sub span.on{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="ov"></div>
+<div id="odo"></div><div id="bits"></div>
+<div id="quote"><small>YOUTUBE · DICEMBRE 2014</small><span id="qt"></span></div>
+<div id="big">9.223.372.036.854.775.807</div><div id="bar"><i></i></div>
+<div id="hud"><div class="l">IL CONTATORE</div><div class="r" id="yr">2014</div><div class="rule"></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const MAX = 2147483647, ND = 10;
+const PAPER = { fg: '#0B0B0C', bg: '#F2F3F5' }, INK = { fg: '#F2F3F5', bg: '#0B0B0C' };
+function theme(c) { const r = document.documentElement.style; r.setProperty('--fg', c.fg); r.setProperty('--bgc', c.bg); r.setProperty('--sbg', c.fg); r.setProperty('--sfg', c.bg); $('bg').style.background = c.bg; $('grid').style.opacity = c === PAPER ? 1 : .15; }
+function buildOdo() { const o = $('odo'); o.innerHTML = '<div class="sg" id="sgn"></div>';
+  for (let i = ND - 1; i >= 0; i--) { o.insertAdjacentHTML('beforeend', `<div class="w"><div id="d${i}">${[...'01234567890'].map(d => `<span>${d}</span>`).join('')}</div></div>`); if (i % 3 === 0 && i > 0) o.insertAdjacentHTML('beforeend', '<div class="sep">.</div>'); } }
+function odo(v, neg = false) { $('sgn').textContent = neg ? '−' : ''; for (let i = 0; i < ND; i++) { const p = Math.pow(10, i); let d = Math.floor(v / p) % 10; let frac = 0; if (i === 0) frac = v % 1; else { const below = v % p; if (below > p - 1) frac = below - (p - 1); }
+  $('d' + i).style.transform = `translateY(${-(d + frac) * 118}px)`; } }
+function buildBits() { $('bits').innerHTML = Array.from({ length: 64 }, () => '<i></i>').join(''); }
+const Q = '«Non pensavamo che un video potesse superare quel numero.»';
+let CUTS;
+function buildText() {
+  const D = { until: null };
+  tx(.05, 'Un video', 70, 340, 120, { cls: 'G', until: B[1] });
+  tx(wt('superare') - .05, 'ha superato', 70, 470, 120, { cls: 'G', until: B[1] });
+  tx(wt('contatore') - .05, 'il contatore', 70, 1000, 110, { cls: 'G', until: B[1] });
+  tx(wt('gangnam') - .05, 'Gangnam Style', 70, 340, 130, { cls: 'G', until: B[2] });
+  tx(wt('dicembre') - .05, 'dicembre 2014', 70, 500, 60, { cls: 'M', until: B[2] });
+  tx(wt('visualizzazioni', 1) - .05, 'visualizzazioni', 70, 900, 70, { cls: 'M', until: B[2] });
+  tx(wt('numero') - .05, 'Il numero più alto', 70, 340, 100, { cls: 'G', until: B[3] });
+  tx(wt('trentadue') - .1, 'a 32 bit', 70, 460, 150, { cls: 'G', until: B[3] });
+  tx(wt('mostrare') - .05, '2³¹ − 1 = 2.147.483.647', 70, 1140, 52, { cls: 'M', until: B[3] });
+  tx(wt('youtube') - .05, 'YouTube ci scherza', 70, 340, 100, { cls: 'G', until: wt('sessantaquattro') - .1 });
+  tx(wt('sessantaquattro') - .1, '64 bit', 70, 340, 170, { cls: 'G', until: B[4] });
+  tx(wt('limite') - .05, 'Il nuovo limite', 70, 340, 110, { cls: 'G', until: B[5] });
+  tx(wt('nove') - .05, 'oltre 9 miliardi di miliardi', 70, 980, 60, { cls: 'M', until: B[5] });
+  tx(wt('nessuno') - .05, 'Nessuno ci è andato vicino', 70, 1160, 64, { cls: 'G', until: B[5] });
+}
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  let c = PAPER; for (const [c0, cc] of CUTS) if (t >= c0) c = cc; theme(c);
+  const O = $('odo'); O.style.opacity = (k <= 1 || (k === 3 && t < wt('pensavamo') - .5)) ? 1 : 0;
+  if (k === 0) { const p = seg(t, .3, B[1] - .2); odo(Math.floor(MAX * .98 * (Math.pow(p, 3)))); O.style.top = '760px'; O.style.transform = `scale(${1 + .03 * Math.sin(t * 9) * p})`; }
+  if (k === 1) { const a = wt('due') - .2, b = wt('milioni') + .1; const p = eo(seg(t, a, b)); odo(MAX * .98 + (MAX - MAX * .98) * p); O.style.top = '700px'; O.style.transform = `scale(${1 + .06 * pop(t, b, .4) - .06 * (t > b ? 0 : 0)})`; }
+  if (k === 3) { const g = t > wt('youtube') + .2; odo(MAX); O.style.top = '700px'; O.style.transform = g ? `translateX(${(rnd(f) - .5) * 14}px)` : ''; }
+  const BT = $('bits'); BT.style.opacity = (k === 2 || (k === 3 && t > wt('sessantaquattro') - .2)) ? 1 : 0;
+  if (k === 2) { BT.style.top = '700px'; [...BT.children].forEach((b, i) => { b.style.display = i < 32 ? '' : 'none'; const on = i > 0 && t > wt('numero') + i * .06; b.className = on ? 'on' : ''; }); }
+  if (k === 3) { BT.style.top = '640px'; [...BT.children].forEach((b, i) => { b.style.display = ''; b.className = i > 0 && t > wt('sessantaquattro') + i * .015 ? 'on' : ''; }); }
+  const QE = $('quote'); const qa = wt('pensavamo') - .5; QE.style.opacity = k === 3 && t > qa && t < wt('sessantaquattro') - .2 ? 1 : 0; $('qt').textContent = Q.slice(0, Math.floor(Q.length * seg(t, qa, wt('lì') + .2)));
+  const BG = $('big'), BR = $('bar'); BG.style.opacity = k === 4 && t > wt('limite') ? 1 : 0; BG.style.transform = `scale(${pop(t, wt('limite'), .5)})`;
+  BR.style.opacity = k === 4 && t > wt('nessuno') - .3 ? 1 : 0;
+  $('yr').textContent = k >= 3 ? '64 BIT' : k === 2 ? '32 BIT' : '2014';
+  $('hud').style.opacity = k < 5 ? 1 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['700 100px "Bricolage Grotesque"', '600 30px "IBM Plex Mono"', '700 90px "IBM Plex Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  CUTS = [[0, PAPER], [wt('superare') - .05, INK], [B[1], PAPER], [B[2], INK], [B[3], PAPER], [wt('sessantaquattro') - .1, INK], [B[4], PAPER], [B[5], INK]];
+  theme(PAPER); buildOdo(); buildBits(); buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

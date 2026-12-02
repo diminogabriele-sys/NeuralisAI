@@ -1,0 +1,26 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 09 · L'uovo dei record</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9FD3E6}
+#bgA,#bgB{position:absolute;inset:0}
+#st{position:absolute;inset:0}
+.ob{position:absolute;opacity:0;transform-origin:50% 100%}
+.ob img{width:100%;display:block}
+.sh{position:absolute;left:10%;right:10%;bottom:-3%;height:9%;border-radius:50%;background:rgba(40,30,60,.22);filter:blur(10px);z-index:-1}
+.ct{position:absolute;white-space:nowrap;font-family:'Fredoka';font-weight:700;line-height:1;opacity:0;transform-origin:50% 60%}
+.ct span{display:inline-block;padding:.08em .38em .16em;border-radius:.45em;box-shadow:0 .09em 0 rgba(0,0,0,.18),inset 0 -.08em 0 rgba(0,0,0,.12),inset 0 .06em 0 rgba(255,255,255,.45)}
+.bub{position:absolute;left:110px;top:540px;width:860px;opacity:0;background:#fff;border-radius:60px;padding:46px 54px;font-family:'Fredoka';font-weight:600;font-size:62px;line-height:1.15;color:#3b2f4a;box-shadow:0 14px 0 rgba(0,0,0,.12),inset 0 -10px 0 rgba(0,0,0,.06)}
+.bub:after{content:'';position:absolute;left:120px;bottom:-56px;border:34px solid transparent;border-top:40px solid #fff}
+.bub small{display:block;font-size:36px;font-weight:500;opacity:.55;margin-bottom:14px}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#3b2f4a;font-family:'Fredoka';font-weight:700;font-size:62px;padding:10px 30px 16px;border-radius:40px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{color:#E85D3F}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+</style></head><body>
+<div id="bgA"></div><div id="bgB"></div>
+<div id="st"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>

@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.439
+  ],
+  [
+   2,
+   11.333
+  ],
+  [
+   3,
+   17.954
+  ],
+  [
+   4,
+   23.265
+  ],
+  [
+   5,
+   29.678
+  ],
+  [
+   6,
+   36.86
+  ]
+ ],
+ "duration": 36.86,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 5.19,
+   "text": "Questa foto ha ingannato tantissime persone. Ma non \u00e8 mai stata scattata."
+  },
+  {
+   "t": 5.489,
+   "file": "vo\\clip_01.wav",
+   "dur": 5.64,
+   "text": "Marzo 2023: su Reddit compare il Papa con un enorme piumino bianco, da sfilata."
+  },
+  {
+   "t": 11.383,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.37,
+   "text": "L'immagine \u00e8 stata creata con Midjourney, un'intelligenza artificiale. In poche ore \u00e8 ovunque."
+  },
+  {
+   "t": 18.004,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.06,
+   "text": "Come riconoscerla? Guarda le mani, la pelle troppo liscia, i dettagli che non tornano."
+  },
+  {
+   "t": 23.315,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.16,
+   "text": "E soprattutto cerca la fonte: se nessuna testata seria la riporta, fermati prima di condividere."
+  },
+  {
+   "t": 29.728,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.93,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  5.44,
+  11.33,
+  17.95,
+  23.26,
+  29.68
+ ]
+}

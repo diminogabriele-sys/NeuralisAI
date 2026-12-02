@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Quanti amici puoi avere davvero? Secondo la scienza, circa centocinquanta."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Negli anni Novanta l'antropologo Robin Dunbar confronta il cervello dei primati con la grandezza dei loro gruppi."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Per gli esseri umani, il calcolo dà circa centocinquanta relazioni stabili."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "E sono a cerchi: cinque persone intime, quindici amici stretti, cinquanta buoni amici, centocinquanta con cui hai un legame."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Il numero è discusso, ma l'idea resta: le relazioni costano tempo. Scegli bene dove metterlo."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

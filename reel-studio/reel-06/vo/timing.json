@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   6.655
+  ],
+  [
+   2,
+   12.929
+  ],
+  [
+   3,
+   18.38
+  ],
+  [
+   4,
+   27.254
+  ],
+  [
+   5,
+   35.224
+  ],
+  [
+   6,
+   43.6
+  ]
+ ],
+ "duration": 43.6,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 6.41,
+   "text": "Blu e nero, o bianco e oro? Nel 2015 un vestito ha diviso internet."
+  },
+  {
+   "t": 6.705,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.02,
+   "text": "Una foto su Tumblr, e milioni di persone a litigare: chi giurava blu, chi giurava oro."
+  },
+  {
+   "t": 12.979,
+   "file": "vo\\clip_02.wav",
+   "dur": 5.2,
+   "text": "Il vestito vero era blu e nero. E allora perch\u00e9 tanti lo vedevano bianco e oro?"
+  },
+  {
+   "t": 18.43,
+   "file": "vo\\clip_03.wav",
+   "dur": 8.62,
+   "text": "Il cervello prova a togliere il colore della luce. Se pensa che il vestito sia in ombra, toglie il blu: e vedi bianco e oro."
+  },
+  {
+   "t": 27.304,
+   "file": "vo\\clip_04.wav",
+   "dur": 7.72,
+   "text": "Se invece immagina una luce calda, toglie il giallo: e vedi blu e nero. Stessa foto, due cervelli."
+  },
+  {
+   "t": 35.274,
+   "file": "vo\\clip_05.wav",
+   "dur": 8.13,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  6.66,
+  12.93,
+  18.38,
+  27.25,
+  35.22
+ ]
+}

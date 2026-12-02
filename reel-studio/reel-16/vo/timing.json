@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.471
+  ],
+  [
+   2,
+   13.779
+  ],
+  [
+   3,
+   21.568
+  ],
+  [
+   4,
+   29.917
+  ],
+  [
+   5,
+   36.664
+  ],
+  [
+   6,
+   44.03
+  ]
+ ],
+ "duration": 44.03,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 4.22,
+   "text": "Hai la stessa attenzione di un pesce rosso? Spoiler: no."
+  },
+  {
+   "t": 4.521,
+   "file": "vo\\clip_01.wav",
+   "dur": 9.06,
+   "text": "Nel 2015 un rapporto di Microsoft Canada riporta un dato: l'attenzione umana durerebbe otto secondi. Un pesce rosso, nove."
+  },
+  {
+   "t": 13.829,
+   "file": "vo\\clip_02.wav",
+   "dur": 7.54,
+   "text": "La notizia fa il giro del mondo. Ma quel dato non veniva da una ricerca: era preso da un sito di statistiche."
+  },
+  {
+   "t": 21.618,
+   "file": "vo\\clip_03.wav",
+   "dur": 8.1,
+   "text": "Nel 2017 la BBC verifica: gli psicologi spiegano che non esiste una durata media dell'attenzione."
+  },
+  {
+   "t": 29.967,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.5,
+   "text": "Dipende da cosa fai. Se un contenuto ti interessa, lo segui fino alla fine. Come stai facendo ora."
+  },
+  {
+   "t": 36.714,
+   "file": "vo\\clip_05.wav",
+   "dur": 7.12,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  4.47,
+  13.78,
+  21.57,
+  29.92,
+  36.66
+ ]
+}

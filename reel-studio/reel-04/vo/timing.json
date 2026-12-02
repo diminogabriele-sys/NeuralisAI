@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   3.588
+  ],
+  [
+   2,
+   9.244
+  ],
+  [
+   3,
+   15.973
+  ],
+  [
+   4,
+   21.627
+  ],
+  [
+   5,
+   27.758
+  ],
+  [
+   6,
+   35.226
+  ]
+ ],
+ "duration": 35.226,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.34,
+   "text": "Questo gesto \u00e8 stato progettato per non farti smettere."
+  },
+  {
+   "t": 3.638,
+   "file": "vo\\clip_01.wav",
+   "dur": 5.41,
+   "text": "Nel 2006 Aza Raskin inventa lo scroll infinito: la pagina non finisce pi\u00f9."
+  },
+  {
+   "t": 9.294,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.48,
+   "text": "Due anni dopo arriva il \u201ctira per aggiornare\u201d. E funziona come una slot machine."
+  },
+  {
+   "t": 16.023,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.4,
+   "text": "Tiri\u2026 e non sai cosa uscir\u00e0. Un like? Un messaggio? Niente?"
+  },
+  {
+   "t": 21.677,
+   "file": "vo\\clip_04.wav",
+   "dur": 5.88,
+   "text": "\u00c8 proprio la sorpresa che ti tiene incollato. E oggi Raskin si \u00e8 pentito."
+  },
+  {
+   "t": 27.808,
+   "file": "vo\\clip_05.wav",
+   "dur": 7.22,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  3.59,
+  9.24,
+  15.97,
+  21.63,
+  27.76
+ ]
+}

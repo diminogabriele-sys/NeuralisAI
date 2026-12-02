@@ -1,0 +1,140 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 05 · Primo SMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--fg:#0B0B0C;--bgc:#F2F3F5;--sbg:#0B0B0C;--sfg:#F2F3F5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2F3F5}
+#grid{position:absolute;inset:0;background-image:linear-gradient(var(--gl) 2px,transparent 2px),linear-gradient(90deg,var(--gl) 2px,transparent 2px);background-size:90px 90px;background-position:-2px 28px}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:.98;padding:.04em .14em .12em .08em;margin-left:-.08em;color:var(--fg)}
+.kt>span{display:inline-block}
+.G{font-family:'Bricolage Grotesque';font-weight:700;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.L{font-family:'Bricolage Grotesque';font-weight:400;letter-spacing:-.02em;font-variation-settings:"opsz" 30}
+.M{font-family:'IBM Plex Mono';font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.g>span{color:#8D8F94!important}
+#hud{position:absolute;inset:0;z-index:20;font-family:'IBM Plex Mono';font-weight:500;font-size:28px;letter-spacing:.04em;color:var(--fg)}
+#hud .l{position:absolute;left:70px;top:248px}#hud .r{position:absolute;right:70px;top:248px}
+#hud .rule{position:absolute;left:70px;right:70px;top:298px;height:2px;background:currentColor}
+#hud .sec{position:absolute;left:70px;top:316px;font-size:26px;opacity:.6;text-transform:uppercase;letter-spacing:.12em}
+#card{position:absolute;left:70px;right:70px;z-index:12;border-radius:26px;padding:34px 40px;font-family:'IBM Plex Mono';font-weight:600;opacity:0}
+#card .lab{font-size:26px;letter-spacing:.14em;opacity:.55;text-transform:uppercase;margin-bottom:14px}
+#card .txt{font-size:70px;letter-spacing:.02em;white-space:pre-wrap;line-height:1.1}
+#card .cur{display:inline-block;width:.55em;height:.95em;vertical-align:-.12em;background:currentColor;margin-left:.05em}
+#rep{position:absolute;left:70px;top:1000px;z-index:12;font-family:'IBM Plex Mono';font-weight:600;font-size:46px;letter-spacing:.1em;padding:22px 40px;border:4px dashed #0B0B0C;border-radius:60px;color:#0B0B0C;opacity:0}
+#rep i{position:absolute;left:-14px;right:-14px;top:50%;height:7px;background:#0B0B0C;transform-origin:0 50%}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:var(--sbg);color:var(--sfg);font-family:'Bricolage Grotesque';font-weight:700;font-size:62px;letter-spacing:-.02em;padding:10px 26px 16px;border-radius:12px}
+#sub span{display:inline-block;margin:0 .16em;opacity:.35}#sub span.on{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="grid"></div>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div id="card"><div class="lab" id="clab"></div><div class="txt"><span id="ctxt"></span><span class="cur" id="ccur"></span></div></div>
+<div id="rep">RISPONDI<i></i></div>
+<div id="hud"><div class="l">Primo SMS</div><div class="r">1992 → oggi</div><div class="rule"></div><div class="sec" id="sec"></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640" style="width:1080px;height:1920px"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const PAPER = '#F2F3F5', BLACK = '#0B0B0C';
+const SEC = ['Prologo', '3 dicembre 1992', 'Destinatario', 'Il testo', 'La risposta', 'Oggi', ''];
+let CUTS;
+// ---------- three: oggetti a linee, bianco e nero ----------
+let R, scene, cam; const O = {};
+const LM = () => new THREE.LineBasicMaterial({ color: lin(BLACK) });
+const FM = () => new THREE.MeshBasicMaterial({ color: lin(PAPER), toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const MATS = { line: [], fill: [] };
+function boxL(w, h, d, x = 0, y = 0, z = 0, g) { const geo = new THREE.BoxGeometry(w, h, d); const m = new THREE.Mesh(geo, FM()); const l = new THREE.LineSegments(new THREE.EdgesGeometry(geo), LM()); m.position.set(x, y, z); l.position.set(x, y, z); MATS.fill.push(m.material); MATS.line.push(l.material); g.add(m, l); return l; }
+function phone() { const g = new THREE.Group();
+  boxL(1.0, 2.9, .5, 0, 0, 0, g); boxL(.16, 1.0, .16, .3, 1.95, 0, g); // corpo + antenna
+  boxL(.72, .5, .06, 0, .9, .26, g); // schermo
+  g.keys = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) g.keys.push(boxL(.18, .13, .08, (c - 1) * .26, .05 - r * .27, .27, g));
+  boxL(.5, .12, .06, 0, -1.2, .26, g); return g; }
+function pc() { const g = new THREE.Group();
+  boxL(2.6, 1.95, 1.7, 0, 1.25, 0, g); boxL(2.1, 1.45, .06, 0, 1.3, .86, g); boxL(.6, .25, .6, 0, .12, 0, g); boxL(3.0, .14, 1.0, 0, -.1, 1.7, g);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) boxL(.2, .06, .2, (c - 4.5) * .27, -.0, 1.42 + r * .26, g);
+  return g; }
+function bubble() { const s = rrShape(1.4, .9, .3); const pts = s.getPoints(8); pts.push(pts[0]); const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(p.x, p.y, 0))); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: lin(PAPER) })); return l; }
+function rrShape(w, h, r) { const s = new THREE.Shape(); s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return s; }
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0, 0);
+  scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(32, 1080 / 1920, .1, 200);
+  O.phone = phone(); O.pc = pc(); scene.add(O.phone, O.pc);
+  O.bub = []; for (let i = 0; i < 70; i++) { const b = bubble(); scene.add(b); O.bub.push(b); }
+}
+function ink(dark) { MATS.line.forEach(m => m.color = lin(dark ? PAPER : BLACK)); MATS.fill.forEach(m => m.color = lin(dark ? BLACK : PAPER)); }
+// ---------- testi ----------
+const T = {};
+function buildText() {
+  const D = '#8D8F94';
+  // S0
+  T.a = tx(.05, 'Il primo', 70, 440, 150, { cls: 'L', until: wt('due'), dim: wt('sms'), dimTo: D });
+  T.b = tx(wt('sms'), 'SMS', 50, 570, 400, { cls: 'G', until: wt('due'), dim: wt('aveva'), dimTo: D });
+  T.c = tx(wt('della'), 'della storia', 70, 960, 150, { cls: 'L', until: wt('due'), dim: wt('aveva'), dimTo: D });
+  T.d = tx(wt('aveva'), 'aveva solo', 70, 1120, 110, { cls: 'L', until: wt('due') });
+  T.two = tx(wt('due'), '2', 330, 330, 900, { cls: 'G', until: B[1], from: 'scale', dur: .25 });
+  T.par = tx(wt('parole'), 'parole', 380, 1180, 120, { cls: 'L', until: B[1] });
+  // S1
+  T.ei = tx(B[1] + .05, 'È il', 70, 440, 110, { cls: 'L', until: wt('neil'), dim: wt('3'), dimTo: D });
+  T.di = tx(wt('3'), '3 dicembre', 70, 560, 170, { cls: 'G', until: wt('neil'), dim: wt('1992'), dimTo: D });
+  T.yr = tx(wt('1992'), '1992.', 40, 730, 380, { cls: 'G', until: wt('neil') });
+  T.ne = tx(wt('neil'), 'Neil Papworth', 70, 440, 140, { cls: 'G', until: B[2], dim: wt('scrive'), dimTo: D });
+  T.in = tx(wt('ingegnere'), 'ingegnere,', 70, 600, 96, { cls: 'L', until: B[2], dim: wt('scrive'), dimTo: D });
+  T.an = tx(wt('ventidue'), '22 anni', 560, 600, 96, { cls: 'L', until: B[2], dim: wt('scrive'), dimTo: D });
+  T.sc = tx(wt('scrive'), 'scrive da un computer.', 70, 730, 92, { cls: 'L', until: B[2] });
+  // S2
+  T.de = tx(wt('destinatario'), 'Destinatario', 70, 440, 130, { cls: 'G', until: B[3] });
+  T.vo = tx(wt('dirigente'), 'dirigente Vodafone', 70, 1170, 72, { cls: 'L g', until: B[3] });
+  // S3
+  T.im = tx(wt('messaggio', 0, 3), 'Il messaggio?', 70, 440, 140, { cls: 'G', until: B[4], dim: wt('merry'), dimTo: '#5A5C61' });
+  T.bn = tx(wt('buon'), 'Buon Natale.', 70, 1100, 110, { cls: 'L g', until: B[4] });
+  // S4
+  T.j1 = tx(B[4] + .05, 'Jarvis non poteva', 70, 440, 110, { cls: 'L', until: wt('telefono', 0, 4), dim: wt('rispondere'), dimTo: D });
+  T.j2 = tx(wt('rispondere'), 'nemmeno rispondere.', 70, 580, 120, { cls: 'G', until: wt('telefono', 0, 4) });
+  T.j3 = tx(wt('telefono', 0, 4), 'Il suo telefono', 70, 440, 110, { cls: 'L', until: B[5], dim: wt('scrivere'), dimTo: D });
+  T.j4 = tx(wt('non', 1, 4), 'non sapeva ancora', 70, 570, 110, { cls: 'L', until: B[5], dim: wt('scrivere'), dimTo: D });
+  T.j5 = tx(wt('scrivere'), 'scrivere messaggi.', 70, 700, 124, { cls: 'G', until: B[5] });
+  // S5
+  T.og = tx(B[5] + .05, 'Oggi ne mandiamo', 70, 440, 104, { cls: 'L', until: wt('tutto'), dim: wt('miliardi'), dimTo: '#5A5C61' });
+  T.mi = tx(wt('miliardi'), 'miliardi', 40, 560, 250, { cls: 'G', until: wt('tutto') });
+  T.ogn = tx(wt('ogni'), 'ogni giorno.', 70, 830, 110, { cls: 'L g', until: wt('tutto') });
+  T.tu = tx(wt('tutto'), 'E tutto è partito', 70, 440, 110, { cls: 'L', until: B[6], dim: wt('due', 1), dimTo: D });
+  T.dp = tx(wt('due', 1), 'da due parole.', 70, 570, 150, { cls: 'G', until: B[6] });
+}
+function typed(txt, a, rate = 14) { const n = Math.max(0, Math.floor((tNow - a) * rate)); return txt.slice(0, n); }
+let tNow = 0;
+window.renderAt = function (t) {
+  tNow = t; const k = scn(t), f = Math.round(t * 30), lt = t - B[k]; let bg = PAPER; for (const [c0, c] of CUTS) if (t >= c0) bg = c; const dark = bg !== PAPER;
+  document.body.style.background = bg; const st = document.documentElement.style; st.setProperty('--fg', dark ? PAPER : BLACK); st.setProperty('--sbg', dark ? PAPER : BLACK); st.setProperty('--sfg', dark ? BLACK : PAPER); st.setProperty('--gl', dark ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.055)');
+  $('hud').style.opacity = k < 6 ? 1 : 0; $('sec').textContent = SEC[k];
+  txRender(t); ink(dark);
+  O.phone.visible = O.pc.visible = false; O.bub.forEach(b => b.visible = false);
+  // card digitata
+  const C = $('card'); C.style.opacity = 0; $('rep').style.opacity = 0;
+  const card = (top, lab, txt, a, size, inv) => { C.style.opacity = 1; C.style.top = top + 'px'; C.style.background = inv ? PAPER : BLACK; C.style.color = inv ? BLACK : PAPER; $('clab').textContent = lab; $('ctxt').textContent = typed(txt, a); C.querySelector('.txt').style.fontSize = size + 'px'; $('ccur').style.opacity = Math.floor(t * 2.5) % 2 ? 1 : 0; C.style.transform = `translateY(${(1 - e5(seg(t, a - .25, a + .05))) * 60}px)`; };
+  if (k === 0 && t < wt('due')) { /* solo testo */ }
+  if (k === 1 && t >= wt('neil')) { O.pc.visible = true; const p = pop(t, wt('neil'), .6); O.pc.scale.setScalar(Math.max(.001, p)); O.pc.rotation.set(.18, -.6 + (t - wt('neil')) * .25, 0); O.pc.position.set(0, -2.6, 0);
+    cam.position.set(0, .5, 13); cam.lookAt(0, -.4, 0);
+    if (t >= wt('scrive')) card(1080, 'Da:', 'un computer', wt('computer') - .3, 60, true); }
+  if (k === 2) { O.phone.visible = true; const p = pop(t, wt('telefono', 0, 2) - .1, .6); O.phone.scale.setScalar(Math.max(.001, p * .72)); O.phone.rotation.set(.1, -.55 + lt * .18, -.08); O.phone.position.set(1.4, -1.2, 0);
+    cam.position.set(0, 0, 13); cam.lookAt(0, -.6, 0); card(620, 'A:', 'Richard Jarvis', wt('richard') - .4, 64, false); C.style.right = '330px'; }
+  else C.style.right = '70px';
+  if (k === 3 && t >= wt('merry')) card(650, 'Messaggio · 3/12/1992', 'MERRY\nCHRISTMAS', wt('merry') - .15, 116, true);
+  if (k === 4) { const R2 = $('rep'), a = wt('rispondere'); if (t < wt('telefono', 0, 4)) { R2.style.opacity = 1; R2.style.transform = `scale(${pop(t, a - .1, .45)})`; R2.querySelector('i').style.transform = `scaleX(${e5(seg(t, a + .45, a + .8))}) rotate(-4deg)`; }
+    if (t >= wt('telefono', 0, 4)) { O.phone.visible = true; O.phone.scale.setScalar(Math.max(.001, pop(t, wt('telefono', 0, 4), .5))); O.phone.rotation.set(.25, -.4 + (t - wt('telefono', 0, 4)) * .5, .1); O.phone.position.set(0, -2.9, 0); cam.position.set(0, 0, 13); cam.lookAt(0, -.6, 0);
+      O.phone.keys.forEach((kk, i) => kk.visible = Math.floor(t * 8 + i) % 3 !== 0 || t < wt('scrivere')); } }
+  if (k === 5 && t < wt('tutto')) { const a = wt('miliardi') - .3; O.bub.forEach((b, i) => { const d = t - a - rnd(i) * .6; b.visible = d > 0; const z = -40 + ((d * 14 + rnd(i + 9) * 40) % 46); b.position.set((rnd(i + 1) - .5) * 14, (rnd(i + 2) - .5) * 12 - 7, z); b.rotation.z = (rnd(i + 3) - .5) * .5; });
+    cam.position.set(0, 0, 12); cam.lookAt(0, -1, 0); }
+  if (k === 5 && t >= wt('tutto')) card(900, 'Messaggio · 3/12/1992', 'MERRY CHRISTMAS', wt('tutto') - 1e3, 70, false);
+  R.render(scene, cam);
+  subs(t, B[6]); cta(t, B[6], wt('siti') + .3, wt('link') + .2); grain(f);
+};
+Promise.all(['700 100px "Bricolage Grotesque"', '400 100px "Bricolage Grotesque"', '600 30px "IBM Plex Mono"', '500 30px "IBM Plex Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  CUTS = [[0, PAPER], [wt('due'), BLACK], [B[1], PAPER], [wt('neil'), BLACK], [B[2], PAPER], [wt('messaggio', 0, 3), BLACK], [B[4], PAPER], [B[5], BLACK], [wt('tutto'), PAPER], [B[6], '#15170F']];
+  init(); buildText(); ctaBuild(); window.DURATION = END;
+});
+</script></body></html>

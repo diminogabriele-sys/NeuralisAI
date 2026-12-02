@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Un tweet di cinque parole è stato venduto per quasi tre milioni di dollari."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "È il primo tweet di Jack Dorsey, del 2006: just setting up my twttr."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Nel marzo 2021 viene venduto come NFT, per circa due virgola nove milioni di dollari."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Un anno dopo, il compratore lo rimette in vendita a quarantotto milioni."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Le offerte si fermano a poche migliaia di dollari. Il valore dell'hype può sparire in fretta."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}

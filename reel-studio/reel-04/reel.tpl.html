@@ -1,0 +1,240 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 04 · Scroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--fg:#E4E7EE;--bgc:#101426;--sbg:#E4E7EE;--sfg:#101426}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101426}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1;padding:.06em .14em .1em .08em;margin-left:-.08em;color:var(--fg)}
+.kt>span{display:inline-block}
+.A{font-family:'Archivo';font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+.S{font-family:'Instrument Serif';font-style:italic;letter-spacing:-.01em}
+.M{font-family:'JetBrains Mono';font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.bx>span{background:var(--bgc);padding:0 .14em}
+.rd>span{color:#FF2E4D}
+#dot{position:absolute;border-radius:50%;background:#FF2E4D;z-index:12;width:100px;height:100px;left:0;top:0}
+#ring{position:absolute;border-radius:50%;border:6px solid #FF2E4D;z-index:12;width:100px;height:100px;opacity:0}
+#hud{position:absolute;inset:0;z-index:20;font-family:'JetBrains Mono';font-weight:500;font-size:28px;letter-spacing:.12em;color:var(--fg);text-transform:uppercase}
+#hud .l{position:absolute;left:70px;top:250px}#hud .l b{font-weight:700;color:#FF2E4D}
+#hud .r{position:absolute;right:70px;top:250px;text-align:right}
+#hud .rule{position:absolute;left:70px;right:70px;top:300px;height:3px;background:currentColor;opacity:.25}
+#hud .prog{position:absolute;left:70px;top:300px;height:3px;background:currentColor}
+#hud .beats{position:absolute;left:70px;top:322px;display:flex;gap:10px}#hud .beats i{width:16px;height:16px;border:2px solid currentColor}#hud .beats i.on{background:currentColor}
+#hud .tc{position:absolute;right:70px;top:318px}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:var(--sbg);color:var(--sfg);font-family:'Archivo';font-weight:800;font-size:60px;letter-spacing:-.01em;padding:12px 26px 16px;border-radius:14px}
+#sub span{display:inline-block;margin:0 .17em}#sub span.on{color:#FF2E4D}
+#fx{position:absolute;inset:0;z-index:11;pointer-events:none}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div id="ring"></div><div id="dot"></div>
+<div id="hud"><div class="l">VIRALE · <b>EP.01</b></div><div class="r" id="chap"></div><div class="rule"></div><div class="prog" id="prog"></div>
+ <div class="beats" id="beats"><i></i><i></i><i></i><i></i></div><div class="tc" id="tc"></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640" style="width:1080px;height:1920px"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const INK = '#101426', LAV = '#C9B8FF', MINT = '#A6EFD2', GREY = '#E4E7EE', RED = '#FF2E4D';
+const DARK = c => c === INK || c === '#15170F';
+const CHAP = ['01 · IL GESTO', '02 · SCROLL INFINITO', '03 · TIRA E AGGIORNA', '04 · LA SLOT', '05 · LA SORPRESA', ''];
+let CUTS, bgNow = '#101426';
+
+// ---------- three ----------
+let R, scene, cam; const O = {};
+function card() { // un post del feed fatto di punti
+  const p = [], c = [], hi = lin(LAV), lo = lin('#4A4F7A'), mid = lin('#8C90C4');
+  const add = (x, y, col) => { p.push(x, y, 0); c.push(col.r, col.g, col.b); };
+  const W = 3.6, H = 4.8, s = .1;
+  for (let x = -W / 2; x <= W / 2; x += s) { add(x, H / 2, hi); add(x, -H / 2, hi); }
+  for (let y = -H / 2; y <= H / 2; y += s) { add(-W / 2, y, hi); add(W / 2, y, hi); }
+  for (let a = 0; a < 6.28; a += .35) add(-1.35 + Math.cos(a) * .26, 1.85 + Math.sin(a) * .26, hi);
+  for (let x = -.9; x < .5; x += .12) add(x, 1.9, mid);
+  for (let x = -.9; x < -.1; x += .12) add(x, 1.7, lo);
+  for (let x = -1.6; x <= 1.6; x += .16) for (let y = -1.1; y <= 1.35; y += .16) add(x, y, rnd(x * 7 + y * 13) > .5 ? mid : lo);
+  for (let x = -1.6; x <= 1.3; x += .12) add(x, -1.5, mid);
+  for (let x = -1.6; x <= .4; x += .12) add(x, -1.75, lo);
+  for (let i = 0; i < 4; i++) for (let a = 0; a < 6.28; a += .5) add(-1.5 + i * .55 + Math.cos(a) * .12, -2.1 + Math.sin(a) * .12, lo);
+  const g = new THREE.Group(); g.add(new THREE.Points(ptsGeo(p, c), ptsMat(.075)));
+  const b = new THREE.Points(ptsGeo([1.45, 2.0, .05]), ptsMat(.55, RED)); g.add(b); return g;
+}
+const SYM = 6, SYMH = 0; // simboli del rullo: 0 cuore, 1 sette, 2 fumetto, 3 stella, 4 vuoto, 5 sette
+function drawSym(g, k, cx, cy, s) {
+  g.save(); g.translate(cx, cy); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = s * .14;
+  if (k === 0) { g.beginPath(); g.moveTo(0, s * .38); g.bezierCurveTo(-s * .62, -s * .05, -s * .32, -s * .52, 0, -s * .2); g.bezierCurveTo(s * .32, -s * .52, s * .62, -s * .05, 0, s * .38); g.fill(); }
+  if (k === 1 || k === 5) { g.font = `900 ${s * .9}px Archivo`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('7', 0, s * .04); }
+  if (k === 2) { g.beginPath(); g.roundRect ? g.roundRect(-s * .4, -s * .32, s * .8, s * .52, s * .14) : g.rect(-s * .4, -s * .32, s * .8, s * .52); g.fill(); g.beginPath(); g.moveTo(-s * .2, s * .15); g.lineTo(-s * .28, s * .4); g.lineTo(0, s * .18); g.fill(); }
+  if (k === 3) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * .17 : s * .4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); }
+  if (k === 4) { g.beginPath(); g.arc(0, 0, s * .3, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-s * .38, s * .38); g.lineTo(s * .38, -s * .38); g.stroke(); }
+  g.restore();
+}
+function reel() { // cilindro di punti con 6 simboli; i cuori in un oggetto a parte (rossi)
+  const R0 = 1.15, Wd = 1.25, cell = 110, W = cell * SYM, H = 120;
+  const pts = sample(W, H, (g) => { for (let k = 0; k < SYM; k++) drawSym(g, k, (k + .5) * cell, H / 2, 100); }, 4);
+  const a = [], h = [];
+  pts.forEach(([u, v]) => { const ang = u * Math.PI * 2, x = (v - .5) * Wd; const k = Math.floor(u * SYM); (k === 0 ? h : a).push(x, Math.sin(ang) * R0, Math.cos(ang) * R0); });
+  for (let i = 0; i < 90; i++) { const ang = i / 90 * 6.283; [-.66, .66].forEach(x => a.push(x, Math.sin(ang) * R0, Math.cos(ang) * R0)); }
+  const g = new THREE.Group(); g.occ = new THREE.Mesh(new THREE.CylinderGeometry(R0 * .97, R0 * .97, Wd * 1.12, 48), new THREE.MeshBasicMaterial({ color: lin(INK), toneMapped: false })); g.occ.rotation.z = Math.PI / 2; g.add(g.occ); g.sym = new THREE.Points(ptsGeo(a), ptsMat(.06, GREY)); g.hrt = new THREE.Points(ptsGeo(h), ptsMat(.065, RED)); g.add(g.sym, g.hrt); return g;
+}
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding;
+  scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(38, 1080 / 1920, .1, 200);
+  // feed infinito
+  O.feed = new THREE.Group(); O.cards = []; for (let i = 0; i < 9; i++) { const c = card(); O.feed.add(c); O.cards.push(c); } scene.add(O.feed);
+  // slot machine
+  O.slot = new THREE.Group(); O.reels = [-1.45, 0, 1.45].map(x => { const r = reel(); r.position.x = x; O.slot.add(r); return r; });
+  const fr = []; const fx = 2.35, fy = 1.6; for (let x = -fx; x <= fx; x += .09) fr.push(x, fy, 1.3, x, -fy, 1.3); for (let y = -fy; y <= fy; y += .09) fr.push(-fx, y, 1.3, fx, y, 1.3);
+  for (let x = -fx + .3; x <= fx - .3; x += .09) fr.push(x, -fy - .35, 1.3); // feritoia
+  O.frame = new THREE.Points(ptsGeo(fr), ptsMat(.07, GREY)); O.slot.add(O.frame);
+  O.lever = new THREE.Group(); O.lever.position.set(2.75, 0, 1.0); const lv = []; for (let y = 0; y <= 1.9; y += .08) lv.push(0, y, 0); O.lever.add(new THREE.Points(ptsGeo(lv), ptsMat(.08, GREY))); O.knob = new THREE.Object3D(); O.knob.position.y = 2.05; O.lever.add(O.knob); O.slot.add(O.lever);
+  const lb = []; for (let a = 0; a < 6.28; a += .25) lb.push(Math.cos(a) * .22 + 2.75, Math.sin(a) * .22, 1.0); O.frame2 = new THREE.Points(ptsGeo(lb), ptsMat(.07, GREY)); O.slot.add(O.frame2);
+  scene.add(O.slot);
+  // griglia della sorpresa -> sfera
+  const N = 34 * 50, gp = [], sp = []; O.N = N;
+  for (let j = 0; j < 50; j++) for (let i = 0; i < 34; i++) gp.push((i - 16.5) * .32, 0, (j - 30) * .32);
+  for (let k = 0; k < N; k++) { const y = 1 - 2 * (k + .5) / N, r = Math.sqrt(1 - y * y), th = k * 2.39996; sp.push(Math.cos(th) * r * 2.6, y * 2.6, Math.sin(th) * r * 2.6); }
+  O.gp = gp; O.sp = sp; O.grid = new THREE.Points(ptsGeo(gp.slice()), ptsMat(.095, INK)); scene.add(O.grid);
+  O.red = []; for (let k = 0; k < 46; k++) O.red.push(Math.floor(rnd(k * 3.3 + 1) * N));
+  O.redP = new THREE.Points(ptsGeo(new Array(46 * 3).fill(0)), ptsMat(.26, RED)); scene.add(O.redP);
+}
+function proj(obj) { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.project(cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; }
+function after(it, k = .14) { const r = it.s.getBoundingClientRect(); const fs = parseFloat(it.d.style.fontSize); return [r.right + fs * k, r.bottom - fs * .3]; }
+
+// ---------- testi ----------
+const T = {};
+function buildText() {
+  const W = s => wt(s, 0, null);
+  // S0
+  T.q = tx(.05, 'QUESTO', 70, 470, 210, { cls: 'A', until: wt('progettato'), wdth: [125, 92] });
+  T.g = tx(wt('gesto'), 'GESTO', 70, 680, 210, { cls: 'A', until: wt('progettato'), wdth: [62, 125], wdur: .5 });
+  T.es = tx(wt('progettato'), 'è stato', 70, 560, 110, { cls: 'S', until: wt('non', 0, 0) });
+  T.pr = tx(wt('progettato'), 'PROGETTATO', 50, 700, 168, { cls: 'A', until: wt('non', 0, 0), wdth: [62, 100], wdur: .7 });
+  T.pn = tx(wt('non', 0, 0), 'per non farti', 70, 560, 120, { cls: 'S', until: B[1] });
+  T.sm = tx(wt('smettere'), 'SMETTERE', 70, 720, 172, { cls: 'A', until: B[1], wdth: [125, 78], wdur: .4 });
+  // S1
+  T.nel = tx(wt('nel'), 'NEL', 70, 440, 44, { cls: 'M', until: wt('scroll') });
+  T.y1 = tx(wt('nel'), '2006', 50, 500, 340, { cls: 'A', until: wt('scroll'), fn: (it, t) => { it.s.textContent = Math.round(lerp(1989, 2006, eo(seg(t, wt('nel'), wt('2006') + .5)))); } });
+  T.aza = tx(wt('aza'), 'AZA RASKIN', 70, 900, 128, { cls: 'A', until: wt('scroll'), wdth: [62, 96] });
+  T.inv = tx(wt('inventa'), 'inventa lo…', 70, 1060, 110, { cls: 'S', until: wt('scroll') });
+  T.sc = tx(wt('scroll'), 'SCROLL', 70, 430, 220, { cls: 'A', until: B[2], wdth: [62, 100], wdur: .5, dim: wt('la', 0, 1) });
+  T.inf = tx(wt('infinito'), 'infinito', 80, 650, 150, { cls: 'S rd', until: B[2], dim: wt('la', 0, 1) });
+  T.p1 = tx(wt('la', 0, 1), 'LA PAGINA', 70, 860, 120, { cls: 'A bx', until: B[2], dim: wt('non', 0, 1) });
+  T.p2 = tx(wt('non', 0, 1), 'NON FINISCE', 70, 990, 120, { cls: 'A bx', until: B[2], dim: wt('più') });
+  T.p3 = tx(wt('più'), 'PIÙ', 70, 1120, 120, { cls: 'A bx rd', until: B[2] });
+  // S2
+  T.dad = tx(wt('due'), 'DUE ANNI DOPO', 70, 440, 44, { cls: 'M', until: wt('tira') });
+  T.y2 = tx(wt('due'), '2008', 50, 500, 340, { cls: 'A', until: wt('tira'), fn: (it, t) => { it.s.textContent = Math.round(lerp(2006, 2008, eo(seg(t, wt('due') + .3, wt('dopo') + .4)))); } });
+  T.ti = tx(wt('tira'), 'TIRA', 70, 430, 230, { cls: 'A', until: wt('funziona'), wdth: [125, 70], wdur: .8 });
+  T.pa = tx(wt('aggiornare'), 'per aggiornare', 74, 660, 120, { cls: 'S', until: wt('funziona') });
+  T.cu = tx(wt('come'), 'COME UNA', 70, 440, 44, { cls: 'M', until: B[3] });
+  T.sl = tx(wt('slot'), 'SLOT MACHINE', 64, 500, 150, { cls: 'A', until: B[3], wdth: [62, 92], wdur: .5 });
+  // S3
+  T.tr = tx(wt('tiri'), 'TIRI…', 70, 430, 230, { cls: 'A', until: wt('like') });
+  T.ns = tx(wt('non', 0, 3), 'e non sai cosa uscirà', 74, 680, 92, { cls: 'S', until: wt('like') });
+  T.lk = tx(wt('like'), 'UN LIKE?', 70, 440, 190, { cls: 'A', until: wt('messaggio'), wdth: [62, 100] });
+  T.ms = tx(wt('messaggio'), 'UN MESSAGGIO?', 60, 470, 132, { cls: 'A', until: wt('niente'), wdth: [62, 88] });
+  T.ni = tx(wt('niente'), 'NIENTE?', 70, 440, 200, { cls: 'A', until: B[4], wdth: [125, 78] });
+  // S4
+  T.ep = tx(B[4] + .05, 'È PROPRIO', 70, 440, 44, { cls: 'M bx', until: wt('incollato') });
+  T.so = tx(wt('sorpresa'), 'LA SORPRESA', 60, 500, 162, { cls: 'A bx', until: wt('incollato'), wdth: [62, 92] });
+  T.tt = tx(wt('tiene'), 'che ti tiene', 74, 700, 110, { cls: 'S bx', until: wt('incollato') });
+  T.in = tx(wt('incollato'), 'INCOLLATO', 60, 440, 186, { cls: 'A', until: wt('oggi'), wdth: [125, 88], wdur: .35 });
+  T.og = tx(wt('oggi'), 'AZA RASKIN · BBC, 2018', 70, 560, 40, { cls: 'M', until: B[5] });
+  T.se = tx(wt('raskin', 1), 'e oggi', 70, 640, 130, { cls: 'S', until: B[5], dim: wt('si') });
+  T.pe = tx(wt('si'), 'si è pentito', 70, 790, 170, { cls: 'S', until: B[5] });
+}
+
+// ---------- render ----------
+const fx = () => $('fx').getContext('2d');
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30); let bg = INK; for (const [c0, c] of CUTS) if (t >= c0) bg = c;
+  bgNow = bg; const dark = DARK(bg); document.body.style.background = bg; R.setClearColor(lin(bg));
+  const st = document.documentElement.style; st.setProperty('--fg', dark ? GREY : INK); st.setProperty('--bgc', bg); st.setProperty('--sbg', dark ? GREY : INK); st.setProperty('--sfg', dark ? INK : GREY);
+  // HUD
+  $('hud').style.opacity = k < 5 ? 1 : 0; $('chap').textContent = CHAP[k]; $('prog').style.width = (940 * t / END) + 'px';
+  const bt = Math.floor(t * BPM / 60); [...$('beats').children].forEach((b, i) => b.className = bt % 4 === i ? 'on' : '');
+  $('tc').textContent = '00:' + String(Math.floor(t)).padStart(2, '0') + ':' + String(f % 30).padStart(2, '0');
+  txRender(t);
+  // 3D: tutto spento, poi accendo per scena
+  O.feed.visible = O.slot.visible = O.grid.visible = O.redP.visible = false;
+  const g2 = fx(); g2.clearRect(0, 0, 1080, 1920);
+  let dot = null, ring = 0; // dot = [x, y, r]
+  const T0 = B[k], lt = t - T0;
+
+  if (k === 0) {
+    const sw = t - .4; // gesto del pollice: due flick verso l'alto con scia
+    let y = 1150, sy = 1;
+    if (sw > 0 && t < wt('progettato')) { const c = (sw % .45) / .45, n = Math.floor(sw / .45); y = 1250 - 420 * e5(c); sy = 1 + .5 * Math.sin(Math.PI * cl(c * 2)); for (let i = 1; i < 7; i++) { const cc = cl(c - i * .035); g2.fillStyle = `rgba(255,46,77,${.18 - i * .022})`; g2.beginPath(); g2.arc(540, 1250 - 420 * e5(cc), 34, 0, 7); g2.fill(); } }
+    dot = [540, y, 36 * pop(t, .05, .4)];
+    if (t >= wt('progettato')) { const r = T.pr.s.getBoundingClientRect(); dot = [r.right - 30 + Math.sin(t * 9) * 4, r.top + 10, 30 * (1 + .15 * Math.sin(t * 12))]; }
+    if (t >= wt('non', 0, 0)) dot = [lerp(900, 0, 0) , 1150, 34];
+    if (t >= wt('smettere')) { const [x, y2] = after(T.sm, .12); const p = e5(seg(t, wt('smettere') + .1, wt('smettere') + .45)); dot = [lerp(900, x, p), lerp(1150, y2, p), lerp(34, 26, p)]; }
+  }
+  if (k === 1) {
+    if (t < wt('scroll')) { const r = T.y1.s.getBoundingClientRect(); dot = [r.right + 10, r.top + 60, 44 * pop(t, wt('2006') + .3, .4)];
+      if (t > wt('aza')) { const [x, y] = after(T.aza, .12); const p = e5(seg(t, wt('aza'), wt('aza') + .4)); dot = [lerp(dot[0], x, p), lerp(dot[1], y, p), lerp(44, 22, p)]; } }
+    else {
+      O.feed.visible = true; const ls = t - wt('scroll'); const s = ls * 6.5 + 2.5 * (1 - Math.exp(-ls * 3));
+      O.cards.forEach((c, i) => { let y = ((i * 5.4 + s) % (9 * 5.4)); c.position.set(0, y - 30, 0); });
+      O.feed.rotation.set(-.55, .38, .12); O.feed.position.set(.6, -2.2, 0);
+      cam.position.set(0, 0, 15 - ls * .4); cam.lookAt(0, -.4, 0);
+      dot = null;
+    }
+  }
+  if (k === 2) {
+    if (t < wt('tira')) { const r = T.y2.s.getBoundingClientRect(); dot = [r.right + 10, r.top + 60, 44]; }
+    else if (t < wt('funziona')) { // tira per aggiornare: il punto tirato giù su un elastico, poi rilasciato, poi spinner
+      const a = wt('tira'), rl = wt('aggiornare') + .25; const pull = eo(seg(t, a, rl)); const back = seg(t, rl, rl + .7);
+      const y = 880 + 330 * pull * (1 - spr(back * 1.6)) ; dot = [540, y, 40 + 10 * pull * (1 - back)];
+      g2.strokeStyle = INK; g2.lineWidth = 5; g2.beginPath(); g2.moveTo(540, 860); g2.quadraticCurveTo(540 + Math.sin(t * 20) * 8 * (1 - back), (860 + y) / 2, 540, y); g2.stroke();
+      if (back > .3) { const sp = (t - rl) * 9; for (let i = 0; i < 8; i++) { const an = sp + i * .785; g2.fillStyle = `rgba(16,20,38,${(i + 1) / 8})`; g2.beginPath(); g2.arc(540 + Math.cos(an) * 120, y + Math.sin(an) * 120, 13, 0, 7); g2.fill(); } }
+    } else slotFrame(t, (d) => dot = d);
+  }
+  if (k === 3) slotFrame(t, (d) => dot = d);
+  if (k === 4) {
+    const inc = wt('incollato'), og = wt('oggi');
+    if (t < og) {
+      O.grid.visible = O.redP.visible = true; const pos = O.grid.geometry.attributes.position; const m = e5(seg(t, inc - .1, inc + .55));
+      for (let i = 0; i < O.N; i++) { const w = Math.sin(O.gp[i * 3] * .8 + lt * 3) * .25 + Math.cos(O.gp[i * 3 + 2] * .6 + lt * 2) * .25; pos.array[i * 3] = lerp(O.gp[i * 3], O.sp[i * 3], m); pos.array[i * 3 + 1] = lerp(w, O.sp[i * 3 + 1], m); pos.array[i * 3 + 2] = lerp(O.gp[i * 3 + 2], O.sp[i * 3 + 2], m); }
+      pos.needsUpdate = true; O.grid.material.color = lin(t >= inc ? LAV : INK);
+      const rp = O.redP.geometry.attributes.position; O.red.forEach((id, j) => { const ta = B[4] + .2 + rnd(j * 5.1) * (inc - B[4]); const on = t > ta && (t - ta) % 1.7 < .6 || m > .5; rp.array[j * 3] = pos.array[id * 3]; rp.array[j * 3 + 1] = on ? pos.array[id * 3 + 1] + .05 : 999; rp.array[j * 3 + 2] = pos.array[id * 3 + 2]; }); rp.needsUpdate = true;
+      O.grid.rotation.set(0, lt * .25 + m * 1.5, 0); O.redP.rotation.copy(O.grid.rotation);
+      cam.position.set(Math.sin(lt * .4) * 2, lerp(6.5, 1.5, m), lerp(9, 8.5, m)); cam.lookAt(0, lerp(-1.6, -1.9, m), lerp(1.5, 0, m));
+    } else { const [x, y] = after(T.pe, .1); const p = e5(seg(t, wt('pentito') + .2, wt('pentito') + .8)); dot = [lerp(540, x, p), lerp(1180, y, p), lerp(60, 24, p) * pop(t, og, .5)];
+      const out = seg(t, B[5] - .3, B[5] + .05); if (out > 0) dot = [dot[0], dot[1], lerp(dot[2], 2300, ei(out))]; }
+  }
+  if (k === 5) dot = null;
+  // punto rosso
+  const D = $('dot'); if (dot && dot[2] > .5) { D.style.opacity = 1; D.style.width = D.style.height = dot[2] * 2 + 'px'; D.style.transform = `translate(${dot[0] - dot[2]}px,${dot[1] - dot[2]}px)`; } else D.style.opacity = 0;
+  cam.aspect = 1080 / 1920; cam.updateProjectionMatrix(); R.render(scene, cam);
+  subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f);
+};
+function slotFrame(t, setDot) {
+  O.slot.visible = true; const a = wt('funziona'), pullT = wt('tiri'), lt = t - a;
+  const s = pop(t, a, .55); O.slot.scale.setScalar(Math.max(.001, s));
+  O.slot.rotation.set(-.08 + Math.sin(lt * .7) * .05, Math.sin(lt * .5) * .28 - .1, 0);
+  const lightBg = t >= wt('like') && t < wt('niente'); const fc = lin(lightBg ? INK : GREY);
+  [O.frame, O.frame2, O.lever.children[0]].forEach(p => p.material.color = fc); O.reels.forEach(r => { r.sym.material.color = fc; r.occ.material.color = lin(bgNow); });
+  // leva
+  const pl = seg(t, pullT, pullT + .25), rel = seg(t, pullT + .35, pullT + .9); O.lever.rotation.x = -1.9 * eo(pl) * (1 - spr(rel * 1.6));
+  // rulli: si fermano su cuore, fumetto, vuoto
+  const stops = [wt('like'), wt('messaggio'), wt('niente')], tgt = [0, 2, 4];
+  O.reels.forEach((r, i) => { const target = ((tgt[i] + .5) / SYM) * Math.PI * 2, N = 5 + i * 2, off = 1.3 + i * .7; const p = seg(t, pullT + .1, stops[i]);
+    const eob = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+    const idle = t < pullT ? Math.sin(t * 1.5 + i) * .08 : 0; r.rotation.x = target + (Math.PI * 2 * N + off) * (1 - eob(p)) + idle; });
+  O.slot.position.x = -.12; cam.position.set(0, .3, 17 + Math.sin(lt * .6) * .4 - (t > wt('like') ? .8 : 0)); cam.lookAt(0, 1.0, 0); cam.updateMatrixWorld(); O.slot.updateMatrixWorld();
+  const [x, y] = proj(O.knob); setDot([x, y, 34 * s]);
+  // lampo quando un rullo si ferma
+  stops.forEach((st, i) => { const d = t - st; if (d > 0 && d < .35) { const [rx, ry] = proj(O.reels[i]); const g = fx(); g.strokeStyle = RED; g.lineWidth = 8; g.globalAlpha = 1 - d / .35; g.beginPath(); g.arc(rx, ry, 80 + d * 500, 0, 7); g.stroke(); g.globalAlpha = 1; } });
+}
+Promise.all(['900 100px Archivo', 'italic 100px "Instrument Serif"', '700 30px "JetBrains Mono"', '500 30px "JetBrains Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  CUTS = [[0, INK], [wt('progettato'), LAV], [wt('non', 0, 0), INK], [B[1], GREY], [wt('scroll'), INK], [B[2], MINT], [wt('funziona'), INK],
+    [wt('like'), LAV], [wt('messaggio'), MINT], [wt('niente'), INK], [B[4], GREY], [wt('incollato'), INK], [wt('oggi'), GREY], [B[5], '#15170F']];
+  init(); buildText(); ctaBuild(); window.DURATION = END;
+});
+</script></body></html>

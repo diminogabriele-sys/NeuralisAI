@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Un gioco di cinque lettere è stato comprato dal New York Times."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Josh Wardle lo crea per la sua compagna, appassionata di giochi di parole."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Ottobre 2021: lo mette online. Una parola al giorno, sei tentativi, niente pubblicità."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "A novembre lo giocano novanta persone. Due mesi dopo, centinaia di migliaia."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "A fine gennaio 2022 il New York Times lo compra per una cifra a sette zeri. E il gioco resta gratis."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+  }
+ ]
+}
