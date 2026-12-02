@@ -25,6 +25,24 @@ I contenuti hanno due funzioni diverse. Il mix serve a far crescere il profilo e
 
 Dopo 2 settimane teniamo gli orari che rendono di più.
 
+## Già pubblicati: non ripetere
+- **Reel AI di ottobre (01–05):** come risponde ChatGPT, storia dell'AI in pixel art, come l'AI vede una foto, parole dell'AI usate male, cos'è un prompt.
+- **Reel 07–17 (novembre, alle 18:30):**
+  - 07 primo selfie (1839);
+  - 08 prime emoji (176);
+  - 09 l'uovo che ha battuto Kylie Jenner;
+  - 10 l'hashtag nato da un tweet;
+  - 11 primo video di YouTube;
+  - 12 Gangnam Style e il contatore di YouTube;
+  - 13 effetto Streisand;
+  - 14 Wordle comprato dal New York Times;
+  - 15 la foto del Papa col piumino fatta con l'AI;
+  - 16 il mito del pesce rosso;
+  - 17 il numero di Dunbar.
+- **Reel 04–06 di novembre: tema da confermare.**
+
+Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem Shake, video verticali, gatti di internet) **non è mai uscito**: i crediti OpenAI erano finiti. I copioni sono pronti e verificati nella sessione "Reel Studio Kit" sul laptop, quindi li riusiamo a dicembre.
+
 ## Calendario
 
 ### Settimana 1 (3–6 dicembre): partenza
@@ -37,28 +55,28 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
 ### Settimana 2 (7–13 dicembre; l'8 è festa, non pubblichiamo)
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
-| **Lun 7** | 🔥 | Reel | **Questo gesto è stato progettato per non farti smettere** (scroll infinito e slot machine) | Copione già pronto. Stile da scegliere. |
+| **Lun 7** | 🔥 | Reel | **Questo gesto è stato progettato per non farti smettere** (scroll infinito e slot machine) | Copione già pronto. ⚠️ Verificare che non sia uno dei reel 04–06 di novembre: in quel caso va sostituito con «Perché i video verticali hanno vinto». |
 | **Mer 9** | 🎯 | Reel | **3 segnali che il tuo sito ti sta facendo perdere clienti** | Lento da mobile, nessun invito all'azione chiaro, nessuna risposta veloce ai contatti. |
 | **Gio 10** | 🔥 | Reel | **All I Want for Christmas: la canzone che torna ogni anno** | Gancio stagionale. *Da verificare: primo posto nella classifica Billboard nel 2019, 25 anni dopo l'uscita.* |
 | **Ven 11** | 📐 | Reel | **Planimetria · reel 1 di 3** (presentazione) | Reel fornito da Gabriele. Gancio consigliato: «Sto costruendo un programma per elettricisti». CTA: «Scrivi PLANIMETRIA in DM». |
-| **Dom 13** | 🔥 | Reel | **Il primo video di YouTube dura 19 secondi** | Copione già pronto, fatti verificati. |
+| **Dom 13** | 🔥 | Reel | **Il pulsante «Mi piace» doveva chiamarsi Awesome** | Copione del lotto 3, già pronto e verificato (Awesome nel 2007, lancio a febbraio 2009). |
 
 ### Settimana 3 (14–20 dicembre)
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
 | **Lun 14** | 🔥 | Reel | **Blu e nero o bianco e oro? Il vestito che ha diviso internet** | #TheDress, 2015. Stile: illusioni ottiche 3D. |
 | **Mer 16** | 🎯 | Carosello | **5 automazioni da attivare prima di gennaio** | Risposte automatiche, preventivi, promemoria agli appuntamenti, recensioni, report. Da salvare. |
-| **Gio 17** | 🔥 | Reel | **Un uovo ha battuto Kylie Jenner** | Il post con più like di Instagram (2019). Stile claymation. |
+| **Gio 17** | 🔥 | Reel | **FOMO, la paura di perderti qualcosa, e il rimedio JOMO** | Copione del lotto 3. Perfetto per le feste: «la gioia di perderti qualcosa». |
 | **Ven 18** | 🎯 | Reel | **Cosa fa un assistente AI alle 3 di notte mentre tu dormi** | Demo animata di una chat su sito o social. CTA: call gratuita. |
 | **Dom 20** | 🎯 | Post / reel offerta | **Il regalo per la tua attività: un'ora risparmiata al giorno nel 2027** | Offerta: call gratuita di analisi, **15 posti** a dicembre. CTA: «Scrivi REGALO in DM». |
 
 ### Settimana 4 (21–27 dicembre; 24–26 pausa)
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
-| **Lun 21** | 🔥 | Reel | **La foto del Papa col piumino era finta: 4 indizi per riconoscere le immagini AI** | Virale e utile insieme: rafforza la tua credibilità sull'AI. |
+| **Lun 21** | 🔥 | Reel | **Un tweet venduto per 2,9 milioni… e poi rimesso in vendita a 48** | Copione del lotto 3 (Jack Dorsey, NFT, 2021–2022). |
 | **Mar 22** | 📐 | Reel | **Planimetria · reel 2 di 3** | Reel fornito da Gabriele. CTA: «Scrivi PLANIMETRIA in DM». |
 | **Mer 23** | 🎯 | Reel | **Quanto costa un sito? La risposta onesta** | Spiega da cosa dipende il prezzo, senza dare cifre. CTA: «Scrivi SITO in DM per un preventivo». |
-| **Dom 27** | 🔥 | Reel | **Un secchio d'acqua ha raccolto milioni** (Ice Bucket Challenge) | Ripartenza leggera dopo Natale. |
+| **Dom 27** | 🔥 | Reel | **Un secchio d'acqua ha raccolto milioni** (Ice Bucket Challenge) | Copione del lotto 3, già verificato. Ripartenza leggera dopo Natale. |
 
 ### Settimana 5 (28–31 dicembre): chiusura dell'anno
 | Data | Tipo | Formato | Tema / gancio | Note |
@@ -67,7 +85,7 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
 | **Mar 29** | 🎯 | Reel | **Obiettivi 2027 per la tua attività: sito, automazioni, contenuti** | Tono motivazionale. CTA: prenota la call di gennaio. |
 | **Mer 30** | 🎯 | Carosello | **Il 2026 di Neuralis Studio** | Solo lavori e risultati veri: progetti consegnati, Instagram Autopilot, l'anteprima di Planimetria. **Non citare SpotMeFit.** Mai numeri inventati. |
 
-**Riserve** (se un tema va forte o uno non convince): Gangnam Style e il contatore di YouTube, «Come nasce un sito con Neuralis in 4 passaggi», Tralalero Tralala e l'"Italian brainrot", il mito del pesce rosso, l'effetto Streisand, perché i video verticali hanno vinto, Wordle.
+**Riserve** (temi mai pubblicati): Harlem Shake e la classifica Billboard, perché i video verticali hanno vinto, perché il gatto è il re dei meme (tutti con copione del lotto 3 già pronto); Rickroll, Pokémon GO, Tralalero Tralala e l'Italian brainrot, il meme del fidanzato distratto; «Come nasce un sito con Neuralis in 4 passaggi».
 
 ## Come mi regolo durante il mese
 - **Ogni domenica sera**, revisione dei risultati della settimana:
