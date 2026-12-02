@@ -1,6 +1,6 @@
 # Calendario contenuti di dicembre 2026: Neuralis Studio
 
-**19 contenuti, 4–5 a settimana. Il calendario si adatta ogni settimana in base ai risultati.**
+**20 contenuti, 4–5 a settimana: reel virali, contenuti per i clienti e 3 reel di Planimetria. Il calendario si adatta ogni settimana in base ai risultati.**
 
 ## La strategia in breve
 I contenuti hanno due funzioni diverse. Il mix serve a far crescere il profilo e a trasformare chi arriva in clienti.
@@ -9,6 +9,12 @@ I contenuti hanno due funzioni diverse. Il mix serve a far crescere il profilo e
 |---|---|---|---|---|
 | 🔥 **Reel virali** (fenomeni dei social e di internet) | **Portare persone nuove**: copertura e condivisioni | ~55% | Uno stile 3D diverso per ogni reel, voce discorsiva e sottotitoli. Il brand compare solo nella CTA finale. | copertura, % di visione oltre i 3 s, condivisioni, nuovi follower |
 | 🎯 **Contenuti per chiudere clienti** (reel utili, caroselli, offerte) | **Trasformare chi segue in contatti**: DM e call | ~45% | Stile dell'agenzia (#0F1110, lime #C5FF4D, Instrument Serif + Inter Tight) | salvataggi, visite al profilo, clic sul link, DM, call prenotate |
+
+| 📐 **Planimetria** (anteprima del programma per elettricisti e installatori) | **Trovare i primi tester** e mostrare cosa sa costruire Neuralis | 3 reel | Reel forniti da Gabriele | DM con la parola «PLANIMETRIA», richieste di accesso |
+
+**Planimetria è in fase embrionale.** Si presenta come **anteprima in sviluppo**: si prova gratis, i dati d'accesso li dà Gabriele in privato.
+- CTA fissa: «Scrivi **PLANIMETRIA** in DM: ti mando l'accesso per provarlo gratis».
+- Mai promettere che "sostituisce il progettista" o che i documenti sono "certificati": lo strumento aiuta, la firma e la responsabilità restano dell'installatore.
 
 **Il percorso:** il reel virale fa scoprire il profilo. Il contenuto utile dimostra competenza. L'offerta (call gratuita o check-up) fa scrivere in DM.
 
@@ -34,7 +40,7 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
 | **Lun 7** | 🔥 | Reel | **Questo gesto è stato progettato per non farti smettere** (scroll infinito e slot machine) | Copione già pronto. Stile da scegliere. |
 | **Mer 9** | 🎯 | Reel | **3 segnali che il tuo sito ti sta facendo perdere clienti** | Lento da mobile, nessun invito all'azione chiaro, nessuna risposta veloce ai contatti. |
 | **Gio 10** | 🔥 | Reel | **All I Want for Christmas: la canzone che torna ogni anno** | Gancio stagionale. *Da verificare: primo posto nella classifica Billboard nel 2019, 25 anni dopo l'uscita.* |
-| **Ven 11** | 🎯 | Reel | **Cosa fa un assistente AI alle 3 di notte mentre tu dormi** | Demo animata di una chat su sito o social. CTA: call gratuita. |
+| **Ven 11** | 📐 | Reel | **Planimetria · reel 1 di 3** (presentazione) | Reel fornito da Gabriele. Gancio consigliato: «Sto costruendo un programma per elettricisti». CTA: «Scrivi PLANIMETRIA in DM». |
 | **Dom 13** | 🔥 | Reel | **Il primo video di YouTube dura 19 secondi** | Copione già pronto, fatti verificati. |
 
 ### Settimana 3 (14–20 dicembre)
@@ -43,29 +49,31 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
 | **Lun 14** | 🔥 | Reel | **Blu e nero o bianco e oro? Il vestito che ha diviso internet** | #TheDress, 2015. Stile: illusioni ottiche 3D. |
 | **Mer 16** | 🎯 | Carosello | **5 automazioni da attivare prima di gennaio** | Risposte automatiche, preventivi, promemoria agli appuntamenti, recensioni, report. Da salvare. |
 | **Gio 17** | 🔥 | Reel | **Un uovo ha battuto Kylie Jenner** | Il post con più like di Instagram (2019). Stile claymation. |
-| **Ven 18** | 🎯 | Reel | **Come nasce un sito con Neuralis, in 4 passaggi** | Dietro le quinte: call, bozza, sviluppo, messa online. Mostra il metodo, non numeri. |
+| **Ven 18** | 🎯 | Reel | **Cosa fa un assistente AI alle 3 di notte mentre tu dormi** | Demo animata di una chat su sito o social. CTA: call gratuita. |
 | **Dom 20** | 🎯 | Post / reel offerta | **Il regalo per la tua attività: un'ora risparmiata al giorno nel 2027** | Offerta: call gratuita di analisi, **15 posti** a dicembre. CTA: «Scrivi REGALO in DM». |
 
 ### Settimana 4 (21–27 dicembre; 24–26 pausa)
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
 | **Lun 21** | 🔥 | Reel | **La foto del Papa col piumino era finta: 4 indizi per riconoscere le immagini AI** | Virale e utile insieme: rafforza la tua credibilità sull'AI. |
+| **Mar 22** | 📐 | Reel | **Planimetria · reel 2 di 3** | Reel fornito da Gabriele. CTA: «Scrivi PLANIMETRIA in DM». |
 | **Mer 23** | 🎯 | Reel | **Quanto costa un sito? La risposta onesta** | Spiega da cosa dipende il prezzo, senza dare cifre. CTA: «Scrivi SITO in DM per un preventivo». |
 | **Dom 27** | 🔥 | Reel | **Un secchio d'acqua ha raccolto milioni** (Ice Bucket Challenge) | Ripartenza leggera dopo Natale. |
 
 ### Settimana 5 (28–31 dicembre): chiusura dell'anno
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
-| **Lun 28** | 🔥 | Reel | **Il video che ha "rotto" YouTube** (Gangnam Style e il contatore a 32 bit) | |
+| **Lun 28** | 📐 | Reel | **Planimetria · reel 3 di 3** | Reel fornito da Gabriele. Ultima chiamata per i tester del 2026. CTA: «Scrivi PLANIMETRIA in DM». |
 | **Mar 29** | 🎯 | Reel | **Obiettivi 2027 per la tua attività: sito, automazioni, contenuti** | Tono motivazionale. CTA: prenota la call di gennaio. |
-| **Mer 30** | 🎯 | Carosello | **Il 2026 di Neuralis Studio** | Solo lavori e risultati veri: progetti consegnati, Instagram Autopilot. **Non citare SpotMeFit.** Mai numeri inventati. |
+| **Mer 30** | 🎯 | Carosello | **Il 2026 di Neuralis Studio** | Solo lavori e risultati veri: progetti consegnati, Instagram Autopilot, l'anteprima di Planimetria. **Non citare SpotMeFit.** Mai numeri inventati. |
 
-**Riserve** (se un tema va forte o uno non convince): Tralalero Tralala e l'"Italian brainrot", il mito del pesce rosso, l'effetto Streisand, perché i video verticali hanno vinto, Wordle.
+**Riserve** (se un tema va forte o uno non convince): Gangnam Style e il contatore di YouTube, «Come nasce un sito con Neuralis in 4 passaggi», Tralalero Tralala e l'"Italian brainrot", il mito del pesce rosso, l'effetto Streisand, perché i video verticali hanno vinto, Wordle.
 
 ## Come mi regolo durante il mese
 - **Ogni domenica sera**, revisione dei risultati della settimana:
   - **reel:** % di visione oltre i 3 s e tempo medio di visione, condivisioni, salvataggi, nuovi follower;
-  - **contenuti per i clienti:** visite al profilo, clic sul link, **DM ricevuti**, call prenotate.
+  - **contenuti per i clienti:** visite al profilo, clic sul link, **DM ricevuti**, call prenotate;
+  - **Planimetria:** DM con «PLANIMETRIA» e accessi richiesti (se i reel vanno bene, a gennaio aumentano).
 - **Regole:**
   - il formato o tema migliore della settimana viene **raddoppiato** la settimana dopo;
   - il peggiore viene sostituito con una riserva;
