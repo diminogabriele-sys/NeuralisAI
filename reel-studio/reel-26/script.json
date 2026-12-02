@@ -1,0 +1,38 @@
+{
+    "voice":  "echo",
+    "tempo":  1.12,
+    "lead":  0.05,
+    "tail":  0.2,
+    "segments":  [
+                     {
+                         "from":  0,
+                         "to":  1,
+                         "text":  "Il tuo sito potrebbe farti perdere clienti. Ecco tre segnali."
+                     },
+                     {
+                         "from":  1,
+                         "to":  2,
+                         "text":  "Uno: da telefono è lento. Chi aspetta troppo, chiude e va dal concorrente."
+                     },
+                     {
+                         "from":  2,
+                         "to":  3,
+                         "text":  "Due: non si capisce cosa fare. Manca un pulsante chiaro: chiama, scrivi, prenota."
+                     },
+                     {
+                         "from":  3,
+                         "to":  4,
+                         "text":  "Tre: chi ti scrive aspetta ore per una risposta. E nel frattempo ha già scelto qualcun altro."
+                     },
+                     {
+                         "from":  4,
+                         "to":  5,
+                         "text":  "Ne hai trovato anche solo uno? Si risolve. Ed è il nostro lavoro."
+                     },
+                     {
+                         "from":  5,
+                         "to":  6,
+                         "text":  "Siti web e automazioni AI su misura. Scrivi SITO in DM: link in bio."
+                     }
+                 ]
+}

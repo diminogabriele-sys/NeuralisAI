@@ -1,0 +1,38 @@
+{
+    "voice":  "echo",
+    "tempo":  1.12,
+    "lead":  0.05,
+    "tail":  0.2,
+    "segments":  [
+                     {
+                         "from":  0,
+                         "to":  1,
+                         "text":  "C\u0027è una canzone che ogni dicembre torna in cima alle classifiche."
+                     },
+                     {
+                         "from":  1,
+                         "to":  2,
+                         "text":  "È All I Want for Christmas Is You, di Mariah Carey. Esce nel novembre del 1994."
+                     },
+                     {
+                         "from":  2,
+                         "to":  3,
+                         "text":  "All\u0027epoca non può nemmeno entrare nella Hot 100 di Billboard: non c\u0027è un singolo da comprare."
+                     },
+                     {
+                         "from":  3,
+                         "to":  4,
+                         "text":  "Poi arriva lo streaming. Ogni Natale milioni di persone la fanno ripartire."
+                     },
+                     {
+                         "from":  4,
+                         "to":  5,
+                         "text":  "E a dicembre 2019, venticinque anni dopo l\u0027uscita, arriva al numero uno."
+                     },
+                     {
+                         "from":  5,
+                         "to":  6,
+                         "text":  "Vuoi portare l\u0027intelligenza artificiale nella tua attività? Siti web e automazioni su misura: link in bio."
+                     }
+                 ]
+}

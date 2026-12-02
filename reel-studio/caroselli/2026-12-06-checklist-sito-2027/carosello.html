@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Carosello · Il tuo sito è pronto per il 2027?</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block');
+/* Stile dell'agenzia Neuralis Studio: fondo #0F1110, testo #E2E8E4, lime #C5FF4D, linee #2D3230.
+   Ogni <section class="slide"> è una slide 1080×1350; render.mjs le fotografa una per una. */
+:root { --bg: #0F1110; --fg: #E2E8E4; --acid: #C5FF4D; --line: #2D3230; --mute: #8A938E; --pad: 96px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; width: 1080px; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--fg);
+  font-family: 'Inter Tight', sans-serif; padding: var(--pad); display: flex; flex-direction: column; }
+.slide::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(900px 700px at 100% 0%, rgba(197,255,77,.07), transparent 70%); }
+/* header / footer */
+.top, .bottom { position: relative; display: flex; justify-content: space-between; align-items: center; flex: none; }
+.logo { display: inline-flex; align-items: baseline; gap: 12px; }
+.logo .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--acid); transform: translateY(-4px); }
+.logo .w { font-family: 'Instrument Serif'; font-style: italic; font-size: 44px; line-height: 1; }
+.logo .s { font-family: 'JetBrains Mono'; font-size: 15px; letter-spacing: .2em; color: var(--mute); }
+.count { font-family: 'JetBrains Mono'; font-size: 22px; letter-spacing: .12em; color: var(--mute); }
+.count b { color: var(--acid); font-weight: 500; }
+.bottom { border-top: 2px solid var(--line); padding-top: 28px; font-family: 'JetBrains Mono'; font-size: 22px; letter-spacing: .08em; color: var(--mute); }
+.bottom .next { color: var(--acid); }
+.body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.kicker { font-family: 'JetBrains Mono'; font-size: 24px; letter-spacing: .18em; text-transform: uppercase; color: var(--acid); }
+em { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; color: var(--acid); padding-right: .06em; }
+
+/* cover */
+.cover h1 { font-family: 'Instrument Serif'; font-weight: 400; font-size: 150px; line-height: .98; letter-spacing: -.01em; margin-top: 40px; }
+.cover h1 em { font-size: 1em; padding-right: .1em; }
+.cover .sub { font-size: 44px; line-height: 1.25; margin-top: 52px; max-width: 820px; }
+.cover .sub b { color: var(--acid); font-weight: 600; }
+.badge { display: inline-flex; align-items: center; gap: 16px; margin-top: 56px; padding: 18px 30px; border: 2px solid var(--acid); border-radius: 999px;
+  font-family: 'JetBrains Mono'; font-size: 24px; letter-spacing: .1em; color: var(--acid); align-self: flex-start; }
+
+/* point slides: two points each */
+.pt { padding: 40px 0; }
+.pt + .pt { border-top: 2px solid var(--line); }
+.pt .head { display: flex; align-items: baseline; gap: 26px; }
+.pt .n { font-family: 'Instrument Serif'; font-style: italic; font-size: 104px; line-height: .8; color: var(--acid); flex: none; width: 118px; }
+.pt h2 { font-family: 'Inter Tight'; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -.015em; }
+.pt p { font-size: 32px; line-height: 1.36; margin-top: 22px; margin-left: 144px; color: #C9D0CB; }
+.pt .try { margin-top: 20px; margin-left: 144px; font-size: 28px; line-height: 1.36; color: var(--fg);
+  padding: 16px 22px; border-left: 4px solid var(--acid); background: rgba(197,255,77,.06); }
+.pt .try b { font-family: 'JetBrains Mono'; font-weight: 500; font-size: 22px; letter-spacing: .12em; color: var(--acid); display: block; margin-bottom: 6px; }
+
+/* recap */
+.recap h2 { font-family: 'Instrument Serif'; font-weight: 400; font-size: 96px; line-height: 1; margin-top: 26px; }
+.list { margin-top: 48px; }
+.list li { list-style: none; display: flex; align-items: center; gap: 28px; font-size: 38px; font-weight: 500; padding: 16px 0; border-bottom: 2px solid var(--line); }
+.list li:first-child { border-top: 2px solid var(--line); }
+.box { width: 42px; height: 42px; border: 3px solid var(--acid); border-radius: 8px; flex: none; }
+.list .i { font-family: 'JetBrains Mono'; font-size: 22px; color: var(--mute); width: 40px; flex: none; }
+.recap .hint { margin-top: 36px; font-size: 32px; color: #C9D0CB; }
+
+/* CTA */
+.cta h2 { font-family: 'Instrument Serif'; font-weight: 400; font-size: 112px; line-height: 1; margin-top: 30px; }
+.cta .p { font-size: 38px; line-height: 1.35; margin-top: 40px; color: #C9D0CB; max-width: 860px; }
+.dm { margin-top: 64px; border: 2px solid var(--acid); border-radius: 36px; padding: 52px 56px; background: rgba(197,255,77,.05); }
+.dm .l { font-family: 'JetBrains Mono'; font-size: 24px; letter-spacing: .16em; color: var(--mute); text-transform: uppercase; }
+.dm .w { font-size: 64px; font-weight: 600; line-height: 1.12; margin-top: 18px; }
+.dm .w span { display: inline-block; background: var(--acid); color: var(--bg); padding: 0 20px; border-radius: 14px; font-weight: 700; letter-spacing: .02em; }
+.dm .h { font-size: 46px; line-height: 1.2; margin-top: 14px; }
+.cta .sig { margin-top: 56px; font-size: 30px; color: var(--mute); }
+.cta .sig b { color: var(--fg); font-weight: 600; }
+</style></head>
+<body>
+
+<!-- 1 · Copertina -->
+<section class="slide cover">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>01</b> / 07</span></div>
+  <div class="body">
+    <div class="kicker">Checklist · da salvare</div>
+    <h1>Il tuo sito è pronto per il <em>2027</em>?</h1>
+    <div class="sub">8 controlli da fare prima di gennaio. <b>Spiegati semplice</b>, senza essere un tecnico.</div>
+    <div class="badge">◼ Salvalo e spunta i punti</div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span class="next">Scorri →</span></div>
+</section>
+
+<!-- 2 · Punti 1-2 -->
+<section class="slide">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>02</b> / 07</span></div>
+  <div class="body">
+    <div class="pt">
+      <div class="head"><div class="n">01</div><h2>Veloce da smartphone</h2></div>
+      <p>Molti clienti ti trovano dal telefono, spesso fuori casa. Se la pagina si fa aspettare, tornano a Google.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Aprilo dal telefono con i dati mobili, non col Wi-Fi. E passalo su PageSpeed Insights, lo strumento gratuito di Google.</div>
+    </div>
+    <div class="pt">
+      <div class="head"><div class="n">02</div><h2>Lucchetto attivo (HTTPS)</h2></div>
+      <p>L'indirizzo deve iniziare con https. Senza, il browser segnala il sito come «Non sicuro».</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Guarda la barra dell'indirizzo, anche nelle pagine interne e nei moduli.</div>
+    </div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span class="next">Scorri →</span></div>
+</section>
+
+<!-- 3 · Punti 3-4 -->
+<section class="slide">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>03</b> / 07</span></div>
+  <div class="body">
+    <div class="pt">
+      <div class="head"><div class="n">03</div><h2>Un invito all'azione chiaro</h2></div>
+      <p>Chi arriva deve capire subito cosa fai e cosa fare dopo: chiamare, prenotare, chiedere un preventivo.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Apri la home: il pulsante principale si vede senza scorrere? Ce n'è uno solo, o cinque che si fanno concorrenza?</div>
+    </div>
+    <div class="pt">
+      <div class="head"><div class="n">04</div><h2>Contatti in un tocco</h2></div>
+      <p>Numero cliccabile, pulsante WhatsApp, modulo breve. Meno passaggi, meno clienti persi per strada.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Scriviti da solo dal sito. Il messaggio arriva? A chi? Chi risponde, e quando?</div>
+    </div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span class="next">Scorri →</span></div>
+</section>
+
+<!-- 4 · Punti 5-6 -->
+<section class="slide">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>04</b> / 07</span></div>
+  <div class="body">
+    <div class="pt">
+      <div class="head"><div class="n">05</div><h2>Informazioni aggiornate</h2></div>
+      <p>Orari, indirizzo, servizi, prezzi, foto. Un dato vecchio fa perdere fiducia, a volte anche il cliente.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Controlla l'anno in fondo alla pagina: se è fermo a qualche anno fa, il sito sembra abbandonato.</div>
+    </div>
+    <div class="pt">
+      <div class="head"><div class="n">06</div><h2>Privacy e cookie in regola</h2></div>
+      <p>Informativa privacy aggiornata e un banner cookie che permetta di rifiutare facilmente, non solo di accettare.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Apri il sito in navigazione anonima: compare il banner? Il modulo contatti rimanda all'informativa?</div>
+    </div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span class="next">Scorri →</span></div>
+</section>
+
+<!-- 5 · Punti 7-8 -->
+<section class="slide">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>05</b> / 07</span></div>
+  <div class="body">
+    <div class="pt">
+      <div class="head"><div class="n">07</div><h2>La tua scheda su Google</h2></div>
+      <p>È il Profilo dell'attività: compare nella ricerca e su Maps. È gratuito, ma va curato: orari, foto, link al sito, risposte alle recensioni.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Cerca il nome della tua attività su Google: i dati della scheda sono uguali a quelli del sito?</div>
+    </div>
+    <div class="pt">
+      <div class="head"><div class="n">08</div><h2>Leggibile da tutti</h2></div>
+      <p>Testo abbastanza grande, buon contrasto, pulsanti facili da toccare, una descrizione per le immagini importanti.</p>
+      <div class="try"><b>DA PROVARE OGGI</b>Leggi il sito dal telefono, all'aperto, senza occhiali se li usi. Fai fatica? Allora la fa anche chi ti cerca.</div>
+    </div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span class="next">Scorri →</span></div>
+</section>
+
+<!-- 6 · Riepilogo -->
+<section class="slide recap">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>06</b> / 07</span></div>
+  <div class="body">
+    <div class="kicker">Riepilogo · fai lo screenshot</div>
+    <h2>La checklist <em>completa</em></h2>
+    <ul class="list">
+      <li><span class="box"></span><span class="i">01</span>Veloce da smartphone</li>
+      <li><span class="box"></span><span class="i">02</span>HTTPS e lucchetto attivo</li>
+      <li><span class="box"></span><span class="i">03</span>Un invito all'azione chiaro</li>
+      <li><span class="box"></span><span class="i">04</span>Contatti rapidi e WhatsApp</li>
+      <li><span class="box"></span><span class="i">05</span>Informazioni aggiornate</li>
+      <li><span class="box"></span><span class="i">06</span>Privacy e cookie in regola</li>
+      <li><span class="box"></span><span class="i">07</span>Profilo dell'attività su Google</li>
+      <li><span class="box"></span><span class="i">08</span>Leggibile da tutti</li>
+    </ul>
+    <div class="hint">Quante caselle hai spuntato?</div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span class="next">Ultima slide →</span></div>
+</section>
+
+<!-- 7 · CTA -->
+<section class="slide cta">
+  <div class="top"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="count"><b>07</b> / 07</span></div>
+  <div class="body">
+    <div class="kicker">Non hai tempo di controllare?</div>
+    <h2>Lo facciamo <em>noi</em>.</h2>
+    <div class="p">Guardiamo il tuo sito punto per punto e ti diciamo cosa sistemare prima di gennaio.</div>
+    <div class="dm">
+      <div class="l">Messaggio diretto</div>
+      <div class="w">Scrivi <span>CHECK</span> in DM</div>
+      <div class="h">e lo controlliamo <em>noi</em>.</div>
+    </div>
+    <div class="sig"><b>Neuralis Studio</b> · siti web e automazioni AI su misura · Torino</div>
+  </div>
+  <div class="bottom"><span>@neuralcore.studio</span><span>neuralisai.net</span></div>
+</section>
+
+</body></html>
