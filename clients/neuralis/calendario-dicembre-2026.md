@@ -44,7 +44,7 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
 | **Mer 16** | 🎯 | Carosello | **5 automazioni da attivare prima di gennaio** | Risposte automatiche, preventivi, promemoria agli appuntamenti, recensioni, report. Da salvare. |
 | **Gio 17** | 🔥 | Reel | **Un uovo ha battuto Kylie Jenner** | Il post con più like di Instagram (2019). Stile claymation. |
 | **Ven 18** | 🎯 | Reel | **Come nasce un sito con Neuralis, in 4 passaggi** | Dietro le quinte: call, bozza, sviluppo, messa online. Mostra il metodo, non numeri. |
-| **Dom 20** | 🎯 | Post / reel offerta | **Il regalo per la tua attività: un'ora risparmiata al giorno nel 2027** | Offerta: call gratuita di analisi a dicembre. *Da confermare: tu decidi se e quanti posti offrire.* |
+| **Dom 20** | 🎯 | Post / reel offerta | **Il regalo per la tua attività: un'ora risparmiata al giorno nel 2027** | Offerta: call gratuita di analisi, **15 posti** a dicembre. CTA: «Scrivi REGALO in DM». |
 
 ### Settimana 4 (21–27 dicembre; 24–26 pausa)
 | Data | Tipo | Formato | Tema / gancio | Note |
@@ -58,7 +58,7 @@ Dopo 2 settimane teniamo gli orari che rendono di più.
 |---|---|---|---|---|
 | **Lun 28** | 🔥 | Reel | **Il video che ha "rotto" YouTube** (Gangnam Style e il contatore a 32 bit) | |
 | **Mar 29** | 🎯 | Reel | **Obiettivi 2027 per la tua attività: sito, automazioni, contenuti** | Tono motivazionale. CTA: prenota la call di gennaio. |
-| **Mer 30** | 🎯 | Carosello | **Il 2026 di Neuralis Studio** | Solo lavori e risultati veri: progetti consegnati, Instagram Autopilot, SpotMeFit (se il cliente è d'accordo). Mai numeri inventati. |
+| **Mer 30** | 🎯 | Carosello | **Il 2026 di Neuralis Studio** | Solo lavori e risultati veri: progetti consegnati, Instagram Autopilot. **Non citare SpotMeFit.** Mai numeri inventati. |
 
 **Riserve** (se un tema va forte o uno non convince): Tralalero Tralala e l'"Italian brainrot", il mito del pesce rosso, l'effetto Streisand, perché i video verticali hanno vinto, Wordle.
 
