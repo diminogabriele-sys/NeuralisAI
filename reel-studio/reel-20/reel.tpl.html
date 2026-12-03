@@ -1,0 +1,130 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 20 · Il pulsante Awesome</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9FD3E6}
+#bgA,#bgB{position:absolute;inset:0}
+#st{position:absolute;inset:0}
+.ob{position:absolute;opacity:0;transform-origin:50% 100%}
+.ob img{width:100%;display:block}
+.sh{position:absolute;left:10%;right:10%;bottom:-3%;height:9%;border-radius:50%;background:rgba(40,30,60,.22);filter:blur(10px);z-index:-1}
+.ct{position:absolute;white-space:nowrap;font-family:'Fredoka';font-weight:700;line-height:1;opacity:0;transform-origin:50% 60%}
+.ct span{display:inline-block;padding:.08em .38em .16em;border-radius:.45em;box-shadow:0 .09em 0 rgba(0,0,0,.18),inset 0 -.08em 0 rgba(0,0,0,.12),inset 0 .06em 0 rgba(255,255,255,.45)}
+.bub{position:absolute;left:110px;top:540px;width:860px;opacity:0;background:#fff;border-radius:60px;padding:46px 54px;font-family:'Fredoka';font-weight:600;font-size:62px;line-height:1.15;color:#3b2f4a;box-shadow:0 14px 0 rgba(0,0,0,.12),inset 0 -10px 0 rgba(0,0,0,.06)}
+.bub:after{content:'';position:absolute;left:120px;bottom:-56px;border:34px solid transparent;border-top:40px solid #fff}
+.bub small{display:block;font-size:36px;font-weight:500;opacity:.55;margin-bottom:14px}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#3b2f4a;font-family:'Fredoka';font-weight:700;font-size:62px;padding:10px 30px 16px;border-radius:40px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+#sub span{display:inline-block;margin:0 .14em;opacity:.35}#sub span.on{color:#E85D3F}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+#ov{position:absolute;inset:0;z-index:10}
+</style></head><body>
+<div id="bgA"></div><div id="bgB"></div>
+<div id="st"></div>
+<div id="ov"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const ST = $('st'), OB = [];
+const q12 = t => Math.floor(t * 12) / 12; // passo uno
+// oggetto: anim 'drop' (cade e si schiaccia), 'pop', 'left', 'right', 'up'
+function ob(a, z, html, x, y, w, o = {}) { const d = document.createElement('div'); d.className = o.cls || 'ob'; d.style.left = x + 'px'; d.style.top = y + 'px'; if (w) d.style.width = w + 'px'; d.innerHTML = html; if (o.zi) d.style.zIndex = o.zi; ST.appendChild(d);
+  const it = Object.assign({ d, a, z, anim: 'drop', rot: 0 }, o); OB.push(it); return it; }
+const im = (n, sh = true) => `<img src="img/${n}.png">` + (sh ? '<i class="sh"></i>' : '');
+function obRender(t) { const tq = q12(t); OB.forEach((it, i) => { const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return; const lt = tq - it.a;
+  let x = 0, y = 0, sx = 1, sy = 1, r = it.rot;
+  if (it.anim === 'drop') { const f = cl(lt / .32); y = -1500 * (1 - f * f); const s = lt > .32 ? Math.exp(-(lt - .32) * 9) * Math.cos((lt - .32) * 30) : 0; sx = 1 + .22 * s; sy = 1 - .22 * s; }
+  else if (it.anim === 'pop') { const p = spr(cl(lt / .45) * 1.6); sx = sy = Math.max(0, p); }
+  else if (it.anim === 'left' || it.anim === 'right') { const p = e5(cl(lt / .4)); x = (1 - p) * (it.anim === 'left' ? -1300 : 1300); r += (1 - p) * (it.anim === 'left' ? -30 : 30); }
+  else if (it.anim === 'up') { const p = e5(cl(lt / .4)); y = (1 - p) * 1400; }
+  const boil = (rnd(Math.floor(t * 12) + i * 9) - .5) * 1.4; // vibrazione da plastilina
+  if (it.fn) { const o = it.fn(t, lt) || {}; x += o.x || 0; y += o.y || 0; sx *= o.s || 1; sy *= o.s || 1; sy *= o.sy || 1; r += o.r || 0; }
+  it.d.style.transform = `translate(${x}px,${y}px) rotate(${r + boil}deg) scale(${sx},${sy})`; }); }
+// testi di plastilina
+function ct(a, z, txt, x, y, fs, bg, fg, o = {}) { const d = document.createElement('div'); d.className = 'ct'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.fontSize = fs + 'px'; d.innerHTML = `<span style="background:${bg};color:${fg}">${txt}</span>`; if (o.zi) d.style.zIndex = o.zi; ST.appendChild(d);
+  const room = 1080 - x - 60; let f = fs; while (d.firstChild.offsetWidth > room && f > 20) { f *= .96; d.style.fontSize = f + 'px'; }
+  return ob(a, z, '', 0, 0, 0, Object.assign({ d, anim: 'pop', rot: o.rot || (rnd(a * 10) - .5) * 6 }, o)); }
+const BG = ['#A8DCE6', '#F6D776', '#C7B6E8', '#A8DCC0', '#B9C4F2'];
+const INK = '#3b2f4a', RED = '#E85D3F';
+// pressione di un tasto: 0 -> 1 -> 0 in circa 0,25 s attorno a tp
+const press = (t, tp) => Math.sin(Math.PI * seg(t, tp - .1, tp + .15));
+// cursore che scende dall'alto (ruotato a 180°, la punta del dito tocca il tasto)
+function cursorIn(a, z, presses) {
+  return ob(a, z, im('cursor', false), 440, 328, 200, { anim: 'none', rot: 180, zi: 4,
+    fn: (t, lt) => ({ y: -(1 - e5(cl(lt / .4))) * 900 + presses.reduce((s, p) => s + 46 * press(t, p), 0) }) });
+}
+function buttonAt(a, z, presses) {
+  return ob(a, z, im('button'), 330, 880, 420, { anim: 'drop', fn: t => ({ sy: 1 - presses.reduce((s, p) => s + .16 * press(t, p), 0) }) });
+}
+function build() {
+  // 0 · il pulsante Mi piace doveva chiamarsi in un altro modo
+  ct(.05, B[1], 'IL PULSANTE', 90, 300, 100, '#fff', INK);
+  ct(wt('mi') - .05, B[1], 'MI PIACE', 90, 440, 120, RED, '#fff');
+  ob(.15, B[1], im('thumb'), 330, 600, 420, { fn: t => ({ r: t > wt('altro') - .1 ? Math.sin((t - wt('altro')) * 22) * 10 * Math.exp(-(t - wt('altro')) * 2) : Math.sin(t * 3) * 3 }) });
+  ct(wt('chiamarsi') - .05, B[1], 'IN UN ALTRO MODO?', 110, 1170, 84, INK, '#fff', { rot: -4, zi: 3 });
+
+  // 1 · 2007, nome provvisorio: Awesome
+  const nome = wt('nome') - .15;
+  ob(B[1] + .02, nome, im('calendar'), 300, 600, 480);
+  ct(wt('2007') - .1, nome, '2007', 400, 830, 140, RED, '#fff', { zi: 3, rot: -3 });
+  ct(B[1] + .05, nome, 'NEL 2007', 90, 300, 100, '#fff', INK);
+  ct(wt('facebook') - .05, nome, 'A FACEBOOK', 90, 440, 90, RED, '#fff');
+  ct(nome + .05, B[2], 'NOME PROVVISORIO', 90, 300, 84, '#fff', INK);
+  ob(nome, B[2], im('tag'), 170, 640, 740, { fn: t => ({ r: Math.sin(t * 2.4) * 2 }) });
+  ct(nome + .35, wt('awesome') - .05, '? ? ?', 400, 900, 120, INK, '#fff', { zi: 3 });
+  ct(wt('awesome') - .05, B[2], 'AWESOME', 200, 890, 130, INK, '#fff', { zi: 3, rot: -4 });
+  [[110, 560, 150], [800, 600, 130], [860, 1060, 110]].forEach(([x, y, w], i) =>
+    ob(wt('awesome') + .1 + i * .1, B[2], im('star', false), x, y, w, { anim: 'pop', zi: 4, fn: t => ({ r: Math.sin(t * 4 + i) * 12 }) }));
+  ct(wt('fantastico') - .05, B[2], '= FANTASTICO!', 240, 1180, 88, RED, '#fff', { rot: 3, zi: 3 });
+
+  // 2 · stella, più... vince il pollice
+  const alla = wt('alla');
+  const out = (dir) => (t) => { const k = e5(seg(t, alla, alla + .4)); return { x: dir * k * 900, r: dir * k * 50 + Math.sin(t * 3) * 3 }; };
+  ct(B[2] + .05, alla, 'SI PROVANO…', 90, 300, 100, '#fff', INK);
+  ob(wt('stella') - .15, alla + .45, im('star'), 90, 600, 400, { anim: 'pop', fn: out(-1) });
+  ct(wt('stella') + .05, alla, 'UNA STELLA', 110, 1060, 70, '#fff', INK, { zi: 3 });
+  ob(wt('più') - .15, alla + .45, im('plus'), 590, 600, 400, { anim: 'pop', fn: out(1) });
+  ct(wt('più') + .05, alla, 'UN PIÙ', 680, 1060, 70, '#fff', INK, { zi: 3 });
+  ct(alla, B[3], 'ALLA FINE…', 90, 300, 100, '#fff', INK);
+  ob(wt('vince') - .25, B[3], im('thumb'), 300, 560, 480, { fn: t => ({ r: Math.sin(t * 4) * 4 }) });
+  ct(wt('vince') - .05, B[3], 'VINCE IL POLLICE!', 110, 1170, 92, RED, '#fff', { rot: -3, zi: 3 });
+
+  // 3 · febbraio 2009: arriva il Mi piace, e si misura tutto
+  const mi = wt('mi', 1) - .15, cambia = wt('cambia') - .1, prA = wt('arriva');
+  ct(B[3] + .05, cambia, 'FEBBRAIO 2009', 90, 300, 110, '#fff', INK);
+  ob(B[3] + .02, mi + .08, im('calendar'), 300, 600, 480);
+  ct(wt('2009') - .1, mi, 'FEB', 420, 830, 140, RED, '#fff', { zi: 3, rot: 3 });
+  ct(mi + .05, cambia, 'ARRIVA IL MI PIACE', 90, 440, 80, RED, '#fff');
+  buttonAt(mi - .22, cambia, [prA]);
+  cursorIn(mi + .1, cambia, [prA]);
+  [[60, 660, 'thumb', 150], [820, 680, 'heart', 180], [40, 1040, 'heart', 170], [830, 1050, 'thumb', 140], [150, 870, 'thumb', 120], [760, 890, 'heart', 140]].forEach(([x, y, n, w], i) =>
+    ob(wt('facebook', 1) - .25 + i * .09, cambia, im(n, false), x, y, w, { anim: 'pop', zi: 2, fn: t => ({ y: -Math.abs(Math.sin(t * 5 + i)) * 16, r: Math.sin(t * 3 + i) * 8 }) }));
+  [[180, 590], [700, 1180], [120, 1180]].forEach(([x, y], i) => ct(wt('facebook', 1) + .1 + i * .15, cambia, '+1', x, y, 70, '#fff', RED, { zi: 3 }));
+  ct(cambia + .05, B[4], 'CAMBIA IL MODO', 90, 300, 96, '#fff', INK);
+  ct(wt('misuriamo') - .05, B[4], 'IN CUI MISURIAMO', 90, 430, 84, '#fff', INK);
+  ob(cambia + .05, B[4], im('chart'), 230, 640, 620, { fn: (t) => ({ sy: 1 + .06 * Math.sin(t * 6) }) });
+  ct(wt('tutto') - .05, B[4], 'TUTTO.', 380, 1170, 130, RED, '#fff', { rot: -4, zi: 3 });
+
+  // 4 · un clic che costa zero fatica: per questo funziona
+  const ed = wt('ed') - .1, p1 = wt('clic') + .2, p2 = wt('fatica');
+  ct(B[4] + .05, ed, 'UN CLIC', 90, 300, 130, '#fff', INK);
+  buttonAt(B[4] + .02, ed, [p1, p2]);
+  cursorIn(B[4] + .3, ed, [p1, p2]);
+  ct(wt('zero') - .05, ed, 'ZERO FATICA', 90, 460, 100, RED, '#fff');
+  ob(wt('fatica') - .2, ed, im('feather', false), 840, 640, 150, { anim: 'pop', fn: t => ({ x: Math.sin(t * 2) * 30, y: Math.sin(t * 3) * 20, r: Math.sin(t * 2) * 15 }) });
+  ct(ed + .05, B[5], 'PROPRIO PER QUESTO', 90, 300, 84, '#fff', INK);
+  ct(wt('funziona') - .05, B[5], 'FUNZIONA', 90, 430, 120, RED, '#fff');
+  for (let i = 0; i < 9; i++) { const c = i % 3, r = Math.floor(i / 3), th = (i + r) % 2 === 0;
+    ob(ed + .1 + i * .11, B[5], im(th ? 'thumb' : 'heart', false), (th ? 110 : 80) + c * 330, 600 + r * 195, th ? 150 : 200,
+      { anim: 'pop', fn: t => ({ y: -Math.abs(Math.sin(t * 6 + i)) * 14, r: Math.sin(t * 3 + i) * 6 }) }); }
+  ct(wt('così') - .05, B[5], 'COSÌ BENE!', 260, 1190, 100, '#fff', INK, { rot: 3, zi: 3 });
+}
+window.renderAt = function (t) { const k = Math.min(scn(t), 4), f = Math.round(t * 30);
+  $('bgA').style.background = BG[Math.max(0, k - 1)]; const B2 = $('bgB'); B2.style.background = BG[k]; B2.style.clipPath = `circle(${k === 0 ? 150 : e5(seg(t, B[k], B[k] + .4)) * 150}% at 50% 45%)`;
+  obRender(t); txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+const imgs = ['thumb', 'star', 'plus', 'button', 'chart', 'cursor', 'feather', 'heart', 'tag', 'calendar'].map(n => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = `img/${n}.png`; }));
+Promise.all([...imgs, ...['700 100px "Fredoka"', '600 60px "Fredoka"', '500 40px "Fredoka"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))]).then(() => {
+  build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

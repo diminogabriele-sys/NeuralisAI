@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.087
+  ],
+  [
+   2,
+   10.713
+  ],
+  [
+   3,
+   17.181
+  ],
+  [
+   4,
+   24.534
+  ],
+  [
+   5,
+   29.433
+  ],
+  [
+   6,
+   35.942
+  ]
+ ],
+ "duration": 35.942,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.84,
+   "text": "Il tuo sito potrebbe farti perdere clienti. Ecco tre segnali."
+  },
+  {
+   "t": 4.137,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.38,
+   "text": "Uno: da telefono \u00e8 lento. Chi aspetta troppo, chiude e va dal concorrente."
+  },
+  {
+   "t": 10.763,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.22,
+   "text": "Due: non si capisce cosa fare. Manca un pulsante chiaro: chiama, scrivi, prenota."
+  },
+  {
+   "t": 17.231,
+   "file": "vo\\clip_03.wav",
+   "dur": 7.1,
+   "text": "Tre: chi ti scrive aspetta ore per una risposta. E nel frattempo ha gi\u00e0 scelto qualcun altro."
+  },
+  {
+   "t": 24.584,
+   "file": "vo\\clip_04.wav",
+   "dur": 4.65,
+   "text": "Ne hai trovato anche solo uno? Si risolve. Ed \u00e8 il nostro lavoro."
+  },
+  {
+   "t": 29.483,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.26,
+   "text": "Siti web e automazioni AI su misura. Scrivi SITO in DM: link in bio."
+  }
+ ],
+ "cues": [
+  4.09,
+  10.71,
+  17.18,
+  24.53,
+  29.43
+ ]
+}

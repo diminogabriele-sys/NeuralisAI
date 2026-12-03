@@ -9,13 +9,13 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | Data | Reel | Tema | Stile | Stato |
 |---|---|---|---|---|
 | gio 3 | 24 | Perché il gatto è il re dei meme | Collage di carta con incisioni | 🗓️ |
-| ven 4 | 25 | Perché aspettiamo tutti lo Spotify Wrapped | Tipografia 3D colorata | ⏳ copione pronto, manca la voce (chiave OpenAI non valida) |
-| dom 6 | carosello | Il tuo sito è pronto per il 2027? Checklist in 8 punti | Stile dell'agenzia | 🗓️ dom 6 alle 18:30 (7 slide e didascalia in `caroselli/2026-12-06-checklist-sito-2027/`) |
-| lun 7 | 23 | Perché i video verticali hanno vinto | Capitoli a colori | ⏳ copione pronto, manca la voce |
-| mer 9 | 26 | 3 segnali che il tuo sito ti fa perdere clienti | Stile dell'agenzia | ⏳ copione pronto, manca la voce |
-| gio 10 | 27 | All I Want for Christmas: 25 anni per il numero uno | Da scegliere (non ripetere gli ultimi) | ⏳ copione pronto, manca la voce |
+| ven 4 | 25 | Perché aspettiamo tutti lo Spotify Wrapped | Tipografia 3D colorata | 🗓️ |
+| dom 6 | carosello | Il tuo sito è pronto per il 2027? Checklist in 8 punti | Stile dell'agenzia | 🗓️ (7 slide e didascalia in `caroselli/2026-12-06-checklist-sito-2027/`) |
+| lun 7 | 23 | Perché i video verticali hanno vinto | Capitoli a colori | 🗓️ |
+| mer 9 | 26 | 3 segnali che il tuo sito ti fa perdere clienti | Stile dell'agenzia | 🗓️ |
+| gio 10 | 27 | All I Want for Christmas: 25 anni per il numero uno | Da scegliere (non ripetere gli ultimi) | 🗓️ |
 | ven 11 | Planimetria 1 | Presentazione di Planimetria | Reel fornito da Gabriele | ⏳ serve il video di Gabriele |
-| dom 13 | 20 | Il pulsante «Mi piace» doveva chiamarsi Awesome | Plastilina | ⏳ copione pronto, manca la voce |
+| dom 13 | 20 | Il pulsante «Mi piace» doveva chiamarsi Awesome | Plastilina | 🗓️ |
 
 ---
 

@@ -1,0 +1,266 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 25 · Perché aspettiamo tutti il Wrapped</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--nv:#1A1040}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FF3D8B;font-family:'Archivo Black',sans-serif}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10;pointer-events:none}
+.w3{position:absolute;white-space:nowrap;line-height:.9;opacity:0;font-family:'Archivo Black';letter-spacing:-.01em}
+.w3 .wr{display:inline-block;transform-origin:50% 60%}
+.w3 .ch{display:inline-block;position:relative;transform-origin:50% 100%}
+.w3 .gh{visibility:hidden}
+.w3 .ly{position:absolute;left:0;top:0;transform:translate(calc(var(--dx) * var(--k)),calc(var(--dy) * var(--k)))}
+.w3 .sp{display:inline-block;width:.28em}
+.lab{position:absolute;opacity:0;font-family:'Space Mono';font-weight:700;letter-spacing:.04em;white-space:nowrap;padding:.28em .7em .3em;border-radius:999px;transform-origin:50% 50%}
+.strike{position:absolute;height:16px;background:#1A1040;border-radius:8px;transform-origin:0 50%;opacity:0}
+#wipe{position:absolute;inset:0;z-index:20;opacity:0}
+#sub{position:absolute;left:0;right:0;top:1345px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#1A1040;color:#fff;font-family:'Archivo Black';font-size:60px;padding:14px 26px 18px;border-radius:22px;box-shadow:0 10px 0 rgba(26,16,64,.35)}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{color:#FFE14D}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div id="wipe"></div>
+<div id="sub"></div>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const NV = '#1A1040';
+const BG = ['#FF3D8B', '#5B2BFF', '#FF6A1A', '#18C6F5', '#FFD23F'];
+const OB = [];
+
+// ---------- tipografia 3D: estrusione a strati, lettere che girano ----------
+// w3(a, z, testo, x(centro), y(top), size, {face, side, anim:'flip'|'drop'|'zoom', depth, maxw, rot})
+function w3(a, z, text, x, y, size, o = {}) {
+  const d = document.createElement('div'); d.className = 'w3'; d.style.top = y + 'px'; d.style.fontSize = size + 'px';
+  const N = o.depth || 12, face = o.face || '#fff', side = o.side || NV;
+  const chars = [...text].map(c => {
+    if (c === ' ') return '<span class="sp"></span>';
+    let h = `<span class="ch"><span class="gh">${c}</span>`;
+    for (let k = N; k >= 1; k--) h += `<span class="ly" style="--k:${k};color:${k === N ? '#000' : side};${k === N ? 'opacity:.25;' : ''}">${c}</span>`;
+    h += `<span class="ly" style="--k:0;color:${face}">${c}</span></span>`; return h; });
+  d.innerHTML = `<div class="wr">${chars.join('')}</div>`; $('ov').appendChild(d);
+  const maxw = o.maxw || 940; let fs = size; while (d.offsetWidth > maxw && fs > 30) { fs *= .97; d.style.fontSize = fs + 'px'; }
+  d.style.left = (x - d.offsetWidth / 2) + 'px';
+  const it = Object.assign({ d, wr: d.firstChild, ch: [...d.querySelectorAll('.ch')], a, z, from: 'pop', anim: 'flip', rot: 0, N }, o); OB.push(it); return it;
+}
+function w3Render(t) {
+  OB.forEach((it, wi) => { if (!it.ch) return; const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return;
+    const lt = t - it.a, n = it.ch.length;
+    // l'estrusione gira lentamente: sembra una camera che si muove attorno alle lettere
+    const ph = .9 + .35 * Math.sin(t * 1.3 + wi) + (it.ph || 0), ex = .0115 * (1 + .25 * Math.sin(t * 2 + wi));
+    it.d.style.setProperty('--dx', (Math.cos(ph) * ex).toFixed(4) + 'em'); it.d.style.setProperty('--dy', (Math.sin(ph) * ex).toFixed(4) + 'em');
+    let sc = 1; if (it.anim === 'zoom') sc = lerp(2.4, 1, e5(seg(t, it.a, it.a + .35)));
+    const sw = Math.sin(t * 1.7 + wi * 1.3);
+    it.wr.style.transform = `perspective(1400px) rotateY(${sw * 9}deg) rotateX(${Math.cos(t * 1.3 + wi) * 5}deg) rotate(${it.rot}deg) scale(${sc * (1 + .02 * Math.sin(t * 3 + wi))})`;
+    if (it.anim === 'zoom') it.d.style.opacity = cl(seg(t, it.a, it.a + .15));
+    const st = Math.min(.045, .35 / n);
+    it.ch.forEach((c, i) => {
+      const p = it.anim === 'drop' ? pop(t, it.a + i * st, .5) : e5(seg(t, it.a + i * st, it.a + i * st + .38));
+      const q = it.z - t < .3 ? ei(seg(t, it.z - .3 + i * .012, it.z - .02)) : 0;
+      let tr;
+      if (it.anim === 'drop') tr = `translateY(${(1 - p) * -1.4}em) rotate(${(1 - p) * (i % 2 ? 25 : -25)}deg)`;
+      else if (it.anim === 'zoom') tr = '';
+      else tr = `perspective(700px) translateY(${(1 - p) * .5}em) rotateX(${(1 - p) * -95}deg)`;
+      tr += ` perspective(700px) rotateX(${q * 95}deg) translateY(${-q * .3}em)`;
+      c.style.transform = tr; c.style.opacity = (it.anim === 'drop' ? cl(p * 4) : cl(p * 1.6)) * (1 - q);
+    }); });
+}
+// etichette a pillola
+function lab(a, z, html, x, y, size, o = {}) { const d = document.createElement('div'); d.className = 'lab'; d.innerHTML = html; d.style.fontSize = size + 'px'; d.style.top = y + 'px';
+  d.style.background = o.bg || NV; d.style.color = o.col || '#fff'; d.style.boxShadow = `0 ${size * .16}px 0 ${o.sh || 'rgba(26,16,64,.45)'}`; $('ov').appendChild(d);
+  let fs = size; while (d.offsetWidth > 940 && fs > 20) { fs *= .96; d.style.fontSize = fs + 'px'; } d.style.left = (x - d.offsetWidth / 2) + 'px';
+  const it = Object.assign({ d, a, z, from: 'pop', lab: 1, rot: 0 }, o); OB.push(it); return it; }
+function labRender(t) { OB.forEach(it => { if (!it.lab) return; const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return;
+  const p = pop(t, it.a, .45), q = e5(seg(t, it.z - .22, it.z)); it.d.style.transform = `rotate(${it.rot + Math.sin(t * 2.2) * 1.5}deg) scale(${p * (1 - q)})`; }); }
+// riga che barra un testo
+const STR = []; function strike(a, z, x, y, w) { const d = document.createElement('div'); d.className = 'strike'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = w + 'px'; $('ov').appendChild(d); STR.push({ d, a, z }); }
+function strRender(t) { STR.forEach(s => { const on = t >= s.a && t < s.z; s.d.style.opacity = on ? 1 : 0; s.d.style.transform = `rotate(-4deg) scaleX(${e5(seg(t, s.a, s.a + .3))})`; }); }
+
+// ---------- three.js ----------
+let R, scene, cam; const SC = [];
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(c), roughness: .38, metalness: .05 }, o));
+const MB = (map) => new THREE.MeshBasicMaterial({ map, toneMapped: false, side: THREE.DoubleSide, transparent: true });
+function rr(w, h, r) { const s = new THREE.Shape(); s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return s; }
+const slab = (w, h, r, d, mat) => { const g = new THREE.ExtrudeGeometry(rr(w, h, r), { depth: d, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 3, curveSegments: 8 }); g.translate(0, 0, -d / 2); return new THREE.Mesh(g, mat); };
+function cvs(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4; tx.cv = c; tx.g = g; return tx; }
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+const PAL = [['#FF3D8B', '#6B3BFF'], ['#FF7A1A', '#FF3D8B'], ['#29D3FF', '#6B3BFF'], ['#FFE14D', '#FF6A1A'], ['#6B3BFF', '#29D3FF'], ['#FF3D8B', '#FFE14D']];
+const LBL = ['#1', 'TOP 5', 'IL TUO ANNO', '♪ ♪', 'MINUTI', 'GENERE'];
+// schermata tipo storia (originale: niente marchi)
+function story(g, w, h, i, prog = 1, nb = 5, cur = 2) {
+  const [c1, c2] = PAL[i % PAL.length]; const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; rrect(g, 0, 0, w, h, w * .08); g.fill();
+  const bw = (w * .84 - (nb - 1) * w * .02) / nb; for (let k = 0; k < nb; k++) { g.fillStyle = 'rgba(255,255,255,.4)'; rrect(g, w * .08 + k * (bw + w * .02), h * .035, bw, h * .012, h * .006); g.fill(); g.fillStyle = '#fff'; const f = k < cur ? 1 : k === cur ? prog : 0; if (f > 0) { rrect(g, w * .08 + k * (bw + w * .02), h * .035, bw * f, h * .012, h * .006); g.fill(); } }
+  const v = i % 6; g.fillStyle = NV; g.strokeStyle = NV;
+  if (v === 0 || v === 3) { g.beginPath(); g.arc(w / 2, h * .42, w * .3, 0, 7); g.fill(); g.fillStyle = c1; g.beginPath(); g.arc(w / 2, h * .42, w * .1, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = w * .012; for (let r = .14; r < .3; r += .045) { g.beginPath(); g.arc(w / 2, h * .42, w * r, 0, 7); g.stroke(); } }
+  else if (v === 1 || v === 4) { for (let k = 0; k < 5; k++) { g.fillStyle = k ? 'rgba(26,16,64,.85)' : '#fff'; rrect(g, w * .1, h * (.2 + k * .1), w * .8, h * .075, h * .02); g.fill(); g.fillStyle = k ? '#fff' : NV; g.font = `${h * .045}px "Archivo Black"`; g.fillText(k + 1, w * .15, h * (.255 + k * .1)); g.fillStyle = k ? 'rgba(255,255,255,.55)' : 'rgba(26,16,64,.5)'; rrect(g, w * .3, h * (.225 + k * .1), w * (.5 - k * .06), h * .025, h * .012); g.fill(); } }
+  else { for (let k = 0; k < 9; k++) { const bh = h * (.1 + .25 * rnd(k + i * 9)); g.fillStyle = k % 2 ? '#fff' : NV; rrect(g, w * (.1 + k * .09), h * .62 - bh, w * .06, bh, w * .03); g.fill(); } }
+  g.fillStyle = '#fff'; g.textAlign = 'center'; let fs = h * .085; g.font = `${fs}px "Archivo Black"`; while (g.measureText(LBL[v]).width > w * .86) { fs *= .94; g.font = `${fs}px "Archivo Black"`; }
+  g.fillText(LBL[v], w / 2, h * .8); g.fillStyle = 'rgba(255,255,255,.6)'; rrect(g, w * .25, h * .86, w * .5, h * .025, h * .012); g.fill(); g.textAlign = 'left';
+}
+function card(i) { const tx = cvs(260, 462, (g, w, h) => story(g, w, h, i)); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 2.22), MB(tx)); return m; }
+function shareBadge() { return cvs(128, 128, (g, w, h) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = NV; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(40, 88); g.lineTo(88, 40); g.moveTo(56, 40); g.lineTo(88, 40); g.lineTo(88, 72); g.stroke(); }); }
+
+function sc(a, z, g, fn) { scene.add(g); SC.push({ a, z, g, fn }); }
+function gift(cBox, cRib) {
+  const G = new THREE.Group(), mb = M(cBox), mr = M(cRib, { roughness: .25 });
+  G.add(slab(2, 2, .12, 2, mb));
+  const r1 = new THREE.Mesh(new THREE.BoxGeometry(2.08, 2.02, .38), mr), r2 = new THREE.Mesh(new THREE.BoxGeometry(.38, 2.02, 2.08), mr); G.add(r1, r2);
+  const lid = new THREE.Group(); lid.position.y = 1.12; G.add(lid); G.lid = lid;
+  lid.add(new THREE.Mesh(new THREE.BoxGeometry(2.25, .42, 2.25), mb));
+  lid.add(new THREE.Mesh(new THREE.BoxGeometry(2.3, .44, .4), mr), new THREE.Mesh(new THREE.BoxGeometry(.4, .44, 2.3), mr));
+  [-1, 1].forEach(s => { const b = new THREE.Mesh(new THREE.TorusGeometry(.42, .14, 14, 32), mr); b.position.set(s * .42, .52, 0); b.rotation.set(0, 0, s * .5); b.scale.set(1, .75, 1); lid.add(b); });
+  const k = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), mr); k.position.y = .42; lid.add(k);
+  return G;
+}
+function headphones() {
+  const G = new THREE.Group(), mp = M('#FF3D8B'), my = M('#FFE14D'), mw = M('#FFFFFF');
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.45, .17, 18, 60, Math.PI), mw); G.add(band);
+  const pad = new THREE.Mesh(new THREE.TorusGeometry(1.45, .2, 18, 40, Math.PI * .5), my); pad.rotation.z = Math.PI * .25; G.add(pad);
+  [-1, 1].forEach(s => { const cup = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .5, 40), mp); cup.rotation.z = Math.PI / 2; cup.position.set(s * 1.45, -.25, 0); G.add(cup);
+    const cu = new THREE.Mesh(new THREE.TorusGeometry(.5, .17, 16, 40), my); cu.rotation.y = Math.PI / 2; cu.position.set(s * 1.17, -.25, 0); G.add(cu);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .5, 12), mw); st.position.set(s * 1.45, .15, 0); G.add(st); });
+  return G;
+}
+function vinyl() { const tx = cvs(512, 512, (g, w) => { g.fillStyle = '#16102E'; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; for (let r = 110; r < 250; r += 7) { g.beginPath(); g.arc(256, 256, r, 0, 7); g.stroke(); }
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 250, -.5, .1); g.fill(); g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 250, 2.64, 3.24); g.fill();
+  g.fillStyle = '#FF7A1A'; g.beginPath(); g.arc(256, 256, 95, 0, 7); g.fill(); g.fillStyle = '#FFE14D'; g.beginPath(); g.arc(256, 256, 95, 0, 3.14); g.fill(); g.fillStyle = '#16102E'; g.beginPath(); g.arc(256, 256, 12, 0, 7); g.fill(); });
+  return new THREE.Mesh(new THREE.CircleGeometry(2.1, 64), MB(tx)); }
+function rowTex(i) { const C = ['#FF3D8B', '#FFE14D', '#29D3FF', '#FFFFFF']; return cvs(760, 124, (g, w, h) => { g.fillStyle = NV; g.font = '84px "Archivo Black"'; g.fillText(i + 1, 34, 92);
+  g.fillStyle = C[i]; rrect(g, 120, 14, 96, 96, 18); g.fill(); g.fillStyle = NV; g.beginPath(); g.arc(168, 62, 26, 0, 7); g.fill(); g.fillStyle = C[i]; g.beginPath(); g.arc(168, 62, 8, 0, 7); g.fill();
+  g.fillStyle = 'rgba(26,16,64,.85)'; rrect(g, 244, 30, 330 - i * 40, 26, 13); g.fill(); g.fillStyle = 'rgba(26,16,64,.4)'; rrect(g, 244, 70, 200 - i * 20, 20, 10); g.fill();
+  for (let k = 0; k < 4; k++) { g.fillStyle = NV; rrect(g, 640 + k * 22, 30 + 30 * rnd(k + i * 4), 14, 64 - 30 * rnd(k + i * 4), 7); g.fill(); } }); }
+function star(c) { const s = new THREE.Shape(); for (let k = 0; k < 10; k++) { const r = k % 2 ? .4 : .9, a = k / 10 * Math.PI * 2 + Math.PI / 2; const x = Math.cos(a) * r, y = Math.sin(a) * r; k ? s.lineTo(x, y) : s.moveTo(x, y); } s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: .3, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 3 }); g.translate(0, 0, -.15); return new THREE.Mesh(g, M(c, { roughness: .25 })); }
+function numTex(n, c) { return cvs(256, 256, (g) => { g.fillStyle = c; g.fillRect(0, 0, 256, 256); g.fillStyle = NV; g.font = '170px "Archivo Black"'; g.textAlign = 'center'; g.fillText(n, 128, 190); }); }
+function megaphone() { const G = new THREE.Group(); const cone = new THREE.Mesh(new THREE.CylinderGeometry(1.1, .35, 1.9, 40, 1, true), M('#FF3D8B', { side: THREE.DoubleSide })); cone.rotation.z = -Math.PI / 2; cone.position.x = .5; G.add(cone);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.1, .1, 12, 40), M('#FFFFFF')); rim.rotation.y = Math.PI / 2; rim.position.x = 1.45; G.add(rim);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.38, .38, 1, 28), M('#6B3BFF')); body.rotation.z = Math.PI / 2; body.position.x = -.9; G.add(body);
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(.32, .9, .32), M('#1A1040')); hd.position.set(-.8, -.6, 0); hd.rotation.z = .2; G.add(hd); return G; }
+
+function build3() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0, 0);
+  scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 1080 / 1920, .1, 100); cam.position.set(0, 0, 14);
+  scene.add(new THREE.HemisphereLight(0xffffff, lin('#6B3BFF'), .75)); const dl = new THREE.DirectionalLight(0xffffff, .95); dl.position.set(4, 6, 8); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(lin('#FFB0D0'), .35); dl2.position.set(-6, -2, 3); scene.add(dl2);
+  const SH = shareBadge();
+
+  // coriandoli 3D (sempre presenti, colori vivaci)
+  const CF = new THREE.Group(), geos = [new THREE.BoxGeometry(.28, .28, .28), new THREE.TetrahedronGeometry(.22), new THREE.TorusGeometry(.14, .06, 8, 16), new THREE.SphereGeometry(.15, 12, 8)], cols = ['#FFE14D', '#FFFFFF', '#29D3FF', '#FF3D8B', '#6B3BFF', '#FF7A1A'];
+  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(geos[i % 4], M(cols[i % 6])); m.ud = { a: rnd(i) * 6.28, r: 2.3 + rnd(i + 50) * 1.4, y: -3.2 + rnd(i + 90) * 6.4, z: -3 + rnd(i + 30) * 4, s: .2 + rnd(i + 70) * .35 }; CF.add(m); }
+  sc(0, END, CF, (t) => { const k = scn(t), lk = t - B[k], burst = Math.exp(-lk * 3) * 1.4; CF.children.forEach((m, i) => { const u = m.ud, a = u.a + t * u.s * (i % 2 ? 1 : -1);
+    m.position.set(Math.cos(a) * (u.r + burst), u.y + Math.sin(t * .8 + i) * .25, u.z + Math.sin(a) * 1.2); m.rotation.set(t * (1 + u.s), t * .7 + i, 0); m.material.color.copy(lin(cols[(i + k) % 6])); m.visible = !(k === 4 && Math.cos(a) * u.r < 0 && false); }); });
+
+  // 0 · il regalo (Wrapped = incartato) e le storie degli amici
+  const gf = gift('#6B3BFF', '#FFE14D'); const G0 = new THREE.Group(); G0.add(gf); G0.position.set(0, -1.05, 0);
+  sc(0, wt('metà') + .5, G0, (t) => { const s = pop(t, .1, .6) * (1 - e5(seg(t, wt('metà') - .1, wt('metà') + .4)));
+    G0.scale.setScalar(Math.max(.001, s * 1.15)); gf.rotation.set(.38, t * .9 - .6, 0); const lp = e5(seg(t, wt('wrapped') - .1, wt('wrapped') + .5));
+    gf.lid.position.set(lp * .6, 1.12 + lp * 2.1, lp * .4); gf.lid.rotation.set(lp * .5, lp * 1.4, -lp * .7); });
+  const G0b = new THREE.Group(); const C0 = [];
+  for (let i = 0; i < 12; i++) { const c = card(i); const b = new THREE.Mesh(new THREE.PlaneGeometry(.42, .42), MB(SH)); b.position.set(.5, -.95, .02); c.add(b); b.visible = false; c.bd = b; G0b.add(c);
+    const col = i % 4, row = Math.floor(i / 4); C0.push({ c, x: -2.05 + col * 1.37 + (rnd(i) - .5) * .3, y: .15 - row * 1.4 + (rnd(i + 5) - .5) * .3, z: -1.5 + rnd(i + 9) * 2, r: (rnd(i + 3) - .5) * .5 }); }
+  sc(wt('metà') - .15, B[1], G0b, (t) => { C0.forEach((o, i) => { const p = e5(seg(t, wt('metà') - .15 + i * .07, wt('metà') + .45 + i * .07)), q = e5(seg(t, wt('condividendo') - .1 + i * .03, wt('condividendo') + .6 + i * .03));
+    o.c.position.set(lerp(0, o.x, p) + q * o.x * .15, lerp(-1, o.y - .55, p) + Math.sin(t * 2 + i) * .06, lerp(-1, o.z, p) + q * 1.2);
+    o.c.rotation.set(Math.sin(t * 1.5 + i) * .15, (1 - p) * 3 + Math.sin(t * 1.2 + i) * .25, o.r * p); o.c.scale.setScalar(Math.max(.001, p)); o.c.bd.visible = t > wt('condividendo') - .05 + i * .03; o.c.bd.scale.setScalar(pop(t, wt('condividendo') - .05 + i * .03, .4) + .001); }); });
+
+  // 1 · 2015: cuffie e disco
+  const hp = headphones(), vn = vinyl(), G1 = new THREE.Group(); G1.add(vn, hp); vn.position.set(0, .1, -1.6); G1.position.set(0, -.75, 0);
+  sc(B[1] - .05, B[2], G1, (t) => { const lt = t - B[1]; G1.scale.setScalar(Math.max(.001, pop(t, B[1] + .05, .6))); hp.rotation.set(.15 + Math.sin(t * 1.5) * .12, Math.sin(t * 1.1) * .55, Math.sin(t * 2) * .05);
+    const bt = Math.abs(Math.sin(t * Math.PI * 2)); hp.scale.setScalar(1 + .03 * bt); vn.rotation.z = -t * 2.4; vn.scale.setScalar(pop(t, B[1] + .3, .6) + .001);
+    G1.position.y = -.75 + Math.sin(lt * 1.6) * .1; });
+
+  // 2 · la playlist
+  const G2 = new THREE.Group(), ROWS = []; const rc = ['#FFFFFF', '#FFE14D', '#29D3FF', '#FF3D8B'];
+  for (let i = 0; i < 4; i++) { const r = new THREE.Group(); const s = slab(4.1, .62, .2, .22, M(rc[i])); r.add(s); const f = new THREE.Mesh(new THREE.PlaneGeometry(3.9, .62), MB(rowTex(i))); f.position.z = .18; r.add(f); G2.add(r); ROWS.push(r); }
+  sc(wt('playlist') - .2, B[3], G2, (t) => { ROWS.forEach((r, i) => { const a = wt('playlist') - .15 + i * .16, p = pop(t, a, .55);
+    r.position.set(lerp(6, 0, e5(seg(t, a, a + .4))), .55 - i * .73, Math.sin(t * 2 + i) * .1); r.rotation.set(-.12 + Math.sin(t * 1.4 + i) * .05, (1 - p) * -1.2 + Math.sin(t * 1.1 + i * .7) * .16, (1 - p) * .3);
+    const hi = t > wt('più') - .1 && i === 0 ? 1 + .06 * pop(t, wt('più') - .1, .5) : 1; r.scale.setScalar(Math.max(.001, hi)); }); });
+  const G2b = new THREE.Group(); const gb2 = gift('#FF3D8B', '#FFFFFF'); G2b.add(gb2);
+  sc(wt('wrapped', 1) - .2, wt('playlist') - .05, G2b, (t) => { const s = pop(t, wt('wrapped', 1) - .2, .6) * (1 - ei(seg(t, wt('playlist') - .35, wt('playlist') - .05)));
+    G2b.scale.setScalar(Math.max(.001, s * .8)); G2b.position.set(0, -1.4, 0); gb2.rotation.set(.35, -t * 1.1, .1 * Math.sin(t * 3)); gb2.lid.position.y = 1.12 + .08 * Math.abs(Math.sin(t * 6)); });
+
+  // 3 · telefono con schermate tipo storie
+  const G3 = new THREE.Group(); const ph = slab(2.15, 3.95, .32, .26, M('#1A1040', { roughness: .3 })); G3.add(ph);
+  const scr = cvs(420, 780, () => { }); const sm = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 3.62), MB(scr)); sm.position.z = .2; G3.add(sm);
+  const C3 = []; for (let i = 0; i < 6; i++) { const c = card(i + 2); c.scale.setScalar(.001); G3.add(c); C3.push(c); }
+  sc(wt('wrapped', 2) - .1, B[4], G3, (t) => { const a = wt('wrapped', 2) - .1, p = e5(seg(t, a, a + .55));
+    G3.position.set(0, lerp(-6, -.12, p), 0); G3.rotation.set(.06 + Math.sin(t * 1.2) * .05, (1 - p) * 1.4 + Math.sin(t * 1.4) * .32, Math.sin(t * .9) * .04);
+    const g = scr.g, w = 420, h = 780; g.clearRect(0, 0, w, h); const s0 = wt('schermate') - .1, sd = .6;
+    if (t < s0) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6B3BFF'); gr.addColorStop(1, '#FF3D8B'); g.fillStyle = gr; rrect(g, 0, 0, w, h, 34); g.fill();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '62px "Archivo Black"'; g.fillText('WRAPPED', w / 2, h * .48); g.font = '26px "Space Mono"'; g.fillText('TOCCA PER INIZIARE', w / 2, h * .56);
+      const k = pop(t, wt('lapp') - .1, .5); g.fillStyle = '#FFE14D'; g.beginPath(); g.arc(w / 2, h * .72, 46 * k, 0, 7); g.fill(); g.textAlign = 'left'; }
+    else { const k = Math.min(4, Math.floor((t - s0) / sd)), pr = ((t - s0) % sd) / sd, sl = e5(seg(pr, 0, .35)); g.save(); g.translate((1 - sl) * w * .6, 0); story(g, w, h, [2, 1, 0, 5, 4][k], k < 4 ? pr : 1, 5, k); g.restore(); }
+    scr.needsUpdate = true;
+    C3.forEach((c, i) => { const a2 = wt('condividere') - .15 + i * .07, q = e5(seg(t, a2, a2 + .6)), ang = [2.75, 3.25, 3.75, -.6, -.1, .4][i]; c.visible = t > a2; c.scale.setScalar(Math.max(.001, q * .62));
+      c.position.set(Math.cos(ang) * 2.2 * q, Math.sin(ang) * 1.5 * q + .3, -.4 + q * .9); c.rotation.set(0, -G3.rotation.y + Math.sin(t * 2 + i) * .3, (rnd(i + 20) - .5) * .6); }); });
+
+  // 4 · classifica personale, condivisione, megafono
+  const G4 = new THREE.Group(); const pod = [[0, 2.1, '#FF3D8B', '1'], [-1.42, 1.45, '#29D3FF', '2'], [1.42, 1.05, '#FF7A1A', '3']], PD = [];
+  pod.forEach(([x, hh, c, n]) => { const g = new THREE.Group(); const b = slab(1.32, hh, .1, 1.3, M(c)); b.position.y = hh / 2; g.add(b); const f = new THREE.Mesh(new THREE.PlaneGeometry(.95, .95), MB(numTex(n, c))); f.position.set(0, hh - .62, .72); g.add(f); g.position.x = x; G4.add(g); PD.push(g); });
+  const stp = star('#FFFFFF'); G4.add(stp);
+  sc(wt('parla') - .1, wt('mostra') + .5, G4, (t) => { const out = e5(seg(t, wt('mostra') - .15, wt('mostra') + .4)); G4.position.set(0, -2.0 - out * 4, 0); G4.rotation.set(.12, Math.sin(t * .9) * .4, 0);
+    PD.forEach((g, i) => { const p = pop(t, wt('parla') - .1 + i * .12, .55); g.scale.set(1, Math.max(.001, p), 1); });
+    const sp = pop(t, wt('te') - .1, .6); stp.position.set(0, 2.1 + .62 + Math.sin(t * 3) * .06, 0); stp.rotation.y = t * 2.2; stp.scale.setScalar(Math.max(.001, sp * .5)); });
+  const G4b = new THREE.Group(), C4 = []; for (let i = 0; i < 14; i++) { const c = card(i + 4); G4b.add(c); C4.push(c); }
+  sc(wt('mostra') - .15, B[5], G4b, (t) => { C4.forEach((c, i) => { const a = wt('mostra') - .15 + i * .05, p = e5(seg(t, a, a + .7)), ang = i / 14 * Math.PI * 2 + t * .35, rr2 = 1.3 + (i % 3) * .75;
+    const mp = t > wt('pubblicità') - .2 ? e5(seg(t, wt('pubblicità') - .2, wt('pubblicità') + .4)) : 0;
+    c.position.set(Math.cos(ang) * rr2 * p * (1 + mp * .35), -.6 + Math.sin(ang) * rr2 * .85 * p * (1 + mp * .2), -1.2 + (i % 3) * .5); c.scale.setScalar(Math.max(.001, p * (.55 - (i % 3) * .06)));
+    c.rotation.set(Math.sin(t + i) * .2, Math.sin(t * 1.3 + i) * .4, (rnd(i) - .5) * .5); }); });
+  const mg = megaphone(), G4c = new THREE.Group(); G4c.add(mg);
+  sc(wt('pubblicità') - .2, B[5], G4c, (t) => { const p = pop(t, wt('pubblicità') - .2, .6); G4c.scale.setScalar(Math.max(.001, p * 1.05)); G4c.position.set(-.15, -.55, .8);
+    const hit = Math.exp(-Math.pow((t - wt("gratis")) * 6, 2)); mg.rotation.set(.15, -.5 + Math.sin(t * 1.6) * .25, .32 + Math.sin(t * 9) * .03 + hit * .2); mg.scale.setScalar(1 + .08 * hit); });
+}
+
+function build() {
+  build3();
+  const W = (t, k = 0) => wt(t, k);
+  // 0 · 2 dicembre, Wrapped, metà degli amici condivide
+  w3(.15, W('metà') - .05, '2 DICEMBRE', 540, 330, 150, { face: '#FFE14D', anim: 'flip' });
+  w3(W('wrapped') - .1, W('metà') - .05, 'WRAPPED', 540, 520, 200, { face: '#fff', anim: 'drop' });
+  w3(W('metà') - .1, B[1], 'METÀ', 540, 300, 240, { face: '#FFE14D', anim: 'zoom' });
+  w3(W('dei') - .05, B[1], 'DEI TUOI AMICI', 540, 545, 104, { face: '#fff', anim: 'flip' });
+  lab(W('condividendo') - .05, B[1], 'LO STA CONDIVIDENDO ↗', 540, 690, 46, { bg: '#fff', col: NV, rot: -2 });
+  // 1 · 2015, Year in Music
+  w3(W('2015') - .15, W('year') - .05, '2015', 540, 300, 330, { face: '#FFE14D', anim: 'drop', depth: 14 });
+  lab(W('riepilogo') - .05, W('year') - .05, 'IL PRIMO RIEPILOGO', 540, 630, 50, { bg: '#FFE14D', col: NV, rot: 2 });
+  w3(W('year') - .1, B[2], 'YEAR IN', 540, 300, 170, { face: '#FFE14D', anim: 'flip' });
+  w3(W('music') - .1, B[2], 'MUSIC', 540, 475, 200, { face: '#fff', anim: 'drop' });
+  // 2 · 2016: cambia nome, Wrapped, playlist
+  w3(W('2016') - .15, W('playlist') - .1, '2016', 540, 300, 300, { face: '#fff', anim: 'drop', depth: 14 });
+  w3(W('nome') - .1, W('playlist') - .1, 'YEAR IN MUSIC', 540, 600, 92, { face: 'rgba(255,255,255,.75)', side: '#B8400A', anim: 'flip', depth: 8 });
+  strike(W('diventa') - .1, W('playlist') - .1, 150, 640, 780);
+  w3(W('wrapped', 1) - .15, W('playlist') - .1, 'WRAPPED', 540, 715, 190, { face: '#FFE14D', anim: 'zoom' });
+  w3(W('playlist') - .1, B[3], 'PLAYLIST', 540, 290, 190, { face: '#fff', anim: 'flip' });
+  w3(W('canzoni') - .2, B[3], 'LE TUE CANZONI', 540, 480, 92, { face: '#FFE14D', anim: 'flip', depth: 9 });
+  lab(W('più') - .1, B[3], 'PIÙ ASCOLTATE', 540, 600, 54, { bg: NV, col: '#FFE14D', rot: -2 });
+  // 3 · 2019: dentro l'app, schermate come le Storie
+  w3(W('2019') - .15, W('schermate') - .15, '2019', 540, 300, 270, { face: '#fff', anim: 'drop', depth: 14 });
+  w3(W('schermate') - .15, W('pronte') - .1, 'SCHERMATE', 540, 300, 150, { face: '#fff', anim: 'flip' });
+  w3(W('storie') - .15, W('pronte') - .1, 'COME LE STORIE', 540, 460, 92, { face: '#FFE14D', anim: 'flip', depth: 9 });
+  w3(W('pronte') - .1, B[4], 'PRONTE DA', 540, 300, 120, { face: '#fff', anim: 'flip' });
+  w3(W('condividere') - .15, B[4], 'CONDIVIDERE', 540, 435, 150, { face: '#FFE14D', anim: 'drop' });
+  // 4 · il segreto: parla di te, pubblicità gratis
+  w3(W('segreto') - .2, W('parla') - .1, 'IL SEGRETO?', 540, 330, 150, { face: '#FF3D8B', anim: 'zoom' });
+  w3(W('parla') - .1, W('mostra') - .12, 'PARLA DI', 540, 300, 130, { face: '#fff', anim: 'flip' });
+  w3(W('te') - .12, W('mostra') - .12, 'TE', 540, 420, 300, { face: '#FF3D8B', anim: 'drop', depth: 16 });
+  w3(W('mostra') - .1, W('pubblicità') - .2, 'LO MOSTRA', 540, 300, 150, { face: '#FF3D8B', anim: 'flip' });
+  lab(W('altri') - .1, W('pubblicità') - .2, 'AGLI ALTRI', 540, 480, 58, { bg: NV, col: '#fff', rot: 2 });
+  w3(W('pubblicità') - .2, B[5], 'PUBBLICITÀ', 540, 300, 150, { face: '#fff', anim: 'drop' });
+  lab(W('fanno') - .15, B[5], 'FATTA DAGLI UTENTI', 540, 480, 52, { bg: NV, col: '#FFE14D', rot: -1.5 });
+  w3(W('gratis') - .12, B[5], 'GRATIS', 540, 1035, 200, { face: '#fff', anim: 'zoom', rot: -7, depth: 14 });
+}
+
+function wipe(t) { const el = $('wipe'); let on = false;
+  for (let i = 1; i <= 4; i++) { const p = seg(t, B[i] - .3, B[i]); if (p > 0 && p < 1) { on = true; el.style.background = BG[i]; el.style.clipPath = `circle(${eio(p) * 120}% at ${i % 2 ? 85 : 15}% ${i % 2 ? 20 : 80}%)`; } }
+  el.style.opacity = on ? 1 : 0; }
+window.renderAt = function (t) { const k = scn(t);
+  document.body.style.background = BG[Math.min(k, 4)];
+  const lk = seg(t, B[k], B[k + 1]); cam.position.set(Math.sin(t * .5) * .5, Math.cos(t * .4) * .2, 14.2 - 1.2 * eio(lk)); cam.lookAt(0, -.4, 0);
+  SC.forEach(s => { const on = t >= s.a && t < s.z; s.g.visible = on; if (on) s.fn(t); }); R.render(scene, cam);
+  w3Render(t); labRender(t); strRender(t); subs(t, B[5]); wipe(t);
+  cta(t, B[5], wt('siti') + .3, wt('link') + .2); };
+Promise.all(['100px "Archivo Black"', '700 40px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

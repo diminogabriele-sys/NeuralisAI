@@ -1,0 +1,191 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 23 · Perché i video verticali hanno vinto</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@500;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--fg:#121214}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EAD7}
+#bgA,#bgB{position:absolute;inset:0}
+#cam{position:absolute;inset:0;transform-origin:50% 48%}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#st{position:absolute;inset:0}
+#ov{position:absolute;inset:0;z-index:10}
+.ob{position:absolute;transform-origin:50% 50%;opacity:0}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:.98;padding:.06em .14em .1em .08em;margin-left:-.08em;color:var(--fg);font-family:'Archivo';font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.01em}
+.kt>span{display:inline-block}
+.kt i{display:inline-block;font-style:normal}
+.kt.m{font-family:'IBM Plex Mono';font-weight:700;letter-spacing:.08em;font-variation-settings:normal}
+.kt.s{font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-.01em;font-variation-settings:normal;line-height:1.05}
+.kt.o>span{color:transparent!important;-webkit-text-stroke:3px var(--fg)}
+.ph{position:relative;background:#121214;border-radius:46px}
+.ph .scr{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:34px;overflow:hidden;background:#F3EAD7}
+.ph .nt{position:absolute;left:50%;top:24px;width:70px;height:16px;margin-left:-35px;border-radius:8px;background:#121214;z-index:3}
+.feed{position:absolute;left:0;right:0;top:0}
+.feed b{display:block;height:230px;margin:0 0 14px}
+.card{position:absolute;inset:0;background:#F3EAD7;border-radius:24px;border:8px solid #121214;overflow:hidden}
+.card .lb{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:'IBM Plex Mono';font-weight:700;font-size:24px;letter-spacing:.1em;color:#121214}
+.bars{position:absolute;left:18px;right:18px;top:20px;display:flex;gap:8px;z-index:2}
+.bars i{flex:1;height:8px;background:rgba(18,18,20,.25);border-radius:4px;overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#121214}
+.tag{font-family:'Archivo';font-weight:900;font-variation-settings:"wdth" 125;background:#FF5A3C;color:#F3EAD7;padding:.08em .3em .14em;white-space:nowrap;line-height:1}
+.lab{font-family:'IBM Plex Mono';font-weight:700;font-size:28px;letter-spacing:.08em;color:var(--fg);white-space:pre;line-height:1.3}
+#hud{position:absolute;inset:0;z-index:20;font-family:'IBM Plex Mono';font-weight:700;color:var(--fg);pointer-events:none}
+#hud .c{position:absolute;width:54px;height:54px;border:0 solid var(--fg)}
+#hud .tl{left:46px;top:222px;border-left-width:6px;border-top-width:6px}
+#hud .tr{right:46px;top:222px;border-right-width:6px;border-top-width:6px}
+#hud .bl{left:46px;top:1400px;border-left-width:6px;border-bottom-width:6px}
+#hud .br{right:46px;top:1400px;border-right-width:6px;border-bottom-width:6px}
+#hud .top{position:absolute;left:118px;right:118px;top:232px;display:flex;justify-content:space-between;font-size:24px;letter-spacing:.08em}
+#hud .beat{position:absolute;left:118px;right:118px;top:268px;display:flex;gap:22px;align-items:center;font-size:19px;letter-spacing:.1em;opacity:.85}
+#sq{display:flex;gap:6px}#sq b{display:block;width:14px;height:14px;border:3px solid var(--fg)}#sq b.on{background:var(--fg)}
+#hud .prog{position:absolute;left:118px;right:118px;top:1428px;height:6px;background:color-mix(in srgb,var(--fg) 25%,transparent)}
+#hud .prog b{position:absolute;left:0;top:0;bottom:0;background:var(--fg)}
+#hud .prog i{position:absolute;top:-8px;width:4px;height:22px;background:var(--fg)}
+#sub{position:absolute;left:0;right:0;top:1316px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#121214;color:#F3EAD7;border:4px solid var(--fg);font-family:'Archivo';font-weight:800;font-variation-settings:"wdth" 110;font-size:50px;padding:8px 24px 14px}
+#sub span{display:inline-block;margin:0 .16em;opacity:.35}#sub span.on{color:#FFB31A}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="bgA"></div><div id="bgB"></div>
+<div id="cam"><canvas id="cv" width="1080" height="1920"></canvas><div id="st"></div><div id="ov"></div></div>
+<div id="hud"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  <div class="top"><span id="ch">EP.23 · 01</span><span id="tc">00:00:00</span></div>
+  <div class="beat"><span id="sq"><b></b><b></b><b></b><b></b></span><span id="bar">BAR 001</span><span id="bpm"></span><span>9:16</span></div>
+  <div class="prog" id="prog"><b id="pb"></b></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+// palette nostra (non quella del brand): crema, blu elettrico, pomodoro, inchiostro, ambra
+const CR = '#F3EAD7', BL = '#2B50FF', TO = '#FF5A3C', INK = '#121214', AM = '#FFB31A';
+const FGOF = { [CR]: INK, [BL]: CR, [TO]: INK, [INK]: CR, [AM]: INK };
+const CHN = ["01 · L'ERRORE", '02 · IL TELEFONO', '03 · LE STORIE', '04 · SCHERMO INTERO', '05 · OGGI'];
+let BGE = []; // eventi di sfondo: [tempo, colore, direzione del wipe]
+const ST = $('st'), OB = [];
+// forma piatta: entra al tempo a, esce a z
+function ob(a, z, html, x, y, o = {}) { const d = document.createElement('div'); d.className = 'ob ' + (o.cls || ''); d.style.left = x + 'px'; d.style.top = y + 'px';
+  if (o.w) d.style.width = o.w + 'px'; if (o.h) d.style.height = o.h + 'px'; if (o.fs) d.style.fontSize = o.fs + 'px'; if (o.bg) d.style.background = o.bg; if (o.zi) d.style.zIndex = o.zi; if (o.org) d.style.transformOrigin = o.org;
+  d.innerHTML = html; ST.appendChild(d); const it = Object.assign({ d, a, z, rot: 0, from: 'pop' }, o); OB.push(it); return it; }
+function obRender(t) { OB.forEach(it => { const on = t >= it.a && t < it.z; it.d.style.opacity = on ? 1 : 0; if (!on) return; const lt = t - it.a;
+  const p = it.from === 'pop' ? pop(t, it.a, it.dur || .45) : e5(seg(t, it.a, it.a + (it.dur || .4)));
+  let x = 0, y = 0, s = 1, sx = 1, sy = 1, r = it.rot;
+  if (it.from === 'pop') s = p; else if (it.from === 'up') { y = (1 - p) * 700; } else if (it.from === 'down') y = (1 - p) * -900;
+  else if (it.from === 'left') x = (1 - p) * -1200; else if (it.from === 'right') x = (1 - p) * 1200; else if (it.from === 'growx') sx = p; else if (it.from === 'growy') sy = p;
+  if (it.out && t > it.z - .28) { const q = ei(seg(t, it.z - .28, it.z)); if (it.out === 'up') y -= q * 1500; else if (it.out === 'left') x -= q * 1300; else if (it.out === 'right') x += q * 1300; else s *= 1 - q; }
+  if (it.fn) { const r2 = it.fn(t, lt, it); if (r2) { x += r2.x || 0; y += r2.y || 0; s *= r2.s == null ? 1 : r2.s; r += r2.r || 0; sx *= r2.sx || 1; sy *= r2.sy || 1; } }
+  it.d.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s * sx},${s * sy})`; }); }
+// lettere che salgono una alla volta dentro la maschera della riga
+function letters(s) { return [...s].map(c => `<i>${c === ' ' ? '&nbsp;' : c}</i>`).join(''); }
+const LET = (st = .035, d = .3) => (it, t) => { [...it.s.children].forEach((c, i) => { const p = e5(seg(t, it.at + i * st, it.at + i * st + d)); c.style.transform = `translateY(${(1 - p) * 120}%)`; }); };
+const phone = (w, h, inner, notch = true) => `<div class="ph" style="width:${w}px;height:${h}px"><div class="scr">${inner}</div>${notch ? '<i class="nt"></i>' : ''}</div>`;
+const play = (sz, c = CR) => `<svg width="${sz}" height="${sz}" viewBox="0 0 10 10" style="position:absolute;left:50%;top:50%;margin:-${sz / 2}px 0 0 -${sz / 2}px"><path d="M3 1.8 L8.4 5 L3 8.2Z" fill="${c}"/></svg>`;
+
+function build() {
+  BGE = [[0, CR, 'none'], [B[1], BL, 'up'], [B[2], TO, 'left'], [B[3], INK, 'up'],
+    [wt('tiktok') - .06, TO, 'left'], [wt('reels') - .06, BL, 'right'], [wt('shorts') - .06, AM, 'left'], [wt('tutto') - .06, INK, 'up'],
+    [wt('intero') + .38, TO, 'none'], [B[4], AM, 'up']];
+  // ===== 0 · per anni: un errore =====
+  const tE = wt('errore');
+  ob(tE - .12, B[1], '', 160, 913, { w: 760, h: 34, bg: TO, rot: 45, from: 'growx', dur: .22, zi: 3 });
+  ob(tE - .02, B[1], '', 160, 913, { w: 760, h: 34, bg: TO, rot: -45, from: 'growx', dur: .22, zi: 3 });
+  ob(tE + .05, B[1], '<div class="tag" style="font-size:96px">ERRORE</div>', 300, 1110, { rot: -6, zi: 4, fn: (t, lt) => ({ r: Math.sin(lt * 9) * 1.5 * Math.exp(-lt * 2) }) });
+  // ===== 1 · lo smartphone =====
+  const feed = `<div class="feed" data-k="f">${[TO, AM, BL, INK, TO, AM, BL, INK].map(c => `<b style="background:${c}"></b>`).join('')}</div>`;
+  const tTen = wt('teniamo');
+  ob(wt('smartphone') - .12, B[2], phone(300, 600, feed), 390, 560, { zi: 2, fn: (t, lt, it) => {
+      it.d.querySelector('.feed').style.transform = `translateY(${-((t * 140) % 488)}px)`;
+      return { r: -90 * (1 - spr(seg(t, tTen - .1, tTen + .6) * 1.6)) }; } });
+  ob(wt('smartphone') + .1, B[2], '<div class="lab" data-k="rot">ROT −90°</div>', 720, 600, { from: 'left', dur: .3, fn: (t, lt, it) => {
+      const a = Math.round(90 * (1 - spr(seg(t, tTen - .1, tTen + .6) * 1.6))); it.d.firstChild.textContent = `ROT ${a > 0 ? '−' + a : Math.abs(a)}°\n${a > 45 ? '16:9' : '9:16'}`; } });
+  // ===== 2 · Snapchat, video verticale, 2016 le Storie =====
+  const tNel = wt('nel');
+  const shp = [`<i style="position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px;border-radius:50%;background:${BL}"></i>`,
+    `<i style="position:absolute;left:50%;top:44%;width:0;height:0;margin:-80px 0 0 -80px;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:150px solid ${TO}"></i>`,
+    `<i style="position:absolute;left:50%;top:44%;width:140px;height:140px;margin:-70px;background:${AM};transform:rotate(12deg)"></i>`];
+  const tC = [wt('rende') - .1, wt('normale') - .1, wt('video', 0, 2) - .1];
+  shp.forEach((h, i) => ob(tC[i], tNel - .02, `<div class="card">${h}<div class="lb">9:16</div></div>`, 75 + i * 320, 640, { w: 290, h: 470, out: 'up', from: 'up', dur: .4,
+    fn: (t, lt) => ({ y: Math.sin(lt * 3 + i) * 8 + (i === 1 ? -20 : 0), r: (i - 1) * 3 }) }));
+  const story = `<div class="bars">${'<i><b></b></i>'.repeat(4)}</div>
+    <i style="position:absolute;left:40px;top:120px;width:230px;height:230px;border-radius:50%;background:${AM}"></i>
+    <i style="position:absolute;left:0;right:0;bottom:0;height:200px;background:${BL}"></i>
+    <i style="position:absolute;left:150px;top:300px;width:120px;height:120px;background:${TO};transform:rotate(-10deg)"></i>`;
+  const tArr = wt('arrivano');
+  ob(tArr - .08, B[3], phone(340, 600, story, false), 640, 640, { from: 'right', dur: .4, fn: (t, lt, it) => {
+      [...it.d.querySelectorAll('.bars b')].forEach((b, j) => b.style.width = (seg(t, tArr + .25 + j * .45, tArr + .7 + j * .45) * 100) + '%'); return { r: 3 + Math.sin(lt * 2) * 1.5 }; } });
+  // ===== 3 · TikTok, Reels, Shorts: schermo intero =====
+  const tSch = wt('schermo'), tInt = wt('intero');
+  ob(wt('tutto') - .02, B[4] + .45, '', 405, 720, { w: 270, h: 480, bg: TO, from: 'pop', dur: .35, fn: (t) => ({ s: lerp(1, 4.3, eio(seg(t, tSch - .05, tInt + .35))) }) });
+  // ===== 4 · oggi: video orizzontale nel telefono =====
+  const tGir = wt('girare'), tSpe = wt('spesso'), tNonfa = wt('non', 1, 4);
+  const hv = `<div style="position:absolute;inset:0;background:${INK}" data-k="h"><div style="position:absolute;left:0;right:0;top:50%;height:153px;margin-top:-77px;background:${BL}">${play(70)}</div>
+    <div style="position:absolute;left:0;right:0;top:calc(50% + 92px);text-align:center;font:700 22px 'IBM Plex Mono';letter-spacing:.1em;color:${CR}">16:9</div></div>
+    <div style="position:absolute;inset:0;background:${TO};transform:translateY(100%)" data-k="n"><i style="position:absolute;left:60px;top:110px;width:150px;height:150px;border-radius:50%;background:${AM}"></i><i style="position:absolute;left:0;right:0;bottom:0;height:190px;background:${INK}"></i></div>`;
+  const rotP = t => -40 * eo(seg(t, tGir - .08, tGir + .45)) * (1 - spr(seg(t, tSpe - .15, tSpe + .45) * 1.6)) + (t > tGir + .45 && t < tSpe - .15 ? Math.sin((t - tGir) * 14) * 2.5 : 0);
+  ob(B[4] + .25, B[5], phone(300, 540, hv), 390, 640, { from: 'up', dur: .45, zi: 2, fn: (t, lt, it) => {
+      const q = e5(seg(t, tNonfa - .05, tNonfa + .4)); it.d.querySelector('[data-k=h]').style.transform = `translateY(${-q * 100}%)`; it.d.querySelector('[data-k=n]').style.transform = `translateY(${(1 - q) * 100}%)`;
+      return { r: rotP(t) }; } });
+  ob(wt('girare') - .05, tSpe + .4, `<svg width="150" height="150" viewBox="0 0 100 100"><path d="M82 52 A32 32 0 1 1 64 22" fill="none" stroke="${INK}" stroke-width="11"/><path d="M52 6 L80 20 L56 40Z" fill="${INK}"/></svg>`, 800, 590, { w: 150, h: 150, fn: (t, lt) => ({ r: -lt * 120 }) });
+  ob(B[4] + .5, B[5], '<div class="lab">ROT 0°</div>', 770, 880, { from: 'left', dur: .3, fn: (t, lt, it) => { it.d.firstChild.textContent = `ROT ${Math.round(Math.abs(rotP(t)))}°\n${t > tNonfa ? 'SCROLL ↑' : '16:9'}`; } });
+}
+function buildText() {
+  // 0
+  tx(.05, letters('PER ANNI'), 70, 330, 140, { until: B[1], dur: .01, fn: LET() });
+  tx(wt('detto') - .08, 'ci hanno detto che…', 70, 500, 76, { cls: 's', until: B[1] });
+  tx(.55, '16:9 · ORIZZONTALE', 220, 690, 28, { cls: 'm', until: wt('verticali') - .02 });
+  tx(wt('verticali') + .25, '9:16 · VERTICALE', 70, 610, 28, { cls: 'm', until: B[1] });
+  // 1
+  tx(B[1] + .03, 'POI È ARRIVATO', 70, 330, 44, { cls: 'm', until: wt('teniamo') - .1 });
+  tx(wt('smartphone') - .08, letters('LO SMARTPHONE'), 70, 395, 96, { until: wt('teniamo') - .1, dur: .01, fn: LET(.025) });
+  tx(wt('quasi') - .08, 'quasi sempre', 70, 330, 120, { cls: 's', until: B[2] });
+  tx(wt('verticale', 0, 1) - .1, letters('IN VERTICALE'), 70, 1180, 96, { until: B[2], dur: .01, fn: LET(.03) });
+  // 2
+  tx(B[2] + .03, letters('SNAPCHAT'), 70, 330, 150, { until: wt('nel') - .05, dur: .01, fn: LET() });
+  tx(wt('rende') - .08, 'rende normale', 70, 505, 92, { cls: 's', until: wt('nel') - .05 });
+  tx(wt('verticale', 0, 2) - .05, 'IL VIDEO VERTICALE', 70, 1160, 50, { cls: 'm', until: wt('nel') - .05 });
+  tx(wt('nel') - .02, letters('2016'), 70, 330, 250, { until: B[3], dur: .01, fn: LET(.05) });
+  tx(wt('storie') - .3, 'LE', 70, 720, 86, { until: B[3] });
+  tx(wt('storie') - .1, 'STORIE', 70, 820, 86, { until: B[3] });
+  tx(wt('instagram') - .08, 'DI INSTAGRAM', 70, 960, 40, { cls: 'm', until: B[3] });
+  // 3 · una parola per battuta, ognuna su un colore nuovo, ripetuta in righe piene e solo contorno
+  tx(B[3] + .03, 'POI', 70, 330, 44, { cls: 'm', until: wt('tiktok') - .06 });
+  const W3 = [['TIKTOK', wt('tiktok'), wt('reels')], ['REELS', wt('reels'), wt('shorts')], ['SHORTS', wt('shorts'), wt('tutto')]];
+  W3.forEach(([w, a, z], k) => [0, 1, 2, 3].forEach(r => tx(a - .06 + r * .04, w, 70, 400 + r * 190, 170, { cls: r === 1 ? '' : 'o', until: z - .06, from: (r + k) % 2 ? 'down' : 'up', dur: .25 })));
+  tx(wt('tutto') - .05, 'TUTTO A', 70, 330, 44, { cls: 'm', until: B[4] });
+  tx(wt('schermo') - .06, letters('SCHERMO INTERO'), 70, 395, 92, { until: B[4], dur: .01, fn: LET(.025) });
+  tx(wt('verticale', 0, 3) - .14, letters('IN VERTICALE'), 70, 1150, 110, { until: B[4], dur: .01, fn: LET(.03) });
+  // 4
+  tx(B[4] + .03, letters('OGGI'), 70, 330, 150, { until: wt('girare') - .1, dur: .01, fn: LET(.05) });
+  tx(wt('se', 0, 4) - .05, 'SE IL TUO VIDEO', 70, 505, 36, { cls: 'm', until: wt('girare') - .1 });
+  tx(wt('non', 0, 4) - .05, 'NON È VERTICALE…', 70, 550, 36, { cls: 'm', until: wt('girare') - .1 });
+  tx(wt('girare') - .1, 'girare il telefono?', 70, 340, 104, { cls: 's', until: B[5] });
+  tx(wt('spesso') - .08, letters('SPESSO NON LO FA.'), 70, 1200, 84, { until: B[5], dur: .01, fn: LET(.025) });
+}
+// ===== punti: un 16:9 che ruota con una molla smorzata e diventa 9:16 =====
+const CV = $('cv').getContext('2d');
+function rectPts(w, h, n) { const P = [], L = 2 * (w + h); for (let i = 0; i < n; i++) { let d = i / n * L; if (d < w) P.push([d - w / 2, -h / 2]); else if ((d -= w) < h) P.push([w / 2, d - h / 2]); else if ((d -= h) < w) P.push([w / 2 - d, h / 2]); else { d -= w; P.push([-w / 2, h / 2 - d]); } } return P; }
+const RP = rectPts(640, 360, 100);
+function dots(t) { CV.clearRect(0, 0, 1080, 1920); if (t >= B[1]) return; const tv = wt('verticali');
+  const ang = tt => 90 * spr(seg(tt, tv - .05, tv + .55) * 1.6), cx = 540, cy = 930;
+  const n = Math.floor(RP.length * e5(seg(t, .2, 1.0))), fill = e5(seg(t, .85, 1.2));
+  const drawAt = (tt, alpha, r) => { const a = ang(tt) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); CV.globalAlpha = alpha; CV.fillStyle = INK;
+    for (let i = 0; i < n; i++) { const [x, y] = RP[i]; CV.beginPath(); CV.arc(cx + x * c - y * s, cy + x * s + y * c, r, 0, 7); CV.fill(); } };
+  if (fill > 0) { const a = ang(t) * Math.PI / 180; CV.save(); CV.translate(cx, cy); CV.rotate(a); CV.scale(fill, fill); CV.fillStyle = BL; CV.fillRect(-300, -160, 600, 320); CV.restore();
+    CV.save(); CV.translate(cx, cy); CV.scale(fill, fill); CV.fillStyle = CR; CV.beginPath(); CV.moveTo(-40, -55); CV.lineTo(66, 0); CV.lineTo(-40, 55); CV.closePath(); CV.fill(); CV.restore(); }
+  drawAt(t - .1, .18, 6); drawAt(t - .05, .35, 6.5); drawAt(t, 1, 7.5); CV.globalAlpha = 1;
+  // tacche dell'angolo, lettura tecnica
+  CV.font = "700 26px 'IBM Plex Mono'"; CV.fillStyle = INK; CV.fillText(`${Math.round(ang(t))}°`, 760, 1240); }
+function bgRender(t) { let k = 0; for (let i = 0; i < BGE.length; i++) if (t >= BGE[i][0]) k = i; const [t0, c, dir] = BGE[k];
+  $('bgA').style.background = k ? BGE[k - 1][1] : c; const b = $('bgB'); b.style.background = c; const q = (1 - e5(seg(t, t0, t0 + .42))) * 100;
+  b.style.clipPath = dir === 'none' ? 'none' : dir === 'up' ? `inset(${q}% 0 0 0)` : dir === 'left' ? `inset(0 ${q}% 0 0)` : `inset(0 0 0 ${q}%)`;
+  document.documentElement.style.setProperty('--fg', FGOF[c]); }
+function hud(t) { const k = Math.min(scn(t), 4), f = Math.round(t * 30); $('hud').style.opacity = t < B[5] ? 1 : 0;
+  $('ch').textContent = 'EP.23 · ' + CHN[k]; $('tc').textContent = `00:${String(Math.floor(t)).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`;
+  const beat = Math.floor(t * BPM / 60); [...$('sq').children].forEach((b, i) => b.className = beat % 4 === i ? 'on' : ''); $('bar').textContent = 'BAR ' + String(Math.floor(beat / 4) + 1).padStart(3, '0');
+  $('pb').style.width = (cl(t / B[5]) * 100) + '%'; }
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  $('cam').style.transform = `scale(${1 + .04 * eo(seg(t, B[Math.min(k, 5)], B[Math.min(k + 1, 6)]))})`;
+  bgRender(t); dots(t); obRender(t); txRender(t); hud(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['900 100px "Archivo"', '800 50px "Archivo"', 'italic 400 100px "Instrument Serif"', '700 40px "IBM Plex Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  $('bpm').textContent = BPM + ' BPM'; for (let i = 1; i < 5; i++) { const m = document.createElement('i'); m.style.left = (B[i] / B[5] * 100) + '%'; $('prog').appendChild(m); }
+  build(); buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

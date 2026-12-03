@@ -1,0 +1,157 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 27 · 25 anni per il numero uno</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@500;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1B1F3B}
+#px{position:absolute;left:0;top:0;width:1080px;height:1920px;image-rendering:pixelated}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1;padding:.06em .14em .1em .08em;margin-left:-.08em;font-family:'Silkscreen';font-weight:700;letter-spacing:.02em}
+.kt>span{display:inline-block;background:#0E0E14;color:#F4E9CD;padding:.12em .28em .16em;box-shadow:.12em .12em 0 #E2483D}
+.kt.y>span{background:#F7C548;color:#0E0E14;box-shadow:.12em .12em 0 #0E0E14}
+.kt.c>span{background:#F4E9CD;color:#0E0E14;box-shadow:.12em .12em 0 #0E0E14}
+.kt.g>span{background:#2E8B57;color:#F4E9CD;box-shadow:.12em .12em 0 #0E0E14}
+#hud{position:absolute;inset:0;z-index:20;font-family:'Silkscreen';font-size:30px;color:#F4E9CD}
+#hud div{position:absolute;top:236px;background:#0E0E14;padding:6px 14px}
+#hud .l{left:60px}#hud .r{right:60px;color:#F7C548}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#0E0E14;color:#F4E9CD;font-family:'Pixelify Sans';font-weight:700;font-size:64px;padding:10px 26px 16px;box-shadow:10px 10px 0 #2E8B57}
+#sub span{display:inline-block;margin:0 .18em;opacity:.35}#sub span.on{color:#F7C548}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.035;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="px" width="135" height="240"></canvas>
+<div id="ov"></div>
+<div id="hud"><div class="l">XMAS.CHART</div><div class="r" id="yr">1994</div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const W = 135, H = 240, g = $('px').getContext('2d');
+const P = { K: '#0E0E14', N: '#1B1F3B', U: '#3A2E5C', C: '#F4E9CD', Y: '#F7C548', O: '#E8892B', R: '#E2483D', E: '#A8322B', P: '#F59AB0', W: '#FFFFFF', S: '#9FB3C8', B: '#4A7FD6', G: '#3E9E5A', T: '#1F6B45', L: '#E9E4D8', D: '#8A5A3B', M: '#6B4A8F' };
+const ICON = {
+  note: ['......YYYY..', '......YYYYY.', '......Y..YY.', '......Y...Y.', '......Y.....', '......Y.....', '......Y.....', '...YYYY.....', '..YYYYY.....', '..YYYYY.....', '...YYY......', '............'],
+  star: ['.....YY.....', '.....YY.....', '....YYYY....', 'YYYYYYYYYYYY', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '..YYYYYYYY..', '..YYY..YYY..', '.YYY....YYY.', '.YY......YY.', '............'],
+  hp: ['...RRRRRR...', '..R......R..', '.R........R.', '.R........R.', 'R..........R', 'R..........R', 'R..........R', 'CCC......CCC', 'CCC......CCC', 'CCC......CCC', 'CCC......CCC', '.C........C.'],
+  lock: ['....SSSS....', '...S....S...', '...S....S...', '...S....S...', '..YYYYYYYY..', '..YYYYYYYY..', '..YYYKKYYY..', '..YYYKKYYY..', '..YYYYKYYY..', '..YYYYYYYY..', '..OOOOOOOO..', '............'],
+};
+// font 3x5 per scritte dentro il canvas
+const F = { '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'], '2': ['111', '001', '111', '100', '111'], '3': ['111', '001', '111', '001', '111'], '4': ['101', '101', '111', '001', '001'],
+  '5': ['111', '100', '111', '001', '111'], '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '010', '010', '010'], '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'],
+  D: ['110', '101', '101', '101', '110'], I: ['111', '010', '010', '010', '111'], C: ['111', '100', '100', '100', '111'], N: ['101', '111', '111', '101', '101'], O: ['111', '101', '101', '101', '111'], V: ['101', '101', '101', '101', '010'],
+  '#': ['101', '111', '101', '111', '101'], '?': ['111', '001', '011', '000', '010'], ' ': ['000', '000', '000', '000', '000'] };
+const rect = (x, y, w, h, c) => { g.fillStyle = P[c] || c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+function icon(n, x, y, s = 1, rev = 1, tint = null) { const m = ICON[n]; let k = 0; const tot = 144 * rev;
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++, k++) { if (k >= tot) return; const ch = m[r][c]; if (ch === '.') continue; rect(x + c * s, y + r * s, s, s, tint || ch); } }
+const ptw = (s, sc = 1) => s.length * 4 * sc - sc;
+function ptext(s, x, y, sc, c) { [...s].forEach((ch, i) => { const f = F[ch] || F[' ']; for (let r = 0; r < 5; r++) for (let k = 0; k < 3; k++) if (f[r][k] === '1') rect(x + (i * 4 + k) * sc, y + r * sc, sc, sc, c); }); }
+function dither(y0, y1, c1, c2) { for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) rect(x, y, 1, 1, (x + y) % 2 ? c1 : c2); }
+
+// ---------- elementi ----------
+function snow(t, n = 46, bot = 240) { for (let i = 0; i < n; i++) { const sp = 7 + rnd(i + 7) * 10; const y = (rnd(i + 99) * bot + t * sp) % bot; const x = (rnd(i) * W + Math.sin(t * 1.3 + i) * 2.5 + W) % W;
+  if (rnd(i + 31) > .8) rect(x, y, 2, 2, 'C'); else rect(x, y, 1, 1, 'W'); } }
+function ground(y = 176) { dither(y, y + 3, 'N', 'L'); rect(0, y + 3, W, H - y - 3, 'L'); for (let i = 0; i < 12; i++) rect(5 + i * 11, y + 7 + (i % 3) * 5, 4, 1, 'S'); }
+function tree(cx, by, h, t, lit = 1) { const th = h / 3;
+  for (let i = 0; i < 3; i++) for (let j = 0; j < th; j++) { const y = by - h + i * th * .78 + j; const hw = Math.round(1 + i * 2.5 + j * .75);
+    rect(cx - hw, y, hw, 1, 'G'); rect(cx, y, hw + 1, 1, 'T'); }
+  rect(cx - 1, by - h * .22 + 1, 3, 5, 'D');
+  if (lit) for (let k = 0; k < Math.round(h / 3); k++) { const r = rnd(k * 3.3 + cx); const y = by - h * .9 + r * h * .72; const rel = (y - (by - h)) / h; const hw = 1 + rel * h * .3;
+    const x = cx + (rnd(k * 5.1 + cx) - .5) * hw * 1.4; rect(x, y, 1, 1, ['R', 'Y', 'B', 'P'][(k + Math.floor(t * 3)) % 4]); }
+  const sy = Math.round(by - h - 2); rect(cx - 1, sy - 1, 3, 1, 'Y'); rect(cx, sy - 2, 1, 3, 'Y'); }
+function cd(cx, cy, r, ang) { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.hypot(x, y); if (d > r + .2) continue; let c;
+  if (d < r * .16) continue; else if (d < r * .3) c = 'S'; else if (d > r - 1) c = 'S'; else { const a = Math.cos(2 * (Math.atan2(y, x) - ang));
+    c = a > .9 ? 'W' : a > .55 ? ['P', 'Y', 'G', 'B'][Math.floor(d / r * 4) % 4] : (x + y) % 2 ? 'L' : 'C'; }
+  rect(cx + x, cy + y, 1, 1, c); } }
+function cassette(x, y, t) { rect(x + 1, y + 1, 40, 26, 'K'); rect(x, y, 40, 26, 'U'); rect(x + 3, y + 3, 34, 11, 'C'); rect(x + 3, y + 5, 34, 2, 'R');
+  rect(x + 9, y + 15, 22, 7, 'K'); for (let k = 0; k < 2; k++) { const cx = x + 14 + k * 12, cy = y + 18; rect(cx - 2, cy - 1, 4, 3, 'S'); const a = Math.floor(t * 8) % 2; rect(cx - (a ? 1 : 0), cy - (a ? 0 : 1), a ? 3 : 1, a ? 1 : 3, 'K'); }
+  rect(x + 8, y + 23, 24, 3, 'M'); }
+function cal(x, y, w, h, mon, yr, c = 'K') { rect(x + 3, y + 3, w, h, 'K'); rect(x, y, w, h, 'C'); rect(x, y, w, 12, 'R'); rect(x, y + 12, w, 1, 'E');
+  ptext(mon, Math.round(x + w / 2 - ptw(mon) / 2), y + 4, 1, 'W'); rect(x + 6, y - 3, 2, 6, 'S'); rect(x + w - 8, y - 3, 2, 6, 'S');
+  if (yr) { const sc = w > 50 ? 3 : 2; ptext(yr, Math.round(x + w / 2 - ptw(yr, sc) / 2), Math.round(y + 12 + (h - 12) / 2 - 2.5 * sc), sc, c); } }
+function playBtn(cx, cy, r) { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (Math.hypot(x, y) <= r) rect(cx + x, cy + y, 1, 1, Math.hypot(x, y) > r - 2 ? 'E' : 'R');
+  const s = r * .5; for (let y = -s; y <= s; y++) { const w = (s - Math.abs(y)) * 1.6; rect(cx - s * .55, cy + y, w, 1, 'C'); } }
+function burst(cx, cy, t, t0) { if (t < t0) return; const p = seg(t, t0, t0 + .9); for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + rnd(i) * .3, d = 6 + eo(p) * (24 + rnd(i + 4) * 14);
+  if (p < 1 && rnd(i * 7 + Math.floor(t * 12)) > p * .8) rect(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 2, 2, ['Y', 'R', 'W', 'G'][i % 4]); } }
+
+// ---------- scene ----------
+function s0(t) { rect(0, 0, W, H, 'N'); dither(150, 176, 'N', 'U'); snow(t); ground(); tree(16, 176, 30, t); tree(119, 176, 36, t);
+  const td = wt('dicembre'), tc = wt('classifiche');
+  if (t < td - .05) { const p = pop(t, .05, .5); const s = Math.max(1, Math.round(5 * cl(p, 0, 1.1))); const bob = Math.round(Math.sin(t * 7) * 2); icon('note', Math.round(67 - 6 * s), Math.round(122 - 6 * s) + bob, s); }
+  else if (t < tc - .05) { const p = pop(t, td - .05, .45); const w = Math.round(56 * cl(p, .2, 1.1)), h = Math.round(w * .9); cal(Math.round(67 - w / 2), Math.round(122 - h / 2), w, h, 'DIC', p > .7 ? '25' : '', 'R'); }
+  else { const hs = [22, 34, 58, 28, 16], cs = ['U', 'M', 'R', 'M', 'U']; for (let i = 0; i < 5; i++) { const p = e5(seg(t, tc - .05 + i * .06, tc + .45 + i * .06)); const h = Math.round(hs[i] * p); const x = 21 + i * 19;
+      rect(x + 2, 166 - h + 2, 15, h, 'K'); rect(x, 166 - h, 15, h, cs[i]); rect(x, 166 - h, 15, 1, i === 2 ? 'O' : 'S'); }
+    const ps = pop(t, tc + .4, .45); if (ps > 0) { const s = Math.max(1, Math.round(2 * cl(ps, 0, 1.1))); icon('star', Math.round(67 - 6 * s), 166 - 58 - 4 - 12 * s, s); } } }
+function s1(t) { rect(0, 0, W, H, 'U'); dither(150, 176, 'U', 'N'); rect(0, 176, W, H - 176, 'N'); snow(t, 30); const te = wt('esce');
+  if (t < te - .05) { const p = e5(seg(t, B[1], B[1] + .5)); const r = Math.round(lerp(4, 30, p)); cd(67, 124, r, t * 5);
+  }
+  else { const p = e5(seg(t, te - .05, te + .45)); cd(Math.round(lerp(67, 36, p)), 124, Math.round(lerp(30, 22, p)), t * 5);
+    const q = e5(seg(t, te + .1, te + .6)); cassette(Math.round(lerp(140, 70, q)), 111, t); } }
+function s2(t) { rect(0, 0, W, H, 'K'); const tn = wt('non', 1), te = wt('entrare');
+  if (t < tn - .05) { const x0 = 8, y0 = 94, bw = 92; rect(x0 - 2, y0 - 2, bw + 4, 66, 'U');
+    for (let i = 0; i < 6; i++) { const ti = B[2] + .05 + i * .07; if (t < ti) continue; const y = y0 + i * 10 + 2; const p = e5(seg(t, ti, ti + .3)); rect(x0, y, bw, 8, 'N');
+      ptext(String(i + 1), x0 + 3, y + 2, 1, 'Y'); rect(x0 + 10, y + 2, Math.round((32 + rnd(i + 2) * 46) * p), 4, i % 2 ? 'S' : 'L'); }
+    const hit = t >= te; const ap = e5(seg(t, B[2] + .3, te)); let cx = Math.round(lerp(150, 116, ap)); if (hit) cx = Math.round(116 + Math.sin(seg(t, te, te + .5) * 3.14) * 8);
+    const blk = hit && Math.floor((t - te) * 6) % 2 === 0 ? 'R' : 'E'; if (t > B[2] + .3) for (let y = 92; y < 158; y++) rect(103 + ((y >> 2) % 2), y, 3, 1, (y >> 2) % 2 ? blk : 'Y');
+    cd(cx, 126, 8, t * 6); if (hit) { const lp = pop(t, te + .1, .4); const s = Math.max(1, Math.round(cl(lp, 0, 1.1) * 2)); icon('lock', 116 - 6 * s, 104 - 6 * s, s); } }
+  else { const p = e5(seg(t, tn - .05, tn + .4)); const sx = Math.round(lerp(-130, 0, p)); for (let k = 0; k < 2; k++) { const py = 128 + k * 32; rect(sx + 6, py, 123, 4, 'D'); rect(sx + 6, py + 4, 123, 2, '#5E3B25'); }
+    const cols = ['B', 'G', 'P', 'O', 'M', 'S', 'R']; for (let k = 0; k < 2; k++) for (let i = 0; i < 5; i++) { if (k === 0 && i === 2) continue; const x = sx + 12 + i * 23, y = 106 + k * 32;
+      rect(x, y, 18, 22, 'K'); rect(x + 1, y + 1, 16, 20, cols[(i + k * 3) % 7]); rect(x + 3, y + 4, 12, 12, 'C'); const r = 4; for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (Math.hypot(xx, yy) <= r && Math.hypot(xx, yy) > 1.2) rect(x + 9 + xx, y + 10 + yy, 1, 1, 'S'); }
+    const x = sx + 12 + 2 * 23, y = 106; const bl = Math.floor(t * 4) % 2 ? 'Y' : 'R'; for (let i = 0; i < 18; i += 2) { rect(x + i, y, 1, 1, bl); rect(x + i, y + 21, 1, 1, bl); } for (let i = 0; i < 22; i += 2) { rect(x, y + i, 1, 1, bl); rect(x + 17, y + i, 1, 1, bl); }
+    if (t > wt('singolo')) ptext('?', x + 6, y + 6, 2, bl); } }
+function s3(t) { const to = wt('ogni', 1), tm = wt('milioni'), tr = wt('ripartire');
+  if (t < to - .05) { rect(0, 0, W, H, 'N'); dither(150, 176, 'N', 'U'); rect(0, 176, W, H - 176, 'U'); snow(t, 30); const ts = wt('streaming') - .1;
+    if (t < ts) { cd(67, 122, Math.round(lerp(14, 18, seg(t, B[3], ts))), t * 9); }
+    else { const p = pop(t, ts, .5); playBtn(67, 116, Math.max(2, Math.round(22 * cl(p, 0, 1.12)))); }
+    for (let i = 0; i < 13; i++) { const on = seg(t, ts, ts + .4); const h = Math.round((3 + Math.abs(Math.sin(t * 7 + i * 1.3)) * 12) * on); rect(14 + i * 8.5, 162 - h, 6, h, i % 2 ? 'G' : 'Y'); } return; }
+  rect(0, 0, W, H, 'N'); dither(150, 176, 'N', 'U'); snow(t); ground(); tree(18, 176, 30, t); tree(116, 176, 44, t);
+  const yr = 1995 + Math.floor(seg(t, to, B[4] - .25) * 23.99); const fl = t > tr && Math.floor(t * 8) % 2 === 0; cal(40, 90, 55, 48, 'DIC', String(yr), fl ? 'R' : 'K'); $('yr').textContent = yr;
+  const n = Math.floor(seg(t, tm - .05, tr) * 10.99); for (let i = 0; i < n; i++) { const c = i % 5, r = Math.floor(i / 5); const s = pop(t, tm - .05 + i * (tr - tm) / 11, .3); if (s <= 0) continue; icon('hp', 32 + c * 13, 145 + r * 13 + Math.round((1 - cl(s, 0, 1)) * 4), 1); } }
+function s4(t) { rect(0, 0, W, H, 'N'); const tv = wt('venticinque'), ta = wt('arriva', 1), tn = wt('numero'), tu = wt('uno'), t19 = wt('2019');
+  if (t < ta - .05) { dither(150, 176, 'N', 'U'); snow(t); ground(); if (t < tv - .05) tree(118, 176, 34, t);
+    const yr = 1994 + Math.floor(seg(t, B[4] + .05, t19) * 25.99); cal(37, 88, 61, 54, 'DIC', String(Math.min(2019, yr)), yr >= 2019 ? 'R' : 'K'); $('yr').textContent = Math.min(2019, yr);
+    if (t >= tv - .05) { const p = seg(t, tv - .05, tv + .9); for (let i = 0; i < 25; i++) rect(17 + i * 4, 158, 3, 3, i < Math.floor(p * 25.99) ? (i === 24 ? 'Y' : 'G') : 'U');
+      ptext('1994', 17, 150, 1, 'C'); ptext('2019', 117 - ptw('2019'), 150, 1, 'Y'); } return; }
+  dither(150, 176, 'N', 'U'); snow(t); $('yr').textContent = '2019';
+  const pr = eio(seg(t, ta, tn + .1)) * 4; const x0 = 10, y0 = 96, rh = 13, bw = 115; rect(x0 - 2, y0 - 2, bw + 4, rh * 5 + 2, 'U');
+  for (let r = 0; r < 5; r++) { rect(x0, y0 + r * rh, bw, rh - 2, 'K'); ptext(String(r + 1), x0 + 3, y0 + r * rh + 3, 1, r === 0 ? 'Y' : 'S'); }
+  const won = t >= tu - .05; for (let j = 0; j < 4; j++) { const row = j + cl(pr - (3 - j)); const y = Math.round(y0 + row * rh + 3); rect(x0 + 11, y, Math.round(40 + rnd(j + 9) * 50), 5, j % 2 ? 'S' : 'L'); }
+  const y = Math.round(y0 + (4 - pr) * rh + 1); const col = won && Math.floor(t * 6) % 2 ? 'Y' : 'R'; rect(x0 + 9, y - 1, bw - 10, rh - 2 + 2 - 2, col === 'Y' ? 'O' : 'E'); rect(x0 + 10, y, bw - 12, rh - 4, col); cd(x0 + 18, y + 4, 4, t * 8);
+  if (won) { burst(110, y + 4, t, tu - .05); const s = pop(t, tu - .05, .45); if (s > 0) icon('star', 110 - 6, y - 6 - Math.round(cl(s, 0, 1.1) * 4), 1); } }
+// dissolvenza a blocchi tra le scene
+function wipe(t) { for (let k = 1; k <= 4; k++) { const d = t - B[k]; if (d < 0 || d > .3) continue; const prev = ['N', 'U', 'K', 'N'][k - 1];
+  for (let i = 0; i < 15 * 24; i++) { if (rnd(i * 1.7 + k) < d / .3) continue; rect((i % 15) * 9, Math.floor(i / 15) * 10, 9, 10, prev); } } }
+
+// ---------- testi ----------
+function buildText() {
+  tx(.05, 'UNA CANZONE', 70, 320, 84, { until: wt('dicembre') - .05 });
+  tx(wt('dicembre') - .05, 'OGNI DICEMBRE', 70, 320, 84, { until: B[1], cls: 'y' });
+  tx(wt('torna'), 'TORNA IN CIMA', 70, 440, 84, { until: B[1], cls: 'g' });
+  tx(wt('all'), 'ALL I WANT', 70, 310, 92, { until: wt('esce') - .05 });
+  tx(wt('for'), 'FOR CHRISTMAS', 70, 420, 92, { until: wt('esce') - .05 });
+  tx(wt('is'), 'IS YOU', 70, 530, 92, { until: wt('esce') - .05, cls: 'y' });
+  tx(wt('mariah'), 'MARIAH CAREY', 70, 650, 52, { until: wt('esce') - .05, cls: 'c' });
+  tx(wt('esce') - .05, 'ESCE A', 70, 310, 84, { until: B[2] });
+  tx(wt('novembre') - .05, 'NOVEMBRE', 70, 420, 92, { until: B[2], cls: 'g' });
+  tx(wt('1994') - .05, '1994', 70, 540, 130, { until: B[2], cls: 'y' });
+  tx(wt("all'epoca"), "ALL'EPOCA", 70, 310, 84, { until: wt('non', 1) - .05 });
+  tx(wt('entrare') - .05, 'FUORI DALLA', 70, 420, 84, { until: wt('non', 1) - .05, cls: 'c' });
+  tx(wt('hot') - .05, 'HOT 100', 70, 530, 110, { until: wt('non', 1) - .05, cls: 'y' });
+  tx(wt('non', 1) - .05, 'NESSUN SINGOLO', 70, 310, 76, { until: B[3] });
+  tx(wt('comprare') - .05, 'DA COMPRARE', 70, 420, 84, { until: B[3], cls: 'y' });
+  tx(wt('poi'), 'POI ARRIVA', 70, 310, 84, { until: wt('streaming') - .1 });
+  tx(wt('streaming') - .1, 'LO STREAMING', 70, 310, 92, { until: wt('ogni', 1) - .05, cls: 'y' });
+  tx(wt('ogni', 1) - .05, 'OGNI NATALE', 70, 310, 84, { until: B[4], cls: 'g' });
+  tx(wt('milioni') - .05, 'MILIONI DI PERSONE', 70, 420, 60, { until: B[4] });
+  tx(wt('ripartire') - .05, 'REPLAY', 70, 520, 84, { until: B[4], cls: 'y' });
+  tx(wt('dicembre', 1) - .05, 'DICEMBRE 2019', 70, 310, 84, { until: wt('arriva', 1) - .05, cls: 'y' });
+  tx(wt('venticinque') - .05, '25 ANNI DOPO', 70, 420, 84, { until: wt('arriva', 1) - .05, cls: 'g' });
+  tx(wt('arriva', 1) - .05, '21 DICEMBRE 2019', 70, 310, 60, { until: B[5], cls: 'c' });
+  tx(wt('numero') - .05, 'NUMERO 1', 70, 410, 120, { until: B[5], cls: 'y', from: 'scale' });
+}
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  if (k < 3) $('yr').textContent = '1994';
+  [s0, s1, s2, s3, s4][Math.min(k, 4)](t); if (k < 5) wipe(t);
+  $('hud').style.opacity = k > 0 && k < 5 ? 1 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['700 100px "Silkscreen"', '700 60px "Pixelify Sans"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

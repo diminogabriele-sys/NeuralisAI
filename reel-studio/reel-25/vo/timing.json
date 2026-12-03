@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.992
+  ],
+  [
+   2,
+   11.063
+  ],
+  [
+   3,
+   17.857
+  ],
+  [
+   4,
+   24.229
+  ],
+  [
+   5,
+   30.403
+  ],
+  [
+   6,
+   36.786
+  ]
+ ],
+ "duration": 36.786,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 5.74,
+   "text": "Il 2 dicembre \u00e8 uscito il Wrapped. E met\u00e0 dei tuoi amici lo sta gi\u00e0 condividendo."
+  },
+  {
+   "t": 6.042,
+   "file": "vo\\clip_01.wav",
+   "dur": 4.82,
+   "text": "Tutto inizia nel 2015, con un riepilogo che Spotify chiama Year in Music."
+  },
+  {
+   "t": 11.113,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.54,
+   "text": "Nel 2016 cambia nome: diventa Wrapped. E arriva una playlist con le tue canzoni pi\u00f9 ascoltate."
+  },
+  {
+   "t": 17.907,
+   "file": "vo\\clip_03.wav",
+   "dur": 6.12,
+   "text": "Dal 2019 il Wrapped vive dentro l'app, a schermate come le Storie. Pronte da condividere."
+  },
+  {
+   "t": 24.279,
+   "file": "vo\\clip_04.wav",
+   "dur": 5.92,
+   "text": "Il segreto? Parla di te. E ognuno lo mostra agli altri. \u00c8 pubblicit\u00e0 che fanno gli utenti, gratis."
+  },
+  {
+   "t": 30.453,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.13,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  5.99,
+  11.06,
+  17.86,
+  24.23,
+  30.4
+ ]
+}

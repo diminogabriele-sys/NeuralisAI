@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   3.662
+  ],
+  [
+   2,
+   8.353
+  ],
+  [
+   3,
+   14.831
+  ],
+  [
+   4,
+   20.145
+  ],
+  [
+   5,
+   26.407
+  ],
+  [
+   6,
+   33.425
+  ]
+ ],
+ "duration": 33.425,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.41,
+   "text": "Per anni ci hanno detto che i video verticali erano un errore."
+  },
+  {
+   "t": 3.712,
+   "file": "vo\\clip_01.wav",
+   "dur": 4.44,
+   "text": "Poi \u00e8 arrivato lo smartphone. E lo teniamo quasi sempre in verticale."
+  },
+  {
+   "t": 8.403,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.23,
+   "text": "Snapchat rende normale il video verticale. Nel 2016 arrivano le Storie di Instagram."
+  },
+  {
+   "t": 14.881,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.06,
+   "text": "Poi TikTok, i Reels, gli Shorts: tutto a schermo intero, in verticale."
+  },
+  {
+   "t": 20.195,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.01,
+   "text": "Oggi, se il tuo video non \u00e8 verticale, chi lo guarda deve girare il telefono. E spesso non lo fa."
+  },
+  {
+   "t": 26.457,
+   "file": "vo\\clip_05.wav",
+   "dur": 6.77,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  3.66,
+  8.35,
+  14.83,
+  20.15,
+  26.41
+ ]
+}
