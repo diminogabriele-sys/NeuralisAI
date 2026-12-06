@@ -414,7 +414,7 @@ const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
 const BD=[...document.querySelectorAll('#bd img')],IW=1672,IH=941;
 const NEONL=[[917,1612,337],[718,1600,285],[624,1595,258]];
 const align=(a,b)=>{const s=(b[1]-b[0])/(a[1]-a[0]);return {s,tx:b[0]-s*a[0],ty:b[2]-s*a[2]};};
-const M=[align(NEONL[0],NEONL[1]),align(NEONL[1],NEONL[2])];
+const BDM=[align(NEONL[0],NEONL[1]),align(NEONL[1],NEONL[2])];
 /* X(t): zoom about the fixed point of M, from identity (t=0) to M (t=1) */
 const zoomT=(m,t)=>{const st=Math.pow(m.s,t),fx=m.tx/(1-m.s),fy=m.ty/(1-m.s);return {s:st,tx:fx*(1-st),ty:fy*(1-st)};};
 const comp=(a,b)=>({s:a.s*b.s,tx:a.s*b.tx+a.tx,ty:a.s*b.ty+a.ty});
@@ -424,8 +424,8 @@ function backdrop(d){
   const k=Math.max(W/IW,H/IH),ox=(W-IW*k)*(W>900?.5:.72),oy=(H-IH*k)*.5;
   const t1=sm(3.3,2.5,d),t2=sm(1.75,1.25,d);
   const X=[];/* per-layer transform in image px */
-  if(t2>0){const Z=zoomT(M[1],t2),ZA=comp(Z,M[0]);X[0]=ZA;X[1]=Z;X[2]=comp(Z,inv(M[1]));}
-  else{const Z=zoomT(M[0],t1);X[0]=Z;X[1]=comp(Z,inv(M[0]));X[2]=comp(X[1],inv(M[1]));}
+  if(t2>0){const Z=zoomT(BDM[1],t2),ZA=comp(Z,BDM[0]);X[0]=ZA;X[1]=Z;X[2]=comp(Z,inv(BDM[1]));}
+  else{const Z=zoomT(BDM[0],t1);X[0]=Z;X[1]=comp(Z,inv(BDM[0]));X[2]=comp(X[1],inv(BDM[1]));}
   const op=[1,sm(.4,.6,t1),sm(.4,.6,t2)];
   BD.forEach((im,n)=>{const m=X[n];im.style.transform=`translate(${ox+k*m.tx}px,${oy+k*m.ty}px) scale(${k*m.s})`;im.style.opacity=n?op[n]:(op[1]>=1&&op[2]>=1?0:1);});
 }
@@ -444,7 +444,7 @@ function frame(){
   const ex=Math.pow(w(6),.8);wing.rotation.y=reduce?0:Math.sin(elapsed*.5)*.6*ex;
   for(const p in parts)parts[p].forEach(o=>o.position.copy(o.userData.base).addScaledVector(o.userData.off,ex));
   const pulse=reduce?1:.75+.25*Math.sin(elapsed*3);
-  for(const p in PART_CH){const v=Math.max(...PART_CH[p].map(w))*.18*pulse;partMats[p].forEach(m=>m.emissiveIntensity=v);}
+  for(const p in PART_CH){const v=Math.max(...PART_CH[p].map(w))*.06*pulse;partMats[p].forEach(m=>m.emissiveIntensity=v);}
   const fp=Math.max(w(1),w(0)*.25,w(2)*.3),fwg=Math.max(w(3),w(4),w(5));
   flows.forEach(F=>{
     const o=F.group==='profile'?fp:Math.max(fwg,w(2)*.4);
