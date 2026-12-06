@@ -1,0 +1,140 @@
+ORION: CONTESTO DEL BRAND
+(da incollare in una nuova chat per spiegare chi è Orion e come comunica)
+
+------------------------------------------------------------
+1. CHI È ORION
+------------------------------------------------------------
+Orion è un'azienda italiana di design motociclistico su misura.
+Progetta e realizza carene, componenti estetici e aerodinamici (winglet,
+cupolini, codini, appendici) e moto complete one-off, partendo da zero
+e sulle quote reali della moto. Lavora anche per aziende come studio di
+progettazione prototipale.
+
+Non vende prodotti a catalogo: ogni lavoro è un pezzo unico.
+
+Servizi:
+- Realizzazione moto one-off: la moto reinterpretata da cima a fondo
+  (linee, carene, sovrastrutture, dettagli). Esemplare unico.
+- Componenti estetici e aerodinamici: carene personalizzate, winglet,
+  cupolini, codini, appendici aerodinamiche, per stabilità, carico e
+  carattere estetico.
+- Progettazione prototipale per aziende: case motociclistiche,
+  preparatori e brand. Dal concept alla modellazione 3D, fino a stampi
+  e pezzi funzionali pronti per i test.
+
+Linee di prodotto:
+- Bespoke Creations: carene e componenti su misura, sviluppati
+  interamente da zero sulle esigenze del cliente.
+- Limited Editions: modelli reinterpretati con la visione Orion,
+  prodotti in edizione limitata e numerata.
+
+Metodo di lavoro (3 fasi comuni, poi 3 strade):
+1. Consulenza: idee, esigenze, utilizzo (strada, pista, collezione,
+   produzione).
+2. Progettazione: rilievo 3D, modellazione CAD, studio delle forme,
+   scelta dei materiali.
+3. Confronto con il cliente: render e disegni approvati insieme,
+   correzioni fino al risultato voluto.
+Poi il progetto prende una di tre strade: moto one-off, componenti
+estetici e aerodinamici, prototipazione per aziende.
+
+Pubblico: motociclisti appassionati e collezionisti che vogliono una
+moto unica, e aziende del settore moto.
+
+------------------------------------------------------------
+2. FRASI CHIAVE E TONO DI VOCE
+------------------------------------------------------------
+Claim principale: "We don't follow the standard. We redefine it."
+Firma / chiusura: "Orion. Beyond the Ordinary."
+Sottotitolo sotto il nome: "Bespoke motorcycle design"
+Titolo SEO: "Orion | Componenti e Carene Moto su Misura"
+H1 chi siamo: "Orion: design e componenti su misura per la tua moto"
+
+Testo "chi siamo" (ufficiale):
+"Orion nasce per superare i limiti del design motociclistico
+tradizionale. Progettiamo componenti moto personalizzati e soluzioni su
+misura che trasformano ogni moto in un pezzo unico, distintivo e
+irripetibile. Uniamo progettazione, ricerca estetica e innovazione
+tecnica per ridefinire le forme e il carattere delle due ruote."
+
+Tono: lusso sobrio, tecnico ma non freddo, sicuro di sé, frasi brevi.
+Parole ricorrenti: su misura, unico, irripetibile, esclusivo, oltre la
+fabbrica, progettazione, ricerca estetica.
+Evitare: toni da catalogo o da offerta commerciale, superlativi
+gridati, immagini stock generiche.
+Lingue: italiano principale, poi inglese, spagnolo, tedesco, francese.
+Il claim e i nomi delle linee (Bespoke Creations, Limited Editions)
+restano in inglese in tutte le lingue.
+
+------------------------------------------------------------
+3. LOGO
+------------------------------------------------------------
+- Scritta "ORION" in maiuscolo, lettere larghe, sottili e geometriche,
+  dentro un'ellisse orizzontale disegnata con un tratto sottile.
+- Sopra la scritta, dentro l'ellisse, tre saette/fulmini stilizzati
+  inclinati, che danno velocità e dinamismo.
+- Monocromatico: bianco (o chiaro) su fondo nero. Versione con fondo
+  trasparente per l'uso sul sito.
+- Si usa sempre su fondo scuro; mai deformato, mai colorato con
+  sfumature diverse dal bianco o dall'oro.
+- Nel sito compare in alto a sinistra, nel footer in grande e come
+  filigrana leggerissima sullo sfondo del footer.
+
+------------------------------------------------------------
+4. COLORI
+------------------------------------------------------------
+Regola: circa 80% nero, oro come accento, testo bianco caldo.
+
+Nero di fondo      #0A0A0B
+Superficie         #121214
+Superficie 2       #1A1A1D
+Oro                #C9A45C   (colore principale di accento)
+Oro chiaro         #E6C77F
+Oro scuro          #8A6A2F
+Bianco caldo       #F4F1EA   (testo principale, mai bianco puro)
+Grigio testo       #A39E94   (testi secondari)
+Linee sottili      oro al 22% di opacità, rgba(201,164,92,0.22)
+Gradiente oro      115°: #8A6A2F → #E6C77F (45%) → #C9A45C (60%) → #8A6A2F
+                   usato per titoli importanti, totali, dettagli preziosi.
+
+------------------------------------------------------------
+5. TIPOGRAFIA
+------------------------------------------------------------
+- Titoli: Cormorant Garamond (serif classico, elegante), pesi 400-500,
+  con il corsivo usato per evidenziare una parola chiave del titolo,
+  spesso in oro (es. "Tre modi per andare *oltre la fabbrica*").
+- Testo: Manrope (sans-serif moderno, pulito).
+- Etichette, numeri tecnici, piccole didascalie: JetBrains Mono, in
+  maiuscolo, piccolo, con lettere spaziate, in oro.
+
+------------------------------------------------------------
+6. STILE GRAFICO
+------------------------------------------------------------
+- Lusso tecnico: fondo nero profondo, tanto spazio vuoto, dettagli oro
+  sottili, linee di 1 px, angoli quasi vivi (raggio 2 px).
+- Riferimento di atmosfera: brabus.com (lusso automotive scuro).
+- Elementi 3D: nell'hero del sito c'è un'ala aerodinamica reale
+  (dal file 3D di Orion) in stile carbonio scuro con spigoli dorati,
+  che ruota lentamente, con linee di flusso d'aria colorate stile
+  galleria del vento/CFD (dal blu al rosso in base alla velocità).
+- Materiali da evocare: fibra di carbonio, oro, lavorazione artigianale.
+- Animazioni lente e morbide, mai invadenti.
+- Fotografie: moto e componenti reali, luce scura e contrastata,
+  niente stock generiche.
+
+------------------------------------------------------------
+7. DOCUMENTI GIÀ REALIZZATI
+------------------------------------------------------------
+- Sito web multilingua (IT, EN, ES, DE, FR) con area clienti (stato
+  ordine, documenti, chat) e pannello per il team.
+- Modello di preventivo in stile Orion: fondo nero, logo in alto a
+  sinistra, "N." del preventivo in serif grande, tabella con righe
+  numerate in corsivo oro (01, 02...), totale con il gradiente oro,
+  campi Tempi di realizzazione / Pagamento / Validità / Note, firme.
+  Chiusura a piè di pagina: "Orion. Beyond the Ordinary."
+
+------------------------------------------------------------
+8. DATI DI CONTATTO (ANCORA SEGNAPOSTO, DA CONFERMARE)
+------------------------------------------------------------
+Sito: www.orion.it · Email: info@orion.it · Instagram: @orion
+P.IVA: da inserire
