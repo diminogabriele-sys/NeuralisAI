@@ -494,29 +494,40 @@ const BR=(()=>{root.updateMatrixWorld(true);const b=new T.Box3(),v=new T.Vector3
   return b.isEmpty()?WC.clone():b.getCenter(new T.Vector3());})();
 function orbitDist(){const n=W>900?0:1,tv=Math.tan(FOV[n]*Math.PI/360),th=tv*camera.aspect;
   return Math.max((BS.x/2)/(FILL[n]*th),(BS.y/2)/(FILL[n]*tv))+BS.z/2;}
-const orbit=(deg,el,k)=>({o:1,ang:deg*Math.PI/180,el,k,t:PIV.clone()});
+const orbit=(deg,el,k,x)=>Object.assign({o:1,ang:deg*Math.PI/180,el,k,t:PIV.clone()},x);
+/* Camera keys, one per chapter. Moves between keys are shots, not straight lines:
+   via   a point the camera passes through on its way to the next key (crane up, skim the wet floor, swing round the nose)
+   kmid/elmid  on an orbit, how far out and how high the camera swings at mid-turn (zoom out, then back in)
+   fov   lens at this key, times the base lens: < 1 tele (compressed, dolly-zoom feel), > 1 wide (dramatic close-up)
+   roll  a slight bank during the move to the next key, like a camera on a crane arm */
 const K=[
-  orbit(40,.55,1.15),                                                  /* la moto */
-  orbit(90+360,.12,1),                                                 /* profilo: a full turn, ending square to the side */
-  {p:new T.Vector3(2.05,1.0,1.55),t:BR.clone()},                       /* ala: aim at the central bridge */
-  {p:BR.clone().add(new T.Vector3(.5,-.08,.34)),t:BR.clone()},          /* sotto il muso: close on the mount */
-  {p:new T.Vector3(1.3,.78,.62),t:new T.Vector3(.72,.69,.2)},          /* ali a scatola */
-  {p:new T.Vector3(2.9,1.15,-2.0),t:new T.Vector3(.55,.72,0)},         /* i numeri */
-  {p:new T.Vector3(2.3,1.35,1.7),t:new T.Vector3(1.05,.92,0)},         /* il pezzo: wing lifts off */
+  orbit(40,.55,1.15,{kmid:2.1,elmid:1.55,roll:.07}),                   /* la moto: the turn rises and pulls wide, then lands low */
+  orbit(90+360,.12,1,{via:new T.Vector3(4.4,2.7,3.3),roll:-.09}),                /* profilo: crane up and over to the front */
+  {p:new T.Vector3(2.05,1.0,1.55),t:BR.clone(),fov:.9,via:new T.Vector3(2.7,.28,.75)},  /* ala, then skim the wet floor into the nose */
+  {p:BR.clone().add(new T.Vector3(.5,-.08,.34)),t:BR.clone(),fov:1.25},          /* sotto il muso: wide and close on the mount */
+  {p:new T.Vector3(1.3,.78,.62),t:new T.Vector3(.72,.69,.2),fov:1.1,via:new T.Vector3(5.6,2.6,.2),roll:.1},/* ali a scatola, then swing high round the nose */
+  {p:new T.Vector3(6.4,1.05,-4.5),t:new T.Vector3(.55,.72,0),fov:.55,via:new T.Vector3(2.6,2.55,2.4),roll:-.12},/* i numeri: far and tele; then crane over the top */
+  {p:new T.Vector3(2.3,1.35,1.7),t:new T.Vector3(1.05,.92,0),via:new T.Vector3(1.2,.32,4.8)},   /* il pezzo: wing lifts off; then low over the water */
   orbit(128,.6,1.2)                                                    /* progetto */
 ];
 const keyPos=(k,d)=>k.o?new T.Vector3(PIV.x+Math.cos(k.ang)*d*k.k,PIV.y+k.el,PIV.z+Math.sin(k.ang)*d*k.k):k.p.clone();
 /* inside the garage walls (x +-6, z +-5), clear of the tool chest and tyre rack (z<-3.8) and the shutter (z 4.88) */
 const ROOM=garage3d?{xMin:-9.2,xMax:9.6,zMin:-5.4,zMax:5.4,yMin:.25,yMax:3.4}:{xMin:-5.4,xMax:5.4,zMin:-3.7,zMax:4.3,yMin:.25,yMax:3.1};
 function camAt(f){const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1),A=K[i],B=K[j],d=orbitDist();
-  let P;
-  if(A.o&&B.o){/* orbit: angle, distance and height interpolated, so the turn stays a circle around the bike */
-    const a=A.ang+(B.ang-A.ang)*t,k=A.k+(B.k-A.k)*t;
-    P=new T.Vector3(PIV.x+Math.cos(a)*d*k,PIV.y+A.el+(B.el-A.el)*t,PIV.z+Math.sin(a)*d*k);}
-  else P=keyPos(A,d).lerp(keyPos(B,d),t);
+  let P;const arc=Math.sin(Math.PI*t);/* 0 at both keys, 1 mid-move */
+  if(A.o&&B.o){/* orbit: angle, distance and height interpolated, so the turn stays a circle around the bike;
+       kmid/elmid swing it out and up mid-turn */
+    const a=A.ang+(B.ang-A.ang)*t,k=A.k+(B.k-A.k)*t+(A.kmid?(A.kmid-(A.k+B.k)/2)*arc:0),el=A.el+(B.el-A.el)*t+(A.elmid?(A.elmid-(A.el+B.el)/2)*arc:0);
+    P=new T.Vector3(PIV.x+Math.cos(a)*d*k,PIV.y+el,PIV.z+Math.sin(a)*d*k);}
+  else{const a=keyPos(A,d),b=keyPos(B,d);
+    if(A.via&&j>i){/* quadratic curve that passes through the via point at mid-move */
+      const c=A.via.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(.5)),u=1-t;
+      P=a.multiplyScalar(u*u).add(c.multiplyScalar(2*u*t)).add(b.multiplyScalar(t*t));}
+    else P=a.lerp(b,t);}
   const Tg=A.t.clone().lerp(B.t,t);
+  const fov=(A.fov||1)+((B.fov||1)-(A.fov||1))*t,roll=(A.roll||0)*arc;
   P.x=Math.max(ROOM.xMin,Math.min(ROOM.xMax,P.x));P.z=Math.max(ROOM.zMin,Math.min(ROOM.zMax,P.z));P.y=Math.max(ROOM.yMin,Math.min(ROOM.yMax,P.y));
-  return {P,Tg};}
+  return {P,Tg,fov,roll};}
 const camPos=new T.Vector3(),camTgt=K[0].t.clone();
 const LBL=[];
 const lblBox=document.getElementById('labels');
@@ -537,12 +548,15 @@ function frame(){
   const dt=Math.min(.05,clock.getDelta());elapsed+=dt;
   const f=progress();const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1);
   /* ease along the camera path itself (not in straight lines), so a fast scroll never cuts across the bike */
-  fs=fs===null||reduce||SNAP?f:fs+(f-fs)*(1-Math.exp(-dt*5));const {P,Tg}=camAt(fs);
+  fs=fs===null||reduce||SNAP?f:fs+(f-fs)*(1-Math.exp(-dt*5));const {P,Tg,fov,roll}=camAt(fs);
   const w=k=>Math.max(0,1-Math.abs(f-k));
   spS+=(SPEED/300-spS)*(reduce?1:1-Math.exp(-dt*6));const w5=w(5);
   flowT+=dt*.12*(1+(spS*2-1)*w5);
   camPos.copy(P);camTgt.copy(Tg);
-  camera.position.copy(camPos);camera.lookAt(camTgt);
+  /* a breath of hand-held drift, so the shot is never frozen */
+  if(!reduce)camPos.add(tmp.set(Math.sin(elapsed*.7)*.025,Math.sin(elapsed*.93+1)*.015,Math.cos(elapsed*.61)*.025));
+  camera.position.copy(camPos);camera.lookAt(camTgt);if(!reduce&&roll)camera.rotateZ(roll);
+  {const bf=(W>900?FOV[0]:FOV[1])*(reduce?1:fov);if(Math.abs(camera.fov-bf)>1e-3){camera.fov=bf;camera.updateProjectionMatrix();}}
   /* the wing lifts off, turns to show itself, then goes back home as you scroll on */
   const ex=Math.pow(w(6),.8);wing.rotation.y=reduce?0:Math.sin(elapsed*.45)*.7*ex;
   for(const p in parts)parts[p].forEach(o=>o.position.copy(o.userData.base).addScaledVector(o.userData.off,ex));
