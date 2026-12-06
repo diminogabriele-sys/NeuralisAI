@@ -121,6 +121,14 @@ Le texture diventano webp e le mesh vengono compresse con meshopt. Nella pagina 
   - `progress()` usa una curva morbida;
   - la camera "insegue" con un'attenuazione esponenziale.
 - **`setViewOffset`** sposta la moto a destra su desktop, perché il testo sta a sinistra, e in basso su mobile.
+- **Movimenti "wow".** Ogni passaggio tra due chiavi è una ripresa, non una linea retta. Campi opzionali di una chiave:
+  - `via`: un punto da cui la camera passa a metà movimento (curva quadratica che lo attraversa). Serve per la gru che sale, il passaggio radente sul pavimento bagnato, il giro alto attorno al muso.
+  - `kmid` / `elmid`: sulle orbite, quanto la camera si allarga e sale a metà giro. È lo zoom out che rivela l'ambiente, poi rientra.
+  - `fov`: la lente in quella chiave, moltiplicata per quella base. Sotto 1 è un tele lontano e compresso (effetto dolly-zoom), sopra 1 è un grandangolo da primo piano drammatico.
+  - `roll`: una leggera inclinazione durante il movimento, come una camera su un braccio.
+  - In più c'è una piccola deriva "a mano" continua, così l'inquadratura non è mai ferma.
+  - Con "riduci movimento" attivo nel sistema, tutto questo si spegne.
+- **Controllo dei movimenti:** `mid.js <progresso> <file.png>` fotografa a metà di un movimento, per esempio 1.5 o 4.5. Lancia al massimo tre browser insieme, altrimenti finisce la memoria.
 
 ### 3.7 L'ala in carbonio
 
@@ -140,6 +148,18 @@ Le texture diventano webp e le mesh vengono compresse con meshopt. Nella pagina 
   - moto illuminata;
   - pavimento non bruciato;
   - nessun buco o oggetto attraversato dalla camera.
+
+### Video "cattura schermo" senza GPU
+
+Una vera registrazione dello schermo non funziona: il rendering software è troppo lento. Il video si fa fotogramma per fotogramma, con un orologio virtuale:
+
+1. `performance.now` viene sostituito da un orologio che avanza di 1/fps a ogni fotogramma (`addInitScript`).
+2. Un piano di scroll: pausa iniziale, poi si scorre da un capitolo al successivo con una curva morbida, si sosta un secondo, e così via.
+3. Ogni fotogramma: avanza l'orologio, fai lo scroll, cattura con CDP `Page.captureScreenshot` in JPEG.
+4. Tre processi in parallelo si dividono i fotogrammi.
+5. Montaggio: `ffmpeg -framerate 20 -i vid/f%05d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart video.mp4`
+
+Riferimento: circa 20 fotogrammi al minuto a 1280×800. Circa 950 fotogrammi, cioè circa 48 secondi di video, richiedono circa 50 minuti.
 
 ## 5. Pubblicare
 
