@@ -3,67 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Veloce 3D</title>
-<meta name="description" content="Veloce Aerodynamics: il kit aerodinamico su misura per BMW S1000RR, raccontato in 3D pezzo per pezzo.">
+<title>Orion | Componenti e Carene Moto su Misura</title>
+<meta name="description" content="Orion, bespoke motorcycle design: un'ala aerodinamica in carbonio progettata su misura per la BMW S1000RR, raccontata in 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap">
 <style>
-/* VOICE occasion: atelier motorsport, notturno, preciso
-   IDEA una sessione in galleria del vento: la camera scende dalla moto intera al singolo pezzo
-   PICTURE S1000RR in 3D a tutto schermo, fissa; lo scroll guida camera, flussi d'aria ed esploso
-   COLOUR grafite #1b1a17, carbonio, oro Veloce #cda44d, avorio #f4efe4
-   TYPE Big Shoulders Display + Manrope (identità Veloce)
-   LAYOUT desktop: testo a sinistra, moto a destra; telefono: moto in alto, scheda testo in basso */
-:root{color-scheme:dark;--bg:#1b1a17;--bg2:#24211b;--ink:#f4efe4;--soft:#d3cabb;--muted:#9a917f;--line:rgba(244,239,228,.12);--gold:#cda44d;--gold2:#e6bd68}
+/* ORION, bespoke motorcycle design. Lusso tecnico, sobrio: ~80% nero, oro come accento, bianco caldo.
+   TYPE Cormorant Garamond (titoli, corsivo oro sulla parola chiave) · Manrope (testo) · JetBrains Mono (etichette)
+   PICTURE la S1000RR ferma nel garage; lo scroll zooma l'immagine, moto e fondale insieme */
+:root{color-scheme:dark;--bg:#0A0A0B;--bg2:#121214;--bg3:#1A1A1D;--ink:#F4F1EA;--soft:#D6D1C7;--muted:#A39E94;--line:rgba(201,164,92,.22);--gold:#C9A45C;--gold2:#E6C77F;--gold3:#8A6A2F;--goldgrad:linear-gradient(115deg,#8A6A2F 0%,#E6C77F 45%,#C9A45C 60%,#8A6A2F 100%);--serif:"Cormorant Garamond",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.6rem,6vw,5rem)}
-h2{font-size:clamp(2rem,4vw,3.2rem)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1.04;margin:0;text-wrap:balance}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+h1{font-size:clamp(2.8rem,6vw,5.2rem)}
+h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
 p{color:var(--soft);margin:.9em 0 0}
 a{color:inherit}
-#stage{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 62% 58%,#241a33 0%,#0d0a14 62%)}
+#stage{position:fixed;inset:0;z-index:0;background:#0A0A0B}
 #stage canvas{display:block;width:100%;height:100%;position:relative;z-index:1}
-#bd{position:absolute;inset:0;overflow:hidden;background:#0b0a0e}
+#bd{position:absolute;inset:0;overflow:hidden;background:#0A0A0B}
 #bd img{position:absolute;left:0;top:0;width:1672px;height:941px;max-width:none;transform-origin:0 0;will-change:transform,opacity}
-#bd img+img{opacity:0}
+#bd img+img{opacity:0;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
 #status{position:fixed;right:24px;bottom:24px;z-index:1;font-size:14px;color:var(--muted)}
-header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);background:linear-gradient(#1b1a17ee,#1b1a1700)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.5rem;text-transform:uppercase}
-.logo svg{width:30px;height:30px;color:var(--gold)}
-.cta{font-family:"Big Shoulders Display",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);text-decoration:none;padding:10px 0;white-space:nowrap}
-.cta:hover{color:var(--ink)}
-.rail{position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:5;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:34px;font:600 13px Manrope,sans-serif;color:var(--muted)}
-.rail button::after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);transition:.3s}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);background:linear-gradient(#0A0A0Bf0,#0A0A0B00)}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.logo svg{width:96px;height:auto;display:block}
+.logo small{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cta{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;padding:12px 18px;border:1px solid var(--line);border-radius:2px;white-space:nowrap;transition:border-color .4s,color .4s}
+.cta:hover{border-color:var(--gold)}
+.cta:hover{color:var(--gold2)}
+.rail{transition:opacity .6s;position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:5;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:34px;font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rail button::after{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--muted);transition:.6s}
 .rail button.on{color:var(--ink)}
 .rail button.on::after{background:var(--gold);border-color:var(--gold);transform:scale(1.4)}
 .rail button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 main{position:relative;z-index:2;pointer-events:none}
 .ch{min-height:150vh;padding:0 max(4vw,16px)}
 .ch:first-child{min-height:130vh}
-.panel{position:sticky;top:max(18vh,96px);width:min(430px,38vw);margin-left:max(0px,calc((100vw - 1320px)/2));background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:3px;padding:28px 30px 30px;pointer-events:auto}
+.panel{position:sticky;top:max(18vh,96px);width:min(430px,38vw);margin-left:max(0px,calc((100vw - 1320px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:2px;padding:30px 32px 32px;pointer-events:auto}
 .hero .panel{background:none;border:0;backdrop-filter:none;padding:0;width:min(560px,46vw);top:max(22vh,110px)}
-.tag{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:1.05rem;color:var(--gold);margin:0 0 .7em}
+.tag{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1.2em}
 .specs{list-style:none;margin:1.3em 0 0;padding:1em 0 0;border-top:1px solid var(--line);display:grid;gap:.5em}
 .specs li{display:flex;justify-content:space-between;gap:1em;font-size:15px}
 .specs li span:first-child{color:var(--muted)}
 .specs li span:last-child{text-align:right;white-space:nowrap}
 .foil{display:block;width:100%;height:auto;margin-top:1.2em}
-.foil text{font:600 13px Manrope,sans-serif;fill:var(--soft)}
+.foil text{font:400 10px var(--mono);letter-spacing:.08em;fill:var(--muted)}
 .hint{display:flex;align-items:center;gap:10px;margin-top:2.2em;font-size:14px;color:var(--muted)}
 .hint i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
 @keyframes drip{from{transform:scaleY(.2);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
 .kit{width:100%;border-collapse:collapse;margin-top:1.2em;font-size:15px}
 .kit td{padding:.45em 0;border-bottom:1px solid var(--line)}
 .kit td+td{text-align:right;white-space:nowrap}
-.kit tr:last-child td{color:var(--gold2);font-weight:700;border:0}
-.mail{display:inline-block;margin-top:1.2em;font-family:"Big Shoulders Display",sans-serif;font-size:1.6rem;font-weight:700;color:var(--gold2);text-decoration:none;overflow-wrap:anywhere}
+.kit tr:last-child td{border:0}
+.steps{list-style:none;margin:1.4em 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:2.4em 1fr;gap:.2em 1em;padding:.8em 0;border-bottom:1px solid var(--line)}
+.steps b{grid-row:span 2;font:italic 500 1.5rem/1 var(--serif);color:var(--gold)}
+.steps strong{font-weight:500;color:var(--ink)}
+.steps span{font-size:14px;color:var(--muted)}
+.mail{display:inline-block;margin-top:1.1em;font:italic 500 2rem/1.1 var(--serif);background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;overflow-wrap:anywhere}
+.claim{font:italic 400 1.35rem/1.3 var(--serif);color:var(--ink);margin-top:1.4em}
 .note{font-size:13px;color:var(--muted)}
-.lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font:700 14px Manrope,sans-serif;color:var(--ink);padding:4px 10px;border-left:2px solid var(--gold);background:#1b1a17cc;white-space:nowrap;opacity:0;transition:opacity .3s}
+.lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font:700 14px Manrope,sans-serif;color:var(--ink);padding:4px 10px;border-left:2px solid var(--gold);background:#0A0A0Bcc;white-space:nowrap;opacity:0;transition:opacity .3s}
 @media (max-width:900px){
  .rail{display:none}
+ .logo small{display:none}
+ .logo svg{width:78px}
+ .cta{padding:10px 12px;letter-spacing:.14em}
  .ch{min-height:140vh}
  .panel,.hero .panel{width:auto;margin:0;top:auto;position:sticky;bottom:16px;margin-top:52vh;padding:20px 20px 22px}
  .hero .panel{background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);backdrop-filter:blur(8px)}
@@ -78,8 +87,8 @@ main{position:relative;z-index:2;pointer-events:none}
 <div id="status">Caricamento modello 3D…</div>
 
 <header>
- <a class="logo" href="#c0"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M17 4v10M17 20v10M4 17h10M20 17h10M7 7l7 7M20 20l7 7M27 7l-7 7M14 20l-7 7" stroke="currentColor"/></svg>Veloce</a>
- <a class="cta" href="#c7">Richiedi preventivo →</a>
+ <a class="logo" href="#c0" aria-label="Orion, inizio"><svg class="orion" viewBox="0 0 132 52" aria-hidden="true"><ellipse cx="66" cy="26" rx="64" ry="24" fill="none" stroke="currentColor" stroke-width="1"/><path d="M56 15l3.2-4.6h-2.4l3.4-5M63.4 15l3.2-4.6h-2.4l3.4-5M70.8 15l3.2-4.6h-2.4l3.4-5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><text x="66" y="34.5" text-anchor="middle" fill="currentColor" font-family="Manrope,sans-serif" font-weight="300" font-size="12.5" letter-spacing="6.2">ORION</text></svg><small>Bespoke motorcycle design</small></a>
+ <a class="cta" href="#c7">Inizia il progetto</a>
 </header>
 
 <ul class="rail" id="rail"></ul>
@@ -88,64 +97,73 @@ main{position:relative;z-index:2;pointer-events:none}
 .credit{font-size:13px;color:var(--muted);margin-top:1em}
 .credit a{color:var(--soft)}
 #status b{color:var(--gold2);font-weight:600}
+.foot{position:relative;z-index:2;overflow:hidden;background:var(--bg);border-top:1px solid var(--line);padding:clamp(64px,12vh,140px) max(4vw,16px) 48px;text-align:center}
+.foot .wm{position:absolute;inset:auto -10% -30% -10%;color:var(--ink);opacity:.035;pointer-events:none}
+.foot .wm svg{width:100%;height:auto}
+.foot .big{justify-content:center;color:var(--ink)}
+.foot .big svg{width:min(340px,70vw)}
+.sign{font:400 clamp(1.6rem,3vw,2.4rem)/1.2 var(--serif);color:var(--ink);margin-top:1.4em}
+.sign em{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font:400 10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.foot .credit{max-width:640px;margin:3em auto 0}
 .speedo{margin-top:1.2em;padding-top:1em;border-top:1px solid var(--line)}
 .sp-read{display:flex;align-items:baseline;gap:.35em}
-.sp-read b{font:700 64px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.2ch}
-.sp-read span{font:700 18px "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.sp-read b{font:500 64px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.2ch}
+.sp-read span{font:400 11px var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
 .speedo input{width:100%;margin:.8em 0 .2em;accent-color:var(--gold);cursor:pointer;height:28px}
 .sp-row{display:flex;justify-content:space-between;gap:1em;font-size:15px;margin-top:.55em}
 .sp-row span{color:var(--muted)}.sp-row b{color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sp-bar{position:relative;height:6px;margin-top:.45em;background:rgba(244,239,228,.08);border-radius:3px;overflow:hidden}
 .sp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
-#spBarHi{background:rgba(205,164,77,.32)}#spBarLo{background:var(--gold)}
+#spBarHi{background:rgba(201,164,92,.3)}#spBarLo{background:var(--goldgrad)}
 </style>
 <main id="chapters">
  <section class="ch hero" id="c0" data-name="La moto">
   <div class="panel">
-   <p class="tag">Kit aerodinamico · BMW S1000RR</p>
-   <h1>La velocità ha una forma.</h1>
-   <p>Un'ala aerodinamica in carbonio, disegnata su misura per la S1000RR e rifinita a mano. Scorri: la camera entra nella moto e scende nel dettaglio del pezzo.</p>
-   <div class="hint"><i></i>Scorri per entrare nel dettaglio</div>
+   <p class="tag">Bespoke Creations · BMW S1000RR</p>
+   <h1>Un'ala che va <em>oltre la fabbrica</em>.</h1>
+   <p>Ala aerodinamica in carbonio, progettata da zero sulle quote reali della S1000RR. Un pezzo unico, irripetibile.</p>
+   <div class="hint"><i></i>Scorri per entrare nel progetto</div>
   </div>
  </section>
 
  <section class="ch" id="c1" data-name="Profilo">
   <div class="panel">
-   <p class="tag">Il flusso</p>
-   <h2>Prima l'aria, poi la forma</h2>
-   <p>Ogni pezzo viene studiato al calcolatore prima di essere laminato. Le linee d'oro sono il percorso dell'aria intorno alla moto: l'ala lavora proprio dove il flusso incontra il muso.</p>
+   <p class="tag">Ricerca aerodinamica</p>
+   <h2>Prima l'aria, <em>poi la forma</em></h2>
+   <p>Ogni forma Orion nasce dal flusso. Le linee seguono l'aria intorno alla moto: dal blu, più lenta, al rosso, più veloce. L'ala lavora dove il flusso incontra il muso.</p>
    <ul class="specs"><li><span>Moto</span><span>BMW S1000RR</span></li><li><span>Pezzo</span><span>Ala aerodinamica</span></li><li><span>Materiale</span><span>Carbonio lucido</span></li></ul>
   </div>
  </section>
 
  <section class="ch" id="c2" data-name="Ala">
   <div class="panel">
-   <p class="tag">Il pezzo</p>
-   <h2>Ala aerodinamica</h2>
-   <p>Un pezzo unico in carbonio lucido, montato in orizzontale sotto il muso e attaccato alla carena. Lavora come l'alettone di un'auto da corsa capovolto: più sale la velocità, più spinge l'avantreno verso l'asfalto.</p>
+   <p class="tag">Il componente</p>
+   <h2>Ala <em>aerodinamica</em></h2>
+   <p>Carbonio lucido, in orizzontale sotto il muso, a contatto con la carena. Funziona come un alettone capovolto: più sale la velocità, più carica l'avantreno.</p>
    <ul class="specs"><li><span>Posizione</span><span>Sotto il muso, in orizzontale</span></li><li><span>Forma</span><span>Ponte centrale + 2 ali a scatola</span></li><li><span>Ingombro</span><span>595 × 281 × 122 mm</span></li><li><span>Finitura</span><span>Carbonio lucido</span></li></ul>
   </div>
  </section>
 
  <section class="ch" id="c3" data-name="Attacco">
   <div class="panel">
-   <p class="tag">Ala · l'attacco</p>
-   <h2>Sotto il muso, a filo carena</h2>
-   <p>Il ponte centrale segue la forma della punta del cupolino e si appoggia alla carena senza lasciare spazi: l'aria che arriva sul muso viene divisa in modo pulito e convogliata verso le due ali laterali, invece di infilarsi sotto la moto.</p>
+   <p class="tag">Rilievo 3D</p>
+   <h2>Sotto il muso, <em>a filo carena</em></h2>
+   <p>Il ponte centrale nasce dal rilievo 3D del cupolino e lo segue senza lasciare spazi. L'aria sul muso viene divisa in modo pulito e portata alle ali laterali.</p>
    <ul class="specs"><li><span>Montaggio</span><span>A filo della carena originale</span></li><li><span>Origine della forma</span><span>Scansione 3D del pezzo reale</span></li></ul>
   </div>
  </section>
 
  <section class="ch" id="c4" data-name="Ali a scatola">
   <div class="panel">
-   <p class="tag">Ala · il dettaglio</p>
-   <h2>Dentro le ali a scatola</h2>
-   <p>Ogni aletta è un profilo rovesciato chiuso tra due paratie: sotto l'aria corre più veloce, la pressione cala e l'ala tira l'avantreno verso l'asfalto. Le paratie chiudono la scatola e contengono il vortice di estremità. Il piano principale fa oltre l'80% del lavoro; flap ed elemento superiore completano il carico.</p>
+   <p class="tag">Progettazione</p>
+   <h2>Dentro le <em>ali a scatola</em></h2>
+   <p>Ogni aletta è un profilo rovesciato chiuso tra due paratie. Sotto, l'aria corre più veloce e la pressione cala: l'ala tira l'avantreno verso l'asfalto. Il piano principale fa oltre l'80% del lavoro; flap ed elemento superiore completano il carico.</p>
    <svg class="foil" viewBox="0 0 360 130" role="img" aria-label="Sezione del profilo alare con la spinta verso il basso">
-    <path d="M10 40 C120 40 200 34 350 22" fill="none" stroke="#cda44d" stroke-width="1.2" opacity=".55"/>
-    <path d="M10 92 C120 96 200 98 350 70" fill="none" stroke="#cda44d" stroke-width="1.2" opacity=".55"/>
-    <path d="M62 66 C90 54 170 50 300 46 C180 62 110 80 62 72 Z" fill="#3a352c" stroke="#e6bd68" stroke-width="1.6"/>
-    <path d="M180 80 v34 m-7-9 l7 9 l7-9" fill="none" stroke="#e6bd68" stroke-width="2"/>
+    <path d="M10 40 C120 40 200 34 350 22" fill="none" stroke="#C9A45C" stroke-width="1.2" opacity=".55"/>
+    <path d="M10 92 C120 96 200 98 350 70" fill="none" stroke="#C9A45C" stroke-width="1.2" opacity=".55"/>
+    <path d="M62 66 C90 54 170 50 300 46 C180 62 110 80 62 72 Z" fill="#1A1A1D" stroke="#E6C77F" stroke-width="1.6"/>
+    <path d="M180 80 v34 m-7-9 l7 9 l7-9" fill="none" stroke="#E6C77F" stroke-width="2"/>
     <text x="196" y="112">Carico verso il basso</text>
     <text x="10" y="18">Aria più lenta, pressione alta</text>
    </svg>
@@ -155,9 +173,9 @@ main{position:relative;z-index:2;pointer-events:none}
 
  <section class="ch" id="c5" data-name="I numeri">
   <div class="panel">
-   <p class="tag">Ala · lo studio aerodinamico</p>
-   <h2>Quanto spinge, numeri alla mano</h2>
-   <p>Abbiamo calcolato l'ala partendo dalla scansione: profili 2D, pannelli multi-elemento e un modello 3D a vortici. Montata davanti al cupolino della S1000RR di prima serie, ecco la deportanza stimata. Muovi il cursore.</p>
+   <p class="tag">Studio aerodinamico</p>
+   <h2>Il carico, <em>numeri alla mano</em></h2>
+   <p>Calcolata dal rilievo 3D: profili 2D, pannelli multi-elemento, modello a vortici. Montata sulla S1000RR di prima serie. Muovi il cursore.</p>
    <div class="speedo">
     <div class="sp-read"><b id="spV">200</b><span>km/h</span></div>
     <input id="spIn" type="range" min="0" max="300" step="5" value="200" aria-label="Velocità in km/h">
@@ -172,29 +190,35 @@ main{position:relative;z-index:2;pointer-events:none}
 
  <section class="ch" id="c6" data-name="Il pezzo">
   <div class="panel">
-   <p class="tag">Fatto a mano</p>
-   <h2>Uno stampo, un pezzo alla volta</h2>
-   <p>Laminata in carbonio a vista e finita lucida a mano. Ogni ala viene provata sulla carena originale prima della consegna: nessuna produzione in serie, costruiamo solo ciò che è stato richiesto, sulla moto di chi lo ha richiesto.</p>
-   <table class="kit"><tbody>
-    <tr><td>Materiale</td><td>Carbonio a vista</td></tr>
-    <tr><td>Finitura</td><td>Lucida</td></tr>
-    <tr><td>Stampo</td><td>Dedicato S1000RR</td></tr>
-   </tbody></table>
+   <p class="tag">Metodo Orion</p>
+   <h2>Un pezzo, <em>un cliente</em></h2>
+   <p>Nessun catalogo, nessuna serie. Ogni ala è laminata e rifinita a mano, e provata sulla carena del cliente prima della consegna.</p>
+   <ol class="steps">
+    <li><b>01</b><strong>Consulenza</strong><span>La moto, l'uso: strada, pista, collezione.</span></li>
+    <li><b>02</b><strong>Progettazione</strong><span>Rilievo 3D, CAD, studio delle forme e dei materiali.</span></li>
+    <li><b>03</b><strong>Confronto</strong><span>Render e disegni approvati insieme, fino al risultato voluto.</span></li>
+   </ol>
   </div>
  </section>
 
- <section class="ch" id="c7" data-name="Preventivo">
+ <section class="ch" id="c7" data-name="Progetto">
   <div class="panel">
-   <p class="tag">Su misura per te</p>
-   <h2>Richiedi il tuo preventivo</h2>
-   <p>Il prezzo dipende dalla finitura e dal montaggio. Scrivici anno della moto e cosa ti serve: rispondiamo entro 24–48 ore lavorative con un preventivo dedicato.</p>
-   <a class="mail" href="mailto:atelier@veloceaero.it">atelier@veloceaero.it</a>
-   <ul class="specs"><li><span>Officina</span><span>Su appuntamento, Italia</span></li><li><span>Orari</span><span>Lun–Ven 9–18</span></li></ul>
-   <p class="note">Ala da scansione 3D del pezzo reale.</p>
-   <p class="credit">Modello della moto: <a href="https://sketchfab.com/3d-models/2008-bmw-s1000rr-bb6af20f81d1473ea9f064a6e41d352c">“2008 BMW S1000RR”</a> di dragos12_, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ridotto e adattato.</p>
+   <p class="tag">Bespoke Creations</p>
+   <h2>Inizia il tuo <em>progetto</em></h2>
+   <p>Raccontaci la tua moto e come la vivi. Ti rispondiamo con una proposta su misura.</p>
+   <a class="mail" href="mailto:info@orion.it">info@orion.it</a>
+   <ul class="specs"><li><span>Studio</span><span>Italia, su appuntamento</span></li><li><span>Instagram</span><span>@orion</span></li></ul>
+   <p class="claim">We don't follow the standard. We redefine it.</p>
   </div>
  </section>
 </main>
+<footer class="foot">
+ <div class="wm" aria-hidden="true"><svg class="orion" viewBox="0 0 132 52" aria-hidden="true"><ellipse cx="66" cy="26" rx="64" ry="24" fill="none" stroke="currentColor" stroke-width="1"/><path d="M56 15l3.2-4.6h-2.4l3.4-5M63.4 15l3.2-4.6h-2.4l3.4-5M70.8 15l3.2-4.6h-2.4l3.4-5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><text x="66" y="34.5" text-anchor="middle" fill="currentColor" font-family="Manrope,sans-serif" font-weight="300" font-size="12.5" letter-spacing="6.2">ORION</text></svg></div>
+ <a class="logo big" href="#c0" aria-label="Orion, torna all'inizio"><svg class="orion" viewBox="0 0 132 52" aria-hidden="true"><ellipse cx="66" cy="26" rx="64" ry="24" fill="none" stroke="currentColor" stroke-width="1"/><path d="M56 15l3.2-4.6h-2.4l3.4-5M63.4 15l3.2-4.6h-2.4l3.4-5M70.8 15l3.2-4.6h-2.4l3.4-5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><text x="66" y="34.5" text-anchor="middle" fill="currentColor" font-family="Manrope,sans-serif" font-weight="300" font-size="12.5" letter-spacing="6.2">ORION</text></svg></a>
+ <p class="sign">Orion. <em>Beyond the Ordinary.</em></p>
+ <p class="sub">Bespoke motorcycle design</p>
+ <p class="credit">Ala da rilievo 3D del pezzo reale. Modello della moto: <a href="https://sketchfab.com/3d-models/2008-bmw-s1000rr-bb6af20f81d1473ea9f064a6e41d352c">“2008 BMW S1000RR”</a> di dragos12_, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ridotto e adattato.</p>
+</footer>
 
 <div id="labels"></div>
 
@@ -208,6 +232,7 @@ const railBtns=[...rail.querySelectorAll('button')];
 railBtns.forEach(b=>b.addEventListener('click',()=>sections[+b.dataset.i].scrollIntoView({behavior:'smooth'})));
 document.querySelector('.cta').href='#c7';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(([e])=>{rail.style.opacity=e.isIntersecting?0:1;rail.style.pointerEvents=e.isIntersecting?'none':'';}).observe(document.querySelector('.foot'));
 function progress(){
   const y=scrollY+innerHeight*.5;let i=0;
   while(i<sections.length-1&&sections[i+1].offsetTop<=y)i++;
@@ -369,12 +394,17 @@ const PART_CH={ala:[2,3,4]};
 
 /* airflow */
 const flows=[];const tmp=new T.Vector3();
+/* CFD-style colour: speed estimated from how close the stream passes to the nose, the wing and the screen */
+const CFD=[new T.Color(0x1f4fff),new T.Color(0x18c8e8),new T.Color(0xf2e14a),new T.Color(0xff3b1f)],ccol=new T.Color();
+const HOT=[[.78,.7,0,.35],[.62,1.08,0,.4],[.3,1.12,0,.45]];
+function cfd(p,out){let v=0;for(const [x,y,z,r] of HOT){const d=Math.hypot(p.x-x,p.y-y,(p.z-z)*.6);v=Math.max(v,1-d/r);}
+  v=Math.min(1,Math.max(0,v))*3;const i=Math.min(2,Math.floor(v));out.copy(CFD[i]).lerp(CFD[i+1],v-i);}
 function flow(pts,n,group,size){
   const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));
-  const mat=new T.PointsMaterial({color:0xe6bd68,size:size||.018,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));geo.setAttribute('color',new T.BufferAttribute(new Float32Array(n*3),3));
+  const mat=new T.PointsMaterial({vertexColors:true,size:size||.018,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
   const pts3=new T.Points(geo,mat);scene.add(pts3);
-  const line=new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(160)),new T.LineBasicMaterial({color:0xcda44d,transparent:true,opacity:0}));scene.add(line);
+  const line=new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(160)),new T.LineBasicMaterial({color:0x8a8f9c,transparent:true,opacity:0}));scene.add(line);
   flows.push({curve,geo,mat,line,n,group,off:Math.random()});
 }
 const SIL=[[2.4,.7],[1.0,.7],[.92,.75],[.85,.92],[.55,1.18],[.3,1.12],[0,1.06],[-.35,.93],[-.7,1.0],[-1.02,1.03],[-1.5,.9],[-2.6,.85]];
@@ -384,68 +414,72 @@ const top=x=>{for(let i=1;i<SIL.length;i++){const [x0,y0]=SIL[i-1],[x1,y1]=SIL[i
 [[-.04,.27],[-.015,.27],[.015,.27],[.04,.27],[-.03,-.27],[0,-.27],[.03,-.27]].forEach(([dy,z],k)=>{const P=[];
   for(let x=1.6;x>=-.2;x-=.05){const y=.69+dy+(x<.62?Math.min(.1,(.62-x)*.2):0)+(x>.6&&x<.87?(dy>0?.01:-.01)*Math.sin((x-.6)/.27*Math.PI):0);P.push([x,y,z]);}
   flow(P,36,'wing',.012);});
-const arrows=[1,-1].map(side=>{const a=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(.72,.86,.27*side),.2,0xe6bd68,.05,.035);a.line.material.transparent=a.cone.material.transparent=true;scene.add(a);return a;});
+const arrows=[1,-1].map(side=>{const a=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(.72,.86,.27*side),.2,0xE6C77F,.05,.035);a.line.material.transparent=a.cone.material.transparent=true;scene.add(a);return a;});
 
-/* the bike never turns: the camera stays on the photos' bearing (U) and only dollies in and pans */
-const CAMU=new T.Vector3(.74,0,.67);
-const cam=(tg,dist,y)=>[CAMU.clone().multiplyScalar(dist).add(new T.Vector3(...tg)).setY(y).toArray(),tg];
+/* ONE fixed camera, on the photos' bearing. Scrolling never moves it: it only zooms the picture.
+   Bike and photo backdrop share the same 2D zoom (setViewOffset for the 3D, CSS transform for the photo),
+   so the tyres stay pinned to the same spot of concrete at every zoom level. */
+const CAM_P=new T.Vector3(3.2,1.3,2.95),CAM_T=new T.Vector3(.2,.62,0);
+camera.position.copy(CAM_P);camera.lookAt(CAM_T);
+camera.updateMatrixWorld(true);
+const baseCam=camera.clone();baseCam.updateMatrixWorld(true);
+/* keyframe: [point of interest, zoom] */
 const K=[
-  cam([-.05,.62,0],4.4,1.3),   /* la moto */
-  cam([-.15,.66,0],5.3,1.3),   /* profilo e flusso */
-  cam([.72,.7,.05],2.4,1.0),   /* ala */
-  cam([.76,.68,0],1.15,.66),   /* sotto il muso */
-  cam([.72,.69,.15],.95,.8),   /* ali a scatola */
-  cam([.5,.72,0],3.0,1.1),     /* i numeri */
-  cam([.8,.78,0],1.6,1.05),    /* il pezzo */
-  cam([-.1,.62,0],4.8,1.3)     /* preventivo */
-].map(([p,t])=>({p:new T.Vector3(...p),t:new T.Vector3(...t)}));
-const camPos=K[0].p.clone(),camTgt=K[0].t.clone();
-
+  [[0,.6,0],1.0],        /* la moto */
+  [[-.1,.65,0],.94],     /* profilo e flusso */
+  [[.72,.72,0],2.0],     /* ala */
+  [[.76,.67,0],3.6],     /* sotto il muso */
+  [[.72,.7,.15],4.0],    /* ali a scatola */
+  [[.5,.7,0],1.5],       /* i numeri */
+  [[.78,.76,0],2.8],     /* il pezzo */
+  [[0,.6,0],1.0]         /* preventivo */
+].map(([p,z])=>({p:new T.Vector3(...p),z}));
+const focus=K[0].p.clone();let zoom=K[0].z;
+/* photo backdrops, all placed in the frame of the wide photo (aligned on the wall neon), zoomed with the bike */
+const BD=[...document.querySelectorAll('#bd img')],IW=1672,IH=941;
+const NEONL=[[917,1612,337],[718,1600,285],[624,1595,258]];
+const align=(a,b)=>{const s=(b[1]-b[0])/(a[1]-a[0]);return {s,tx:b[0]-s*a[0],ty:b[2]-s*a[2]};};
+const comp=(a,b)=>({s:a.s*b.s,tx:a.s*b.tx+a.tx,ty:a.s*b.ty+a.ty});
+const inv=m=>({s:1/m.s,tx:-m.tx/m.s,ty:-m.ty/m.s});
+const A01=align(NEONL[0],NEONL[1]),A12=align(NEONL[1],NEONL[2]);
+const LAY=[{s:1,tx:0,ty:0},inv(A01),comp(inv(A01),inv(A12))];/* layer px -> wide-photo px */
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+const OVER=1.3;/* photo slightly larger than the screen so it always covers it */
+const v3=new T.Vector3();
 const LBL=[];
 const lblBox=document.getElementById('labels');
 lblBox.innerHTML=LBL.map(l=>`<div class="lbl">${l[1]}</div>`).join('');
 const lblEls=[...lblBox.children];
-
 let composer=null;
-if(false){try{composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
-  composer.addPass(new UnrealBloomPass(new T.Vector2(512,512),.6,.4,3.2));composer.addPass(new OutputPass());}catch(err){composer=null;}}
 let W=0,H=0;
-function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);if(composer){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(W,H);}camera.aspect=W/H;
-  if(W>900)camera.setViewOffset(W,H,-W*.17,0,W,H);else camera.setViewOffset(W,H,0,H*.2,W,H);
-  camera.fov=W>900?34:46;camera.updateProjectionMatrix();}
+function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
+  camera.fov=W>900?34:46;camera.clearViewOffset();camera.updateProjectionMatrix();
+  baseCam.aspect=camera.aspect;baseCam.fov=camera.fov;baseCam.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
-
-/* photo backdrops: wide -> medium -> close, driven by camera distance from the wing.
-   Each pair is aligned on the wall neon (image px: left end, right end, y) and cross-faded briefly. */
-const BD=[...document.querySelectorAll('#bd img')],IW=1672,IH=941;
-const NEONL=[[917,1612,337],[718,1600,285],[624,1595,258]];
-const align=(a,b)=>{const s=(b[1]-b[0])/(a[1]-a[0]);return {s,tx:b[0]-s*a[0],ty:b[2]-s*a[2]};};
-const BDM=[align(NEONL[0],NEONL[1]),align(NEONL[1],NEONL[2])];
-/* X(t): zoom about the fixed point of M, from identity (t=0) to M (t=1) */
-const zoomT=(m,t)=>{const st=Math.pow(m.s,t),fx=m.tx/(1-m.s),fy=m.ty/(1-m.s);return {s:st,tx:fx*(1-st),ty:fy*(1-st)};};
-const comp=(a,b)=>({s:a.s*b.s,tx:a.s*b.tx+a.tx,ty:a.s*b.ty+a.ty});
-const inv=m=>({s:1/m.s,tx:-m.tx/m.s,ty:-m.ty/m.s});
-const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
-function backdrop(d){
-  const k=Math.max(W/IW,H/IH),ox=(W-IW*k)*(W>900?.5:.72),oy=(H-IH*k)*.5;
-  const t1=sm(3.3,2.5,d),t2=sm(1.75,1.25,d);
-  const X=[];/* per-layer transform in image px */
-  if(t2>0){const Z=zoomT(BDM[1],t2),ZA=comp(Z,BDM[0]);X[0]=ZA;X[1]=Z;X[2]=comp(Z,inv(BDM[1]));}
-  else{const Z=zoomT(BDM[0],t1);X[0]=Z;X[1]=comp(Z,inv(BDM[0]));X[2]=comp(X[1],inv(BDM[1]));}
-  const op=[1,sm(.4,.6,t1),sm(.4,.6,t2)];
-  BD.forEach((im,n)=>{const m=X[n];im.style.transform=`translate(${ox+k*m.tx}px,${oy+k*m.ty}px) scale(${k*m.s})`;im.style.opacity=n?op[n]:(op[1]>=1&&op[2]>=1?0:1);});
+function view(){
+  /* where the point of interest falls on the unzoomed picture (q, in px) */
+  v3.copy(focus).project(baseCam);const qx=(v3.x+1)/2*W,qy=(1-v3.y)/2*H;
+  /* where it should sit on screen: right of the text on desktop, upper half on phones */
+  const ax=W>900?W*.64:W*.5,ay=W>900?H*.52:H*.34;
+  const ox=zoom*qx-ax,oy=zoom*qy-ay;
+  camera.setViewOffset(W*zoom,H*zoom,ox,oy,W,H);camera.updateProjectionMatrix();
+  /* same transform on the photos: photo px -> q px -> screen */
+  const k=Math.max(W/IW,H/IH)*OVER,px0=(W-IW*k)*.5,py0=(H-IH*k)*.62;
+  const op=[1,sm(1.35,1.6,zoom),sm(2.4,2.8,zoom)];
+  BD.forEach((im,n)=>{const L=LAY[n];
+    im.style.transform=`translate(${zoom*(px0+k*L.tx)-ox}px,${zoom*(py0+k*L.ty)-oy}px) scale(${zoom*k*L.s})`;
+    im.style.opacity=op[n];});
 }
 const clock=new T.Clock();let elapsed=0,flowT=0,spS=SPEED/300;const UP=new T.Vector3(0,1,0);
 function frame(){
   const dt=Math.min(.05,clock.getDelta());elapsed+=dt;
   const f=progress();const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1);
-  const P=K[i].p.clone().lerp(K[j].p,t),Tg=K[i].t.clone().lerp(K[j].t,t);
+  const P=K[i].p.clone().lerp(K[j].p,t),Z=Math.exp(Math.log(K[i].z)*(1-t)+Math.log(K[j].z)*t);
   const w=k=>Math.max(0,1-Math.abs(f-k));
   spS+=(SPEED/300-spS)*(reduce?1:1-Math.exp(-dt*6));const w5=w(5);
   flowT+=dt*.12*(1+(spS*2-1)*w5);
-  const k=reduce?1:1-Math.exp(-dt*5);camPos.lerp(P,k);camTgt.lerp(Tg,k);
-  camera.position.copy(camPos);camera.lookAt(camTgt);
-  backdrop(camPos.distanceTo(WC));
+  const k=reduce?1:1-Math.exp(-dt*5);focus.lerp(P,k);zoom=Math.exp(Math.log(zoom)+(Math.log(Z)-Math.log(zoom))*k);
+  view();
   const ex=0;/* the wing stays bolted on */
   for(const p in parts)parts[p].forEach(o=>o.position.copy(o.userData.base).addScaledVector(o.userData.off,ex));
   const pulse=reduce?1:.75+.25*Math.sin(elapsed*3);
@@ -454,7 +488,7 @@ function frame(){
   flows.forEach(F=>{
     const o=F.group==='profile'?fp:Math.max(fwg,w(2)*.4);
     F.mat.opacity=o*.95;F.line.material.opacity=o*.18;F.mat.visible=F.line.visible=o>.01;
-    if(o>.01){const pa=F.geo.attributes.position;for(let q=0;q<F.n;q++){const u=((q/F.n)+(reduce?0:flowT)+F.off)%1;F.curve.getPointAt(u,tmp);pa.setXYZ(q,tmp.x,tmp.y,tmp.z);}pa.needsUpdate=true;}
+    if(o>.01){const pa=F.geo.attributes.position,ca=F.geo.attributes.color;for(let q=0;q<F.n;q++){const u=((q/F.n)+(reduce?0:flowT)+F.off)%1;F.curve.getPointAt(u,tmp);pa.setXYZ(q,tmp.x,tmp.y,tmp.z);cfd(tmp,ccol);ca.setXYZ(q,ccol.r,ccol.g,ccol.b);}pa.needsUpdate=ca.needsUpdate=true;}
   });
   arrows.forEach(a=>{const o=Math.max(w(4),w5);const len=.2+(.04+.34*spS*spS-.2)*w5;a.setLength(len,Math.min(.05,len*.55),.035);a.line.material.opacity=a.cone.material.opacity=o;a.visible=o>.01;});
   ring.material.opacity=.35*Math.max(0,1-w(3)-w(4)-w(5));
