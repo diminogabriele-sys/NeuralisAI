@@ -268,7 +268,7 @@ try{
 }catch(err){status.textContent='Il modello 3D non è disponibile su questo dispositivo: il testo resta consultabile.';}
 
 // models live as artifact assets; local copies sit next to this file
-const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','pit.glb':'/_blob/c5fb46181c64eb3c97285ed482837d16'};
+const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','pit.glb':'/_blob/650d0cbc2eb6247b057a96c8020db9d6'};
 async function fetchProgress(url,onp){
   let r=await fetch(ASSET[url]).catch(()=>null);
   if(!r||!r.ok)r=await fetch(url);if(!r.ok)throw new Error(url);
@@ -295,6 +295,11 @@ const pm=new T.PMREMGenerator(renderer);
 /* garage: underground car park, raw concrete, a few purple neon tubes, wet floor */
 const NEON=new T.Color(0xa24dff);
 const GARAGE_LIGHT=.0015,PHOTO=1;
+/* the hall shell is scaled a little around the floor centre (the photo's eye height becomes 1.45*HALL m): the orbiting
+   camera is kept near that height, so the projected walls keep their shapes.
+   A wider lens with the camera brought closer keeps the bike the same size but magnifies the photo less. */
+const HALL=1.12,FOV_D=[34,46],FOV=[46,58];
+const camK=W=>{const n=W>900?0:1;return Math.tan(FOV_D[n]*Math.PI/360)/Math.tan(FOV[n]*Math.PI/360);};
 const BIG=innerWidth>900&&!reduce;
 function garageEnv(){const s=new T.Scene();
   /* camera always looks along -U (see CAM below): the photo wall is behind the bike, the softbox front-left of the viewer */
@@ -348,17 +353,21 @@ try{
 }catch(err){status.textContent='Impossibile caricare il modello 3D: il testo resta consultabile.';throw err;}
 status.textContent='Preparazione della scena…';
 const [bikeG,wingG,garageG]=await Promise.all([loader.parseAsync(bikeBuf,''),loader.parseAsync(wingBuf,''),garageBuf?loader.parseAsync(garageBuf,'').catch(()=>null):null]);
-/* Veloce Pit (20 x 18 m hall): a photographic panorama projected on the room shell from (0, 1.45, 0),
+/* Veloce Pit (20 x 18 m hall, scaled by HALL): a photographic panorama projected on the room shell from (0, 1.45*HALL, 0),
    floor at y=0. The bike stands directly on the floor at the centre.
    Its own Key and Rim lights are used, scaled to the scene exposure. */
 const LK=+(new URLSearchParams(location.search).get('lk')||GARAGE_LIGHT);
 let garage3d=null;
-if(garageG){garage3d=garageG.scene;scene.add(garage3d);
+if(garageG){garage3d=garageG.scene;garage3d.scale.setScalar(HALL);scene.add(garage3d);
   garage3d.traverse(o=>{
     if(o.isMesh){o.receiveShadow=true;
       /* the photographic shell is emissive only: show the photo as shot, not tone-mapped again */
-      if(o.material.emissiveMap){o.material.toneMapped=false;o.material.emissiveIntensity=PHOTO;o.receiveShadow=false;}}
-    if(o.isLight){o.intensity*=LK;
+      if(o.material.emissiveMap){o.material.toneMapped=false;o.material.emissiveIntensity=PHOTO;o.receiveShadow=false;
+        const em=o.material.emissiveMap;em.anisotropy=renderer.capabilities.getMaxAnisotropy();em.needsUpdate=true;
+        /* strong GPUs get the 8K panorama */
+        if(BIG&&renderer.capabilities.maxTextureSize>=16384)imgLoad('pit-8k.webp').then(im=>{const t=new T.Texture(im);t.flipY=false;t.colorSpace=T.SRGBColorSpace;
+          t.anisotropy=em.anisotropy;t.needsUpdate=true;o.material.emissiveMap=t;o.material.needsUpdate=true;em.dispose();}).catch(()=>{});}}
+    if(o.isLight){o.intensity*=LK;o.position.divideScalar(HALL);/* lights stay where the model put them */
       if(o.name==='Key'){o.castShadow=true;o.shadow.mapSize.set(BIG?2048:1024,BIG?2048:1024);o.shadow.bias=-.0004;o.shadow.normalBias=.02;o.shadow.radius=5;o.shadow.camera.near=.5;o.shadow.camera.far=12;}}
   });
   key.intensity=0;key.castShadow=false;rim.intensity=0;scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=0;});
@@ -441,14 +450,14 @@ const arrows=[1,-1].map(side=>{const a=new T.ArrowHelper(new T.Vector3(0,-1,0),n
 const PIV=new T.Vector3(0,.6,0);
 const orbit=(deg,r,y)=>({p:new T.Vector3(Math.cos(deg*Math.PI/180)*r,y,Math.sin(deg*Math.PI/180)*r),t:PIV.clone()});
 const K=[
-  orbit(42,3.9,1.35),                                                 /* la moto */
-  orbit(42+360,4.3,1.3),                                              /* profilo: a full turn */
+  orbit(42,3.9,1.95),                                                 /* la moto */
+  orbit(42+360,4.3,1.9),                                              /* profilo: a full turn */
   {p:new T.Vector3(2.05,1.0,1.55),t:new T.Vector3(.72,.7,.05)},        /* ala */
   {p:new T.Vector3(1.55,.5,.6),t:new T.Vector3(.76,.68,0)},            /* sotto il muso */
   {p:new T.Vector3(1.3,.78,.62),t:new T.Vector3(.72,.69,.2)},          /* ali a scatola */
   {p:new T.Vector3(2.9,1.15,-2.0),t:new T.Vector3(.55,.72,0)},         /* i numeri */
   {p:new T.Vector3(2.3,1.35,1.7),t:new T.Vector3(1.05,.92,0)},         /* il pezzo: wing lifts off */
-  orbit(128,4.2,1.25)                                                 /* progetto */
+  orbit(128,4.2,1.85)                                                 /* progetto */
 ];
 K.forEach(k=>{k.ang=Math.atan2(k.p.z-PIV.z,k.p.x-PIV.x);});
 K[1].ang=K[0].ang+Math.PI*2;
@@ -459,8 +468,9 @@ function camAt(f){const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1),A=K[i],
     const a=A.ang+(B.ang-A.ang)*t,ra=Math.hypot(A.p.x,A.p.z),rb=Math.hypot(B.p.x,B.p.z),rr=ra+(rb-ra)*t;
     P=new T.Vector3(Math.cos(a)*rr,A.p.y+(B.p.y-A.p.y)*t,Math.sin(a)*rr);}
   else P=A.p.clone().lerp(B.p,t);
+  const Tg=A.t.clone().lerp(B.t,t);P.sub(Tg).multiplyScalar(camK(W)).add(Tg);
   P.x=Math.max(-ROOM.x,Math.min(ROOM.x,P.x));P.z=Math.max(ROOM.zMin,Math.min(ROOM.zMax,P.z));P.y=Math.max(ROOM.yMin,Math.min(ROOM.yMax,P.y));
-  return {P,Tg:A.t.clone().lerp(B.t,t)};}
+  return {P,Tg};}
 const camPos=K[0].p.clone(),camTgt=K[0].t.clone();
 const LBL=[];
 const lblBox=document.getElementById('labels');
@@ -470,7 +480,7 @@ let composer=null;
 let W=0,H=0;
 function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
   if(W>900)camera.setViewOffset(W,H,-W*.17,0,W,H);else camera.setViewOffset(W,H,0,H*.2,W,H);
-  camera.fov=W>900?34:46;camera.updateProjectionMatrix();}
+  camera.fov=W>900?FOV[0]:FOV[1];camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
 const clock=new T.Clock();let fs=null,elapsed=0,flowT=0,spS=SPEED/300;const UP=new T.Vector3(0,1,0);
 function frame(){
