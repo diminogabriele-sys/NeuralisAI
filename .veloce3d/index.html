@@ -261,7 +261,7 @@ if(!renderer){status.textContent='WebGL non disponibile: il testo resta consulta
 else{
 const stage=document.getElementById('stage');
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 const scene=new T.Scene();
@@ -271,19 +271,22 @@ const pm=new T.PMREMGenerator(renderer);
 const NEON=new T.Color(0xa24dff);
 const BIG=innerWidth>900&&!reduce;
 function garageEnv(){const s=new T.Scene();
-  const room=new T.Mesh(new T.BoxGeometry(12,3.4,12),new T.MeshBasicMaterial({color:0x060508,side:T.BackSide}));room.position.y=1.7;s.add(room);
-  const nm=new T.MeshBasicMaterial({color:NEON.clone().multiplyScalar(5)});
-  for(const [x,y,z,l,ax] of [[-2.6,2.5,-5.9,1.8,'x'],[2.8,2.2,-5.9,1.6,'x'],[-5.9,2.4,1.5,1.8,'z'],[0,3.3,1,3,'x'],[-5.9,1.5,-2,4,'z'],[0,1.6,-5.9,6,'x']]){
-    const m=new T.Mesh(new T.BoxGeometry(ax==='x'?l:.07,.07,ax==='z'?l:.07),nm);m.position.set(x,y,z);s.add(m);}
-  const soft=new T.Mesh(new T.PlaneGeometry(2.4,1.4),new T.MeshBasicMaterial({color:new T.Color(2.4,2.4,2.6),side:T.DoubleSide}));
-  soft.position.set(1.2,2.6,4.6);soft.lookAt(.4,.8,0);s.add(soft);
-  const fill=soft.clone();fill.material=soft.material.clone();fill.material.color.setScalar(1.1);fill.position.set(-2.5,2,3.5);fill.lookAt(0,.8,0);s.add(fill);
-  return pm.fromScene(s,.02).texture;}
+  /* camera always looks along -U (see CAM below): the photo wall is behind the bike, the softbox front-left of the viewer */
+  const U=new T.Vector3(.74,0,.67),R=new T.Vector3(.67,0,-.74);
+  const room=new T.Mesh(new T.BoxGeometry(14,3.4,14),new T.MeshBasicMaterial({color:0x17161a,side:T.BackSide}));room.position.y=1.7;s.add(room);
+  const flr=new T.Mesh(new T.PlaneGeometry(14,14),new T.MeshBasicMaterial({color:0x0b0a0d}));flr.rotation.x=-Math.PI/2;flr.position.y=.01;s.add(flr);
+  const nm=new T.MeshBasicMaterial({color:NEON.clone().multiplyScalar(3)});
+  const bar=(pos,dir,len)=>{const m=new T.Mesh(new T.BoxGeometry(len,.05,.05),nm);m.position.copy(pos);m.rotation.y=-Math.atan2(dir.z,dir.x);s.add(m);};
+  bar(U.clone().multiplyScalar(-5.5).add(R.clone().multiplyScalar(1.2)).setY(1.35),R,6);           /* wall neon behind the bike */
+  for(const o of [-1.8,1.8])bar(R.clone().multiplyScalar(o).setY(3.3),U,6);                        /* ceiling tubes */
+  const soft=new T.Mesh(new T.PlaneGeometry(1.6,2.2),new T.MeshBasicMaterial({color:new T.Color(4,4,4.1),side:T.DoubleSide}));
+  soft.position.copy(U.clone().multiplyScalar(3).add(R.clone().multiplyScalar(-2.6))).setY(2.1);soft.lookAt(.3,.8,0);s.add(soft);
+  return pm.fromScene(s,.035).texture;}
 scene.environment=garageEnv();
-scene.add(new T.HemisphereLight(0xd8d4ea,0x050407,.2));
-const key=new T.DirectionalLight(0xf4f4ff,2.7);key.position.set(1.2,4.2,4.4);key.castShadow=true;
+scene.add(new T.HemisphereLight(0xe6e4ee,0x0b0a0d,.12));
+const key=new T.DirectionalLight(0xf6f5f2,2.2);key.position.set(.4,3.6,4.2);/* the softbox: front-left of the viewer */key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.5,far:12});key.shadow.bias=-.0003;key.shadow.radius=6;key.shadow.normalBias=.02;scene.add(key);
-const rim=new T.DirectionalLight(0xa24dff,1.6);rim.position.set(-3,2,-3);scene.add(rim);
+const rim=new T.DirectionalLight(0x9a4dff,.9);rim.position.set(-3.4,2.6,-2.6);/* wall neon behind */scene.add(rim);
 const floor=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.55}));
 floor.rotation.x=-Math.PI/2;floor.position.y=.0016;floor.receiveShadow=true;scene.add(floor);
 const ring=new T.Mesh(new T.RingGeometry(1.75,1.76,128),new T.MeshBasicMaterial({color:0xcda44d,transparent:true,opacity:.35}));
@@ -383,15 +386,18 @@ const top=x=>{for(let i=1;i<SIL.length;i++){const [x0,y0]=SIL[i-1],[x1,y1]=SIL[i
   flow(P,36,'wing',.012);});
 const arrows=[1,-1].map(side=>{const a=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(.72,.86,.27*side),.2,0xe6bd68,.05,.035);a.line.material.transparent=a.cone.material.transparent=true;scene.add(a);return a;});
 
+/* the bike never turns: the camera stays on the photos' bearing (U) and only dollies in and pans */
+const CAMU=new T.Vector3(.74,0,.67);
+const cam=(tg,dist,y)=>[CAMU.clone().multiplyScalar(dist).add(new T.Vector3(...tg)).setY(y).toArray(),tg];
 const K=[
-  [[3.0,1.45,3.2],[-.05,.62,0]],
-  [[0,.8,4.9],[-.1,.66,0]],
-  [[2.05,1.0,1.55],[.72,.7,.05]],
-  [[1.55,.5,.6],[.76,.68,0]],
-  [[1.3,.78,.62],[.72,.69,.2]],
-  [[2.9,1.15,-2.0],[.55,.72,0]],
-  [[2.3,1.35,1.7],[1.05,.92,0]],
-  [[-2.6,1.1,3.4],[-.1,.62,0]]
+  cam([-.05,.62,0],4.4,1.3),   /* la moto */
+  cam([-.15,.66,0],5.3,1.3),   /* profilo e flusso */
+  cam([.72,.7,.05],2.4,1.0),   /* ala */
+  cam([.76,.68,0],1.15,.66),   /* sotto il muso */
+  cam([.72,.69,.15],.95,.8),   /* ali a scatola */
+  cam([.5,.72,0],3.0,1.1),     /* i numeri */
+  cam([.8,.78,0],1.6,1.05),    /* il pezzo */
+  cam([-.1,.62,0],4.8,1.3)     /* preventivo */
 ].map(([p,t])=>({p:new T.Vector3(...p),t:new T.Vector3(...t)}));
 const camPos=K[0].p.clone(),camTgt=K[0].t.clone();
 
@@ -437,14 +443,13 @@ function frame(){
   const w=k=>Math.max(0,1-Math.abs(f-k));
   spS+=(SPEED/300-spS)*(reduce?1:1-Math.exp(-dt*6));const w5=w(5);
   flowT+=dt*.12*(1+(spS*2-1)*w5);
-  if(!reduce){const a=Math.sin(elapsed*.25)*.45*w(0)+Math.sin(elapsed*.2)*.25*w(7);P.sub(Tg).applyAxisAngle(UP,a).add(Tg);}
   const k=reduce?1:1-Math.exp(-dt*5);camPos.lerp(P,k);camTgt.lerp(Tg,k);
   camera.position.copy(camPos);camera.lookAt(camTgt);
   backdrop(camPos.distanceTo(WC));
-  const ex=Math.pow(w(6),.8);wing.rotation.y=reduce?0:Math.sin(elapsed*.5)*.6*ex;
+  const ex=0;/* the wing stays bolted on */
   for(const p in parts)parts[p].forEach(o=>o.position.copy(o.userData.base).addScaledVector(o.userData.off,ex));
   const pulse=reduce?1:.75+.25*Math.sin(elapsed*3);
-  for(const p in PART_CH){const v=Math.max(...PART_CH[p].map(w))*.06*pulse;partMats[p].forEach(m=>m.emissiveIntensity=v);}
+  for(const p in PART_CH){const v=Math.max(...PART_CH[p].map(w))*.06*pulse;partMats[p].forEach(m=>m.emissiveIntensity=0);}
   const fp=Math.max(w(1),w(0)*.25,w(2)*.3),fwg=Math.max(w(3),w(4),w(5));
   flows.forEach(F=>{
     const o=F.group==='profile'?fp:Math.max(fwg,w(2)*.4);
