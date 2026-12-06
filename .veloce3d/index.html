@@ -362,7 +362,7 @@ const [bikeG,wingG,garageG]=await Promise.all([loader.parseAsync(bikeBuf,''),loa
    shadow from straight above. */
 const Q=new URLSearchParams(location.search);
 const ROOM_AT=new T.Vector3(8.45,.01,.05)/* the tiles' top is 1 cm above the slab */,STRIP_Z=[-8.95,-4.45,.05,4.55,9.05],STRIP=[16.7,2.3];
-const LK=+(Q.get('lk')||.55),ROOM_GLOW=+(Q.get('rg')||.45),ROOM_REFL=+(Q.get('re')||.12);
+const LK=+(Q.get('lk')||.5),ROOM_GLOW=+(Q.get('rg')||.3),ROOM_REFL=+(Q.get('re')||.08);
 let garage3d=null,roomEnv=false;
 if(garageG){garage3d=garageG.scene;garage3d.position.sub(ROOM_AT);scene.add(garage3d);
   garage3d.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=true;o.castShadow=false;const m=o.material;
