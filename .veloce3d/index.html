@@ -218,7 +218,7 @@ main{position:relative;z-index:2;pointer-events:none}
  <a class="logo big" href="#c0" aria-label="Orion, torna all'inizio"><img class="orion" src="orion-logo.png" alt="" width="900" height="336"></a>
  <p class="sign">Orion. <em>Beyond the Ordinary.</em></p>
  <p class="sub">Bespoke motorcycle design</p>
- <p class="credit">Ala da rilievo 3D del pezzo reale. Modello della moto: <a href="https://sketchfab.com/3d-models/2008-bmw-s1000rr-bb6af20f81d1473ea9f064a6e41d352c">“2008 BMW S1000RR”</a> di dragos12_, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ridotto e adattato.</p>
+ <p class="credit">Ala da rilievo 3D del pezzo reale. Modello della moto: <a href="https://sketchfab.com/3d-models/2008-bmw-s1000rr-bb6af20f81d1473ea9f064a6e41d352c">“2008 BMW S1000RR”</a> di dragos12_, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ridotto e adattato. Ambiente: <a href="https://sketchfab.com/3d-models/parking-garage-free-download-5310b7d77b70427d936ec4253fff679c">“Parking garage”</a> di Idmenthal, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, compresso.</p>
 </footer>
 
 <div id="labels"></div>
@@ -273,7 +273,7 @@ try{
 }catch(err){status.textContent='Il modello 3D non è disponibile su questo dispositivo: il testo resta consultabile.';}
 
 // models live as artifact assets; local copies sit next to this file
-const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','room.glb':'/_blob/a21556562d6a1bb1ee6c385c3772bdea'};
+const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','park.glb':'/_blob/PARK_BLOB'};
 async function fetchProgress(url,onp){
   let r=await fetch(ASSET[url]).catch(()=>null);
   if(!r||!r.ok)r=await fetch(url);if(!r.ok)throw new Error(url);
@@ -350,40 +350,52 @@ try{
   [bikeBuf,wingBuf]=await Promise.all([
     fetchProgress('bike.glb',(a,b)=>{status.innerHTML=`Caricamento moto <b>${pct(a,b)}%</b> · ${(a/1048576).toFixed(1)} di ${(b/1048576).toFixed(1)} MB`;}),
     fetchProgress('wing.glb',()=>{}),
-    fetchProgress('room.glb',()=>{}).then(b=>{garageBuf=b;}).catch(()=>{})
+    fetchProgress('park.glb',()=>{}).then(b=>{garageBuf=b;}).catch(()=>{})
   ]);
 }catch(err){status.textContent='Impossibile caricare il modello 3D: il testo resta consultabile.';throw err;}
 status.textContent='Preparazione della scena…';
 const [bikeG,wingG,garageG]=await Promise.all([loader.parseAsync(bikeBuf,''),loader.parseAsync(wingBuf,''),garageBuf?loader.parseAsync(garageBuf,'').catch(()=>null):null]);
-/* Brutalist concrete hall (40 x 42 x 3.6 m, 1 unit = 1 m, floor at y=0). Its lighting is baked into the emissive
-   lightmap. Five skylight strips in the ceiling (2.3 x 16.7 m, along x from 0.1 to 16.8, at z = 0, +-4.5, +-9):
-   the bike stands on the floor right under the central one, so the hall is shifted to put that spot at the origin.
-   Real lights match the strips: one rect light per strip (long soft reflections on paint and carbon) and a soft
-   shadow from straight above. */
+/* Underground car park ("Parking garage" by Idmenthal, CC BY 4.0): 19.5 x 17.2 x 3.9 m, 1 unit = 1 m, floor at y=0.
+   Pillars every 3.37 m along x, at z = +-5.9, each with a vertical LED; ceiling LED lines run along z above the
+   same x (z 1.8..3.14 and -1.84..-3.17, y 3.82). The bike stands in the middle lane, centred under the ceiling LEDs
+   of the x=2.85 row: the garage is shifted to put that spot at the origin. Every LED near the bike is also a real
+   rect light, so paint, carbon and the polished concrete reflect them; bloom makes the tubes glow. */
 const Q=new URLSearchParams(location.search);
-const ROOM_AT=new T.Vector3(8.45,.01,.05)/* the tiles' top is 1 cm above the slab */,STRIP_Z=[-8.95,-4.45,.05,4.55,9.05],STRIP=[16.7,2.3];
-const LK=+(Q.get('lk')||.5),ROOM_GLOW=+(Q.get('rg')||.3),ROOM_REFL=+(Q.get('re')||.08);
+const SPOT=new T.Vector3(+(Q.get('sx')||2.845),0,0),COLS=[-3.895,-.525,2.845,6.22,9.595];
+const LK=+(Q.get('lk')||1),LED=+(Q.get('led')||1),ROOM_REFL=+(Q.get('re')||.6),LED_COL=new T.Color(0xdcefff);
 let garage3d=null,roomEnv=false;
-if(garageG){garage3d=garageG.scene;garage3d.position.sub(ROOM_AT);scene.add(garage3d);
+if(garageG){garage3d=garageG.scene;scene.add(garage3d);
   garage3d.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=true;o.castShadow=false;const m=o.material;
-    m.emissiveIntensity=ROOM_GLOW;m.envMapIntensity=ROOM_REFL;/* the light is in the lightmap: keep the env as a sheen only */
-    for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap'])if(m[k])m[k].anisotropy=renderer.capabilities.getMaxAnisotropy();});
-  rim.intensity=0;scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=.05;});
-  floor.material.opacity=+(Q.get('so')||.6);/* shadow catcher: the floor's light is baked, so the bike's shadow is laid on top */
+    if(m.name==='glass'){m.emissive.set(.78,.9,1);m.emissiveIntensity*=LED;m.userData.led=1;return;}
+    /* wet concrete: the model's own normal detail and metalness make puddles that mirror the LEDs (kept on purpose) */
+    m.envMapIntensity=ROOM_REFL;if(Q.has('nf')&&m.normalScale)m.normalScale.multiplyScalar(+Q.get('nf'));if(Q.has('rf'))m.roughness=+Q.get('rf');
+    for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(m[k])m[k].anisotropy=renderer.capabilities.getMaxAnisotropy();});
+  /* floor height under the bike: a ray straight down */
+  garage3d.updateMatrixWorld(true);
+  const hit=new T.Raycaster(new T.Vector3(SPOT.x,2,SPOT.z),new T.Vector3(0,-1,0)).intersectObject(garage3d,true).filter(h=>h.point.y<.5)[0];
+  const fy=hit?hit.point.y:0;garage3d.position.set(-SPOT.x,-fy,-SPOT.z);garage3d.updateMatrixWorld(true);
+  document.documentElement.dataset.floor=fy.toFixed(4);
+  rim.intensity=0;scene.traverse(o=>{if(o.isHemisphereLight){o.intensity=.25;o.color.set(0xcfe6ff);}});
+  floor.material.opacity=+(Q.get('so')||.5);/* shadow catcher over the concrete */
   document.getElementById('bd').style.display='none';
   RectAreaLightUniformsLib.init();
-  const cx=(.1+16.8)/2-ROOM_AT.x;
-  STRIP_Z.forEach(z=>{const c=Math.abs(z-ROOM_AT.z)<1;
-    const l=new T.RectAreaLight(0xf3f1ec,(c?7:2.5)*LK,STRIP[0],STRIP[1]);l.position.set(cx,3.3,z-ROOM_AT.z);l.rotation.x=-Math.PI/2;/* faces down */scene.add(l);});
-  /* shadow: the central skylight, almost straight above */
-  key.color.set(0xf3f1ec);key.intensity=1.6*LK;key.position.set(.6,3.3,.35);key.target.position.set(0,0,0);scene.add(key.target);
-  Object.assign(key.shadow.camera,{left:-2.2,right:2.2,top:2.2,bottom:-2.2,near:.3,far:6});key.shadow.camera.updateProjectionMatrix();key.shadow.radius=9;
-  /* reflections: the hall itself, seen from the bike (rendered a metre up so the floor is not edge-on) */
+  for(const x of COLS){const dx=x-SPOT.x;if(Math.abs(dx)>7)continue;const near=Math.abs(dx)<1;
+    for(const z of [2.47,-2.505]){/* ceiling line, 1.35 m along z, facing down */
+      const l=new T.RectAreaLight(LED_COL,(near?40:14)*LK,.12,1.35);l.position.set(dx,3.8-fy,z-SPOT.z);l.rotation.x=-Math.PI/2;scene.add(l);}
+    for(const z of [5.9,-5.9]){/* pillar LED, 1.33 m tall, facing the lane */
+      const l=new T.RectAreaLight(LED_COL,6*LK,.05,1.33);l.position.set(dx,2.5-fy,z-SPOT.z-Math.sign(z)*.03);l.lookAt(dx,2.5-fy,0);scene.add(l);}}
+  /* the lit bay over the bike: the two ceiling lines spread on the bodywork as one soft panel */
+  {const l=new T.RectAreaLight(0xeef6ff,+(Q.get('wl')||5)*LK,2.6,1.4);l.position.set(0,3.6-fy,0);l.rotation.x=-Math.PI/2;scene.add(l);
+   const f=new T.RectAreaLight(0xeef6ff,+(Q.get('fl')||1.4)*LK,2.4,1.2);f.position.set(1.2,1.4,3.4);f.lookAt(0,.7,0);scene.add(f);}
+  /* soft shadow from the two ceiling lines straight above */
+  key.color.copy(LED_COL);key.intensity=1.2*LK;key.position.set(.25,3.7,.2);key.target.position.set(0,0,0);scene.add(key.target);
+  Object.assign(key.shadow.camera,{left:-2.2,right:2.2,top:2.2,bottom:-2.2,near:.3,far:6});key.shadow.camera.updateProjectionMatrix();
+  /* reflections: the car park itself, seen from the bike (a metre up, so the floor is not edge-on) */
   const es=new T.Scene(),ec=garage3d.clone(true);ec.position.y-=1;
-  ec.traverse(o=>{if(o.isMesh){o.material=new T.MeshBasicMaterial({map:o.material.emissiveMap,color:new T.Color(1.6,1.6,1.6)});}});
-  es.add(ec);const light=new T.Mesh(new T.PlaneGeometry(...STRIP),new T.MeshBasicMaterial({color:new T.Color(5,5,5),side:T.DoubleSide}));
-  STRIP_Z.forEach(z=>{const m=light.clone();m.rotation.x=-Math.PI/2;m.position.set(cx,2.45,z-ROOM_AT.z);es.add(m);});
-  const old=scene.environment;scene.environment=pm.fromScene(es,.02,.05,60).texture;old&&old.dispose();roomEnv=true;
+  ec.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+    o.material=m.userData.led?new T.MeshBasicMaterial({color:LED_COL.clone().multiplyScalar(12)}):new T.MeshBasicMaterial({map:m.map,color:new T.Color(.05,.055,.06)});});
+  es.add(ec);
+  const old=scene.environment;scene.environment=pm.fromScene(es,.015,.05,60).texture;old&&old.dispose();roomEnv=true;
 }
 
 const root=new T.Group();scene.add(root);
@@ -495,7 +507,7 @@ const K=[
 ];
 const keyPos=(k,d)=>k.o?new T.Vector3(PIV.x+Math.cos(k.ang)*d*k.k,PIV.y+k.el,PIV.z+Math.sin(k.ang)*d*k.k):k.p.clone();
 /* inside the garage walls (x +-6, z +-5), clear of the tool chest and tyre rack (z<-3.8) and the shutter (z 4.88) */
-const ROOM=garage3d?{xMin:-9,xMax:8,zMin:-8,zMax:8,yMin:.25,yMax:2.9}:{xMin:-5.4,xMax:5.4,zMin:-3.7,zMax:4.3,yMin:.25,yMax:3.1};
+const ROOM=garage3d?{xMin:-9.2,xMax:9.6,zMin:-5.4,zMax:5.4,yMin:.25,yMax:3.4}:{xMin:-5.4,xMax:5.4,zMin:-3.7,zMax:4.3,yMin:.25,yMax:3.1};
 function camAt(f){const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1),A=K[i],B=K[j],d=orbitDist();
   let P;
   if(A.o&&B.o){/* orbit: angle, distance and height interpolated, so the turn stays a circle around the bike */
@@ -511,8 +523,11 @@ const lblBox=document.getElementById('labels');
 lblBox.innerHTML=LBL.map(l=>`<div class="lbl">${l[1]}</div>`).join('');
 const lblEls=[...lblBox.children];
 let composer=null;
+/* glow on the LED tubes (desktop): only what is brighter than white blooms */
+if(EffectComposer&&garage3d&&BIG&&!Q.has('nobloom')){try{composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+  composer.addPass(new UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),+(Q.get('bl')||.45),.5,1.6));composer.addPass(new OutputPass());}catch(err){composer=null;}}
 let W=0,H=0;
-function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
+function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);composer&&composer.setSize(W,H);camera.aspect=W/H;
   if(W>900)camera.setViewOffset(W,H,-W*.17,0,W,H);else camera.setViewOffset(W,H,0,H*.2,W,H);
   camera.fov=W>900?FOV[0]:FOV[1];camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
