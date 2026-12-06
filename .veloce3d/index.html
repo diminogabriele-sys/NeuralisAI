@@ -43,6 +43,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:ce
 main{position:relative;z-index:2;pointer-events:none}
 .ch{min-height:150vh;padding:0 max(4vw,16px)}
 .ch:first-child{min-height:130vh}
+#c0{min-height:340vh}/* the opening 360° turn gets a long, slow scroll */
 .panel{position:sticky;top:max(18vh,96px);width:min(430px,38vw);margin-left:max(0px,calc((100vw - 1320px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:2px;padding:30px 32px 32px;pointer-events:auto}
 .hero .panel{background:none;border:0;backdrop-filter:none;padding:0;width:min(560px,46vw);top:max(22vh,110px)}
 .tag{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1.2em}
@@ -237,6 +238,8 @@ function progress(){
   const y=scrollY+innerHeight*.5;let i=0;
   while(i<sections.length-1&&sections[i+1].offsetTop<=y)i++;
   const s=sections[i];const t=Math.min(1,Math.max(0,(y-s.offsetTop)/s.offsetHeight));
+  if(i===0){/* opening orbit: almost constant speed over most of the long hero */
+    const e=Math.min(1,Math.max(0,(t-.08)/.84));return .5*e+.5*e*e*(3-2*e);}
   const e=t<.3?0:(t-.3)/.7;
   return Math.min(sections.length-1,i+(i<sections.length-1?e*e*(3-2*e):0));
 }
@@ -253,11 +256,12 @@ function spUpd(){SPEED=+spIn.value;const q=(SPEED/300)**2,lo=16.2*q,hi=24.5*q;
   $('spBarLo').style.width=lo/25*100+'%';$('spBarHi').style.width=hi/25*100+'%';}
 spIn.addEventListener('input',spUpd);spUpd();
 
-let T,GLTFLoader,MeshoptDecoder,Reflector,EffectComposer,RenderPass,UnrealBloomPass,OutputPass;
+let T,GLTFLoader,MeshoptDecoder,toCreasedNormals,Reflector,EffectComposer,RenderPass,UnrealBloomPass,OutputPass;
 try{
   T=await import('three');
   ({GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'));
   ({MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js'));
+  ({toCreasedNormals}=await import('three/addons/utils/BufferGeometryUtils.js'));
   try{
     ({Reflector}=await import('three/addons/objects/Reflector.js'));
     ({EffectComposer}=await import('three/addons/postprocessing/EffectComposer.js'));
@@ -268,7 +272,7 @@ try{
 }catch(err){status.textContent='Il modello 3D non è disponibile su questo dispositivo: il testo resta consultabile.';}
 
 // models live as artifact assets; local copies sit next to this file
-const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','pit.glb':'/_blob/650d0cbc2eb6247b057a96c8020db9d6'};
+const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','hangar.glb':'/_blob/151e642531a6a2dfb00dadfd19c3cb0f'};
 async function fetchProgress(url,onp){
   let r=await fetch(ASSET[url]).catch(()=>null);
   if(!r||!r.ok)r=await fetch(url);if(!r.ok)throw new Error(url);
@@ -294,12 +298,9 @@ const camera=new T.PerspectiveCamera(34,1,.05,60);
 const pm=new T.PMREMGenerator(renderer);
 /* garage: underground car park, raw concrete, a few purple neon tubes, wet floor */
 const NEON=new T.Color(0xa24dff);
-const GARAGE_LIGHT=.0015,PHOTO=1;
-/* the hall shell is scaled a little around the floor centre (the photo's eye height becomes 1.45*HALL m): the orbiting
-   camera is kept near that height, so the projected walls keep their shapes.
-   A wider lens with the camera brought closer keeps the bike the same size but magnifies the photo less. */
-const HALL=1.12,FOV_D=[34,46],FOV=[46,58];
-const camK=W=>{const n=W>900?0:1;return Math.tan(FOV_D[n]*Math.PI/360)/Math.tan(FOV[n]*Math.PI/360);};
+const GARAGE_LIGHT=.0005,HANGAR_ENV=+(new URLSearchParams(location.search).get('he')||.3);
+/* lens: desktop / mobile vertical field of view, and how much of the frame the bike fills */
+const FOV=[40,52],FILL=[.6,.86];
 const BIG=innerWidth>900&&!reduce;
 function garageEnv(){const s=new T.Scene();
   /* camera always looks along -U (see CAM below): the photo wall is behind the bike, the softbox front-left of the viewer */
@@ -348,37 +349,51 @@ try{
   [bikeBuf,wingBuf]=await Promise.all([
     fetchProgress('bike.glb',(a,b)=>{status.innerHTML=`Caricamento moto <b>${pct(a,b)}%</b> · ${(a/1048576).toFixed(1)} di ${(b/1048576).toFixed(1)} MB`;}),
     fetchProgress('wing.glb',()=>{}),
-    fetchProgress('pit.glb',()=>{}).then(b=>{garageBuf=b;}).catch(()=>{})
+    fetchProgress('hangar.glb',()=>{}).then(b=>{garageBuf=b;}).catch(()=>{})
   ]);
 }catch(err){status.textContent='Impossibile caricare il modello 3D: il testo resta consultabile.';throw err;}
 status.textContent='Preparazione della scena…';
 const [bikeG,wingG,garageG]=await Promise.all([loader.parseAsync(bikeBuf,''),loader.parseAsync(wingBuf,''),garageBuf?loader.parseAsync(garageBuf,'').catch(()=>null):null]);
-/* Veloce Pit (20 x 18 m hall, scaled by HALL): a photographic panorama projected on the room shell from (0, 1.45*HALL, 0),
-   floor at y=0. The bike stands directly on the floor at the centre.
-   Its own Key and Rim lights are used, scaled to the scene exposure. */
+/* Veloce Hangar XL: real geometry, 1 unit = 1 m, 30 x 24 x 8.6 m, polished concrete floor top at y=0.
+   Imported 1:1, no scale and no offset: the bike's tyres touch the floor at y=0 at the hangar centre.
+   Its own lights are used (overhead fills, pit wash, bike key and rim), scaled to the scene exposure. */
 const LK=+(new URLSearchParams(location.search).get('lk')||GARAGE_LIGHT);
 let garage3d=null;
-if(garageG){garage3d=garageG.scene;garage3d.scale.setScalar(HALL);scene.add(garage3d);
+if(garageG){garage3d=garageG.scene;scene.add(garage3d);
   garage3d.traverse(o=>{
-    if(o.isMesh){o.receiveShadow=true;
-      /* the photographic shell is emissive only: show the photo as shot, not tone-mapped again */
-      if(o.material.emissiveMap){o.material.toneMapped=false;o.material.emissiveIntensity=PHOTO;o.receiveShadow=false;
-        const em=o.material.emissiveMap;em.anisotropy=renderer.capabilities.getMaxAnisotropy();em.needsUpdate=true;
-        /* strong GPUs get the 8K panorama */
-        if(BIG&&renderer.capabilities.maxTextureSize>=16384)imgLoad('pit-8k.webp').then(im=>{const t=new T.Texture(im);t.flipY=false;t.colorSpace=T.SRGBColorSpace;
-          t.anisotropy=em.anisotropy;t.needsUpdate=true;o.material.emissiveMap=t;o.material.needsUpdate=true;em.dispose();}).catch(()=>{});}}
-    if(o.isLight){o.intensity*=LK;o.position.divideScalar(HALL);/* lights stay where the model put them */
-      if(o.name==='Key'){o.castShadow=true;o.shadow.mapSize.set(BIG?2048:1024,BIG?2048:1024);o.shadow.bias=-.0004;o.shadow.normalBias=.02;o.shadow.radius=5;o.shadow.camera.near=.5;o.shadow.camera.far=12;}}
+    if(o.isMesh){o.receiveShadow=true;o.castShadow=false;
+      o.material.envMapIntensity=HANGAR_ENV;/* the env is captured from this same hangar: don't light its walls twice */
+      for(const k of ['map','roughnessMap','metalnessMap'])if(o.material[k])o.material[k].anisotropy=renderer.capabilities.getMaxAnisotropy();}
+    if(o.isLight){o.intensity*=LK;
+      if(o.name==='Bike key'){o.castShadow=true;o.shadow.mapSize.set(BIG?2048:1024,BIG?2048:1024);o.shadow.bias=-.0004;o.shadow.normalBias=.02;o.shadow.radius=5;o.shadow.camera.near=.5;o.shadow.camera.far=14;}}
   });
   key.intensity=0;key.castShadow=false;rim.intensity=0;scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=0;});
-  /* the photographed floor can't receive light: an invisible shadow catcher lays the bike's shadow on it */
-  floor.material.opacity=.5;
+  floor.visible=false;/* the hangar floor receives the shadows itself */
   document.getElementById('bd').style.display='none';
+  /* reflections: the hangar itself, captured from 1.2 m above the bike's spot (PMREM captures from the origin) */
+  garage3d.position.y=-1.2;garage3d.updateMatrixWorld(true);
+  {const old=scene.environment;scene.environment=pm.fromScene(scene,.03,.1,60).texture;old&&old.dispose();}
+  garage3d.position.y=0;garage3d.updateMatrixWorld(true);
 }
 
 const root=new T.Group();scene.add(root);
 const bike=bikeG.scene;root.add(bike);
 bike.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+/* both tyres on the floor. The model sits nose-down: the front tyre touches y=0, the rear one floats ~4 cm up.
+   Tilt the whole bike+wing group about the front contact patch until the rear contact is at y=0 too, then
+   settle the lowest point exactly on the floor. */
+{bike.updateMatrixWorld(true);const v=new T.Vector3(),low={front:null,back:null};
+  bike.traverse(o=>{if(!o.isMesh)return;const n=o.material.name||'';const w=/fronttyre/i.test(n)?'front':/backtyre/i.test(n)?'back':null;if(!w)return;
+    const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(!low[w]||v.y<low[w].y)low[w]=v.clone();}});
+  if(low.front&&low.back){const F=low.front,B=low.back;
+    const a=Math.atan2(B.y-F.y,F.x-B.x);/* > 0 when the rear is higher */
+    root.rotation.z=a;root.position.copy(F).sub(F.clone().applyAxisAngle(new T.Vector3(0,0,1),a));root.updateMatrixWorld(true);
+    root.position.y-=new T.Box3().setFromObject(bike).min.y;root.updateMatrixWorld(true);}
+  /* readable check: lowest point of each tyre after levelling, in metres */
+  bike.updateMatrixWorld(true);const chk={};bike.traverse(o=>{if(!o.isMesh)return;const w=/fronttyre/i.test(o.material.name)?'front':/backtyre/i.test(o.material.name)?'back':null;if(!w)return;
+    const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i++){const y=v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld).y;chk[w]=Math.min(chk[w]??1e9,y);}});
+  const m=Math.min(chk.front??0,chk.back??0);root.position.y-=m;root.updateMatrixWorld(true);for(const k in chk)chk[k]-=m;
+  document.documentElement.dataset.tyres=JSON.stringify(chk);}
 /* contact shadows: soft dark blobs where the tyres touch the concrete */
 {bike.updateMatrixWorld(true);const low=[],v=new T.Vector3();let minY=1e9;
   bike.traverse(o=>{if(!o.isMesh)return;const pa=o.geometry.attributes.position;for(let n=0;n<pa.count;n+=3){v.fromBufferAttribute(pa,n).applyMatrix4(o.matrixWorld);if(v.y<.04){low.push(v.clone());minY=Math.min(minY,v.y);}}});
@@ -395,17 +410,9 @@ const parts={ala:[]};
 function addPart(obj,part,off){obj.userData.base=obj.position.clone();obj.userData.off=off;obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});root.add(obj);parts[part].push(obj);}
 
 /* wing: real scan, already in bike coordinates */
-const wingMat=carbon(1);
+const wingMat=carbon(1),WING_CREASE=40;
 /* real assets when present: garage panorama (equirectangular, LDR) for reflections, carbon weave photo for the wing.
    The procedural versions above stay as fallback. */
-imgLoad('pit-env.jpg').then(im=>{
-  /* turn the panorama so the neon wall sits behind the bike as in the backdrops and the softbox is front-left of the viewer:
-     three.js maps u=.5 to +x; the wall (u~.65 in the photo) must face -x-z (u~.125) */
-  const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');
-  g.drawImage(im,0,0);/* file is pre-rotated by a quarter turn so it lines up with the panorama projected on the hall */
-  const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.SRGBColorSpace;
-  const old=scene.environment;scene.environment=pm.fromEquirectangular(t).texture;t.dispose();old&&old.dispose();
-}).catch(()=>{});
 imgLoad('carbon.webp').then(im=>{
   const t=new T.Texture(im);t.needsUpdate=true;t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;
   t.anisotropy=renderer.capabilities.getMaxAnisotropy();
@@ -413,7 +420,10 @@ imgLoad('carbon.webp').then(im=>{
   const CARBON_TILE=.10;t.repeat.setScalar(.04/CARBON_TILE);
   wingMat.map=t;wingMat.roughness=.4;wingMat.metalness=.05;wingMat.clearcoat=1;wingMat.clearcoatRoughness=.02;wingMat.envMapIntensity=2.2;wingMat.needsUpdate=true;
 }).catch(()=>{});
-const wingScan=wingG.scene;wingScan.traverse(o=>{if(o.isMesh)o.material=wingMat;});
+const wingScan=wingG.scene;wingScan.traverse(o=>{if(o.isMesh){o.material=wingMat;
+  /* the scan comes with one flat normal per triangle: under clearcoat every facet showed as a square.
+     Smooth normals across faces, keep real edges (endplates, trailing edge) sharp. */
+  const g=toCreasedNormals(o.geometry,WING_CREASE*Math.PI/180);o.geometry.dispose();o.geometry=g;}});
 const WC=new T.Vector3(.73,.688,0);
 const wing=new T.Group();wing.position.copy(WC);wingScan.position.copy(WC).negate();wing.add(wingScan);
 addPart(wing,'ala',new T.Vector3(.5,.32,0));
@@ -445,33 +455,42 @@ const top=x=>{for(let i=1;i<SIL.length;i++){const [x0,y0]=SIL[i-1],[x1,y1]=SIL[i
   flow(P,36,'wing',.012);});
 const arrows=[1,-1].map(side=>{const a=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(.72,.86,.27*side),.2,0xE6C77F,.05,.035);a.line.material.transparent=a.cone.material.transparent=true;scene.add(a);return a;});
 
-/* Camera inside the 3D garage. The bike never moves: the camera orbits it and dollies in.
-   Chapter 0 -> 1 is a full 360 deg turn around the bike; every position is clamped inside the walls and clear of the furniture. */
-const PIV=new T.Vector3(0,.6,0);
-const orbit=(deg,r,y)=>({p:new T.Vector3(Math.cos(deg*Math.PI/180)*r,y,Math.sin(deg*Math.PI/180)*r),t:PIV.clone()});
+/* Camera inside the hangar. The bike never moves: the camera orbits it and dollies in.
+   Orbit centre and distance come only from the bike's own bounding box (wing, hangar and effects excluded):
+   the distance is the one at which the bike fills FILL of the frame, for the current lens and aspect. */
+bike.updateMatrixWorld(true);
+const BB=new T.Box3().setFromObject(bike),BS=BB.getSize(new T.Vector3()),PIV=BB.getCenter(new T.Vector3());
+/* the wing's central bridge under the nose: middle of the wing section around the centre plane z=0 */
+const BR=(()=>{root.updateMatrixWorld(true);const b=new T.Box3(),v=new T.Vector3();
+  wingScan.traverse(o=>{if(!o.isMesh)return;const pa=o.geometry.attributes.position;
+    for(let n=0;n<pa.count;n++){v.fromBufferAttribute(pa,n).applyMatrix4(o.matrixWorld);if(Math.abs(v.z)<.03)b.expandByPoint(v);}});
+  return b.isEmpty()?WC.clone():b.getCenter(new T.Vector3());})();
+function orbitDist(){const n=W>900?0:1,tv=Math.tan(FOV[n]*Math.PI/360),th=tv*camera.aspect;
+  return Math.max((BS.x/2)/(FILL[n]*th),(BS.y/2)/(FILL[n]*tv))+BS.z/2;}
+const orbit=(deg,el,k)=>({o:1,ang:deg*Math.PI/180,el,k,t:PIV.clone()});
 const K=[
-  orbit(42,3.9,1.95),                                                 /* la moto */
-  orbit(42+360,4.3,1.9),                                              /* profilo: a full turn */
-  {p:new T.Vector3(2.05,1.0,1.55),t:new T.Vector3(.72,.7,.05)},        /* ala */
-  {p:new T.Vector3(1.55,.5,.6),t:new T.Vector3(.76,.68,0)},            /* sotto il muso */
+  orbit(40,.55,1.15),                                                  /* la moto */
+  orbit(90+360,.12,1),                                                 /* profilo: a full turn, ending square to the side */
+  {p:new T.Vector3(2.05,1.0,1.55),t:BR.clone()},                       /* ala: aim at the central bridge */
+  {p:BR.clone().add(new T.Vector3(.5,-.08,.34)),t:BR.clone()},          /* sotto il muso: close on the mount */
   {p:new T.Vector3(1.3,.78,.62),t:new T.Vector3(.72,.69,.2)},          /* ali a scatola */
   {p:new T.Vector3(2.9,1.15,-2.0),t:new T.Vector3(.55,.72,0)},         /* i numeri */
   {p:new T.Vector3(2.3,1.35,1.7),t:new T.Vector3(1.05,.92,0)},         /* il pezzo: wing lifts off */
-  orbit(128,4.2,1.85)                                                 /* progetto */
+  orbit(128,.6,1.2)                                                    /* progetto */
 ];
-K.forEach(k=>{k.ang=Math.atan2(k.p.z-PIV.z,k.p.x-PIV.x);});
-K[1].ang=K[0].ang+Math.PI*2;
-const ROOM={x:7,zMin:-6,zMax:6,yMin:.25,yMax:4};
-function camAt(f){const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1),A=K[i],B=K[j];
+const keyPos=(k,d)=>k.o?new T.Vector3(PIV.x+Math.cos(k.ang)*d*k.k,PIV.y+k.el,PIV.z+Math.sin(k.ang)*d*k.k):k.p.clone();
+/* inside the hangar walls, clear of the benches (z<-10.4) and the tyre racks (|x|>13.5) */
+const ROOM={x:12.5,zMin:-9.8,zMax:11,yMin:.2,yMax:6};
+function camAt(f){const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1),A=K[i],B=K[j],d=orbitDist();
   let P;
-  if(i===0){/* orbit: angle, radius and height interpolated, so the turn stays a circle around the bike */
-    const a=A.ang+(B.ang-A.ang)*t,ra=Math.hypot(A.p.x,A.p.z),rb=Math.hypot(B.p.x,B.p.z),rr=ra+(rb-ra)*t;
-    P=new T.Vector3(Math.cos(a)*rr,A.p.y+(B.p.y-A.p.y)*t,Math.sin(a)*rr);}
-  else P=A.p.clone().lerp(B.p,t);
-  const Tg=A.t.clone().lerp(B.t,t);P.sub(Tg).multiplyScalar(camK(W)).add(Tg);
+  if(A.o&&B.o){/* orbit: angle, distance and height interpolated, so the turn stays a circle around the bike */
+    const a=A.ang+(B.ang-A.ang)*t,k=A.k+(B.k-A.k)*t;
+    P=new T.Vector3(PIV.x+Math.cos(a)*d*k,PIV.y+A.el+(B.el-A.el)*t,PIV.z+Math.sin(a)*d*k);}
+  else P=keyPos(A,d).lerp(keyPos(B,d),t);
+  const Tg=A.t.clone().lerp(B.t,t);
   P.x=Math.max(-ROOM.x,Math.min(ROOM.x,P.x));P.z=Math.max(ROOM.zMin,Math.min(ROOM.zMax,P.z));P.y=Math.max(ROOM.yMin,Math.min(ROOM.yMax,P.y));
   return {P,Tg};}
-const camPos=K[0].p.clone(),camTgt=K[0].t.clone();
+const camPos=new T.Vector3(),camTgt=K[0].t.clone();
 const LBL=[];
 const lblBox=document.getElementById('labels');
 lblBox.innerHTML=LBL.map(l=>`<div class="lbl">${l[1]}</div>`).join('');
@@ -482,12 +501,13 @@ function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.
   if(W>900)camera.setViewOffset(W,H,-W*.17,0,W,H);else camera.setViewOffset(W,H,0,H*.2,W,H);
   camera.fov=W>900?FOV[0]:FOV[1];camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
+const SNAP=new URLSearchParams(location.search).has('snap');/* tests: no camera easing */
 const clock=new T.Clock();let fs=null,elapsed=0,flowT=0,spS=SPEED/300;const UP=new T.Vector3(0,1,0);
 function frame(){
   const dt=Math.min(.05,clock.getDelta());elapsed+=dt;
   const f=progress();const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1);
   /* ease along the camera path itself (not in straight lines), so a fast scroll never cuts across the bike */
-  fs=fs===null||reduce?f:fs+(f-fs)*(1-Math.exp(-dt*5));const {P,Tg}=camAt(fs);
+  fs=fs===null||reduce||SNAP?f:fs+(f-fs)*(1-Math.exp(-dt*5));const {P,Tg}=camAt(fs);
   const w=k=>Math.max(0,1-Math.abs(f-k));
   spS+=(SPEED/300-spS)*(reduce?1:1-Math.exp(-dt*6));const w5=w(5);
   flowT+=dt*.12*(1+(spS*2-1)*w5);
