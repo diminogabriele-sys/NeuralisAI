@@ -268,7 +268,7 @@ try{
 }catch(err){status.textContent='Il modello 3D non è disponibile su questo dispositivo: il testo resta consultabile.';}
 
 // models live as artifact assets; local copies sit next to this file
-const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f'};
+const ASSET={'bike.glb':'/_blob/f88ade87ee52eb3fa9ddfa55859aaf93','wing.glb':'/_blob/be7e9d403e38295b58eb6c28e1ebd69f','garage.glb':'/_blob/39a2c6672a4387447ce50c7b42d928f3'};
 async function fetchProgress(url,onp){
   let r=await fetch(ASSET[url]).catch(()=>null);
   if(!r||!r.ok)r=await fetch(url);if(!r.ok)throw new Error(url);
@@ -294,6 +294,7 @@ const camera=new T.PerspectiveCamera(34,1,.05,60);
 const pm=new T.PMREMGenerator(renderer);
 /* garage: underground car park, raw concrete, a few purple neon tubes, wet floor */
 const NEON=new T.Color(0xa24dff);
+const GARAGE_LIGHT=.0015;
 const BIG=innerWidth>900&&!reduce;
 function garageEnv(){const s=new T.Scene();
   /* camera always looks along -U (see CAM below): the photo wall is behind the bike, the softbox front-left of the viewer */
@@ -336,15 +337,29 @@ const M={gold:new T.MeshStandardMaterial({color:0xcda44d,metalness:1,roughness:.
 
 const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
 const pct=(a,b)=>Math.round(a/b*100);
-let bikeBuf,wingBuf;
+let bikeBuf,wingBuf,garageBuf=null;
 try{
   [bikeBuf,wingBuf]=await Promise.all([
     fetchProgress('bike.glb',(a,b)=>{status.innerHTML=`Caricamento moto <b>${pct(a,b)}%</b> · ${(a/1048576).toFixed(1)} di ${(b/1048576).toFixed(1)} MB`;}),
-    fetchProgress('wing.glb',()=>{})
+    fetchProgress('wing.glb',()=>{}),
+    fetchProgress('garage.glb',()=>{}).then(b=>{garageBuf=b;}).catch(()=>{})
   ]);
 }catch(err){status.textContent='Impossibile caricare il modello 3D: il testo resta consultabile.';throw err;}
 status.textContent='Preparazione della scena…';
-const [bikeG,wingG]=await Promise.all([loader.parseAsync(bikeBuf,''),loader.parseAsync(wingBuf,'')]);
+const [bikeG,wingG,garageG]=await Promise.all([loader.parseAsync(bikeBuf,''),loader.parseAsync(wingBuf,''),garageBuf?loader.parseAsync(garageBuf,'').catch(()=>null):null]);
+/* 3D garage (12 x 10 m, floor at y=0): the bike stands at its centre. Its own lights are used, scaled to the scene exposure. */
+const LK=+(new URLSearchParams(location.search).get('lk')||GARAGE_LIGHT);
+let garage3d=null;
+if(garageG){garage3d=garageG.scene;scene.add(garage3d);
+  garage3d.traverse(o=>{
+    if(o.isMesh){o.receiveShadow=true;}
+    if(o.isLight){o.intensity*=LK*(/Purple|Wall spill/.test(o.name)?.6:1);
+      if(o.name==='Key'){o.castShadow=true;o.shadow.mapSize.set(1024,1024);o.shadow.bias=-.0004;o.shadow.normalBias=.02;o.shadow.camera.near=.2;o.shadow.camera.far=14;}}
+  });
+  /* the garage brings its own key/fill: switch off the stand-in lights used with the photo backdrops */
+  key.intensity=0;key.castShadow=false;rim.intensity=0;scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=0;});
+  floor.visible=false;
+  document.getElementById('bd').style.display='none';}
 
 const root=new T.Group();scene.add(root);
 const bike=bikeG.scene;root.add(bike);
@@ -369,11 +384,11 @@ const wingMat=carbon(1);
 /* real assets when present: garage panorama (equirectangular, LDR) for reflections, carbon weave photo for the wing.
    The procedural versions above stay as fallback. */
 const imgLoad=src=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=src;});
-imgLoad('garage-env.webp').then(im=>{
+imgLoad('garage-env.jpg').then(im=>{
   /* turn the panorama so the neon wall sits behind the bike as in the backdrops and the softbox is front-left of the viewer:
      three.js maps u=.5 to +x; the wall (u~.65 in the photo) must face -x-z (u~.125) */
   const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');
-  const sh=Math.round(((.125-.655)%1+1)%1*im.width);g.drawImage(im,sh,0);g.drawImage(im,sh-im.width,0);
+  g.drawImage(im,0,0);/* file is pre-rotated: its wall neon faces the garage's rear neon (1.4, 2.1, -4.87) */
   const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.SRGBColorSpace;
   const old=scene.environment;scene.environment=pm.fromEquirectangular(t).texture;t.dispose();old&&old.dispose();
 }).catch(()=>{});
@@ -416,36 +431,32 @@ const top=x=>{for(let i=1;i<SIL.length;i++){const [x0,y0]=SIL[i-1],[x1,y1]=SIL[i
   flow(P,36,'wing',.012);});
 const arrows=[1,-1].map(side=>{const a=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(.72,.86,.27*side),.2,0xE6C77F,.05,.035);a.line.material.transparent=a.cone.material.transparent=true;scene.add(a);return a;});
 
-/* ONE fixed camera, on the photos' bearing. Scrolling never moves it: it only zooms the picture.
-   Bike and photo backdrop share the same 2D zoom (setViewOffset for the 3D, CSS transform for the photo),
-   so the tyres stay pinned to the same spot of concrete at every zoom level. */
-const CAM_P=new T.Vector3(3.2,1.3,2.95),CAM_T=new T.Vector3(.2,.62,0);
-camera.position.copy(CAM_P);camera.lookAt(CAM_T);
-camera.updateMatrixWorld(true);
-const baseCam=camera.clone();baseCam.updateMatrixWorld(true);
-/* keyframe: [point of interest, zoom] */
+/* Camera inside the 3D garage. The bike never moves: the camera orbits it and dollies in.
+   Chapter 0 -> 1 is a full 360 deg turn around the bike; every position is clamped inside the walls and clear of the furniture. */
+const PIV=new T.Vector3(0,.6,0);
+const orbit=(deg,r,y)=>({p:new T.Vector3(Math.cos(deg*Math.PI/180)*r,y,Math.sin(deg*Math.PI/180)*r),t:PIV.clone()});
 const K=[
-  [[0,.6,0],1.0],        /* la moto */
-  [[-.1,.65,0],.94],     /* profilo e flusso */
-  [[.72,.72,0],2.0],     /* ala */
-  [[.76,.67,0],3.6],     /* sotto il muso */
-  [[.72,.7,.15],4.0],    /* ali a scatola */
-  [[.5,.7,0],1.5],       /* i numeri */
-  [[.78,.76,0],2.8],     /* il pezzo */
-  [[0,.6,0],1.0]         /* preventivo */
-].map(([p,z])=>({p:new T.Vector3(...p),z}));
-const focus=K[0].p.clone();let zoom=K[0].z;
-/* photo backdrops, all placed in the frame of the wide photo (aligned on the wall neon), zoomed with the bike */
-const BD=[...document.querySelectorAll('#bd img')],IW=1672,IH=941;
-const NEONL=[[917,1612,337],[718,1600,285],[624,1595,258]];
-const align=(a,b)=>{const s=(b[1]-b[0])/(a[1]-a[0]);return {s,tx:b[0]-s*a[0],ty:b[2]-s*a[2]};};
-const comp=(a,b)=>({s:a.s*b.s,tx:a.s*b.tx+a.tx,ty:a.s*b.ty+a.ty});
-const inv=m=>({s:1/m.s,tx:-m.tx/m.s,ty:-m.ty/m.s});
-const A01=align(NEONL[0],NEONL[1]),A12=align(NEONL[1],NEONL[2]);
-const LAY=[{s:1,tx:0,ty:0},inv(A01),comp(inv(A01),inv(A12))];/* layer px -> wide-photo px */
-const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
-const OVER=1.3;/* photo slightly larger than the screen so it always covers it */
-const v3=new T.Vector3();
+  orbit(42,3.9,1.35),                                                 /* la moto */
+  orbit(42+360,4.3,1.3),                                              /* profilo: a full turn */
+  {p:new T.Vector3(2.05,1.0,1.55),t:new T.Vector3(.72,.7,.05)},        /* ala */
+  {p:new T.Vector3(1.55,.5,.6),t:new T.Vector3(.76,.68,0)},            /* sotto il muso */
+  {p:new T.Vector3(1.3,.78,.62),t:new T.Vector3(.72,.69,.2)},          /* ali a scatola */
+  {p:new T.Vector3(2.9,1.15,-2.0),t:new T.Vector3(.55,.72,0)},         /* i numeri */
+  {p:new T.Vector3(2.3,1.35,1.7),t:new T.Vector3(1.05,.92,0)},         /* il pezzo: wing lifts off */
+  orbit(128,4.2,1.25)                                                 /* progetto */
+];
+K.forEach(k=>{k.ang=Math.atan2(k.p.z-PIV.z,k.p.x-PIV.x);});
+K[1].ang=K[0].ang+Math.PI*2;
+const ROOM={x:5.4,zMin:-3.7,zMax:4.3,yMin:.25,yMax:3.1};
+function camAt(f){const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1),A=K[i],B=K[j];
+  let P;
+  if(i===0){/* orbit: angle, radius and height interpolated, so the turn stays a circle around the bike */
+    const a=A.ang+(B.ang-A.ang)*t,ra=Math.hypot(A.p.x,A.p.z),rb=Math.hypot(B.p.x,B.p.z),rr=ra+(rb-ra)*t;
+    P=new T.Vector3(Math.cos(a)*rr,A.p.y+(B.p.y-A.p.y)*t,Math.sin(a)*rr);}
+  else P=A.p.clone().lerp(B.p,t);
+  P.x=Math.max(-ROOM.x,Math.min(ROOM.x,P.x));P.z=Math.max(ROOM.zMin,Math.min(ROOM.zMax,P.z));P.y=Math.max(ROOM.yMin,Math.min(ROOM.yMax,P.y));
+  return {P,Tg:A.t.clone().lerp(B.t,t)};}
+const camPos=K[0].p.clone(),camTgt=K[0].t.clone();
 const LBL=[];
 const lblBox=document.getElementById('labels');
 lblBox.innerHTML=LBL.map(l=>`<div class="lbl">${l[1]}</div>`).join('');
@@ -453,34 +464,21 @@ const lblEls=[...lblBox.children];
 let composer=null;
 let W=0,H=0;
 function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
-  camera.fov=W>900?34:46;camera.clearViewOffset();camera.updateProjectionMatrix();
-  baseCam.aspect=camera.aspect;baseCam.fov=camera.fov;baseCam.updateProjectionMatrix();}
+  if(W>900)camera.setViewOffset(W,H,-W*.17,0,W,H);else camera.setViewOffset(W,H,0,H*.2,W,H);
+  camera.fov=W>900?34:46;camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
-function view(){
-  /* where the point of interest falls on the unzoomed picture (q, in px) */
-  v3.copy(focus).project(baseCam);const qx=(v3.x+1)/2*W,qy=(1-v3.y)/2*H;
-  /* where it should sit on screen: right of the text on desktop, upper half on phones */
-  const ax=W>900?W*.64:W*.5,ay=W>900?H*.52:H*.34;
-  const ox=zoom*qx-ax,oy=zoom*qy-ay;
-  camera.setViewOffset(W*zoom,H*zoom,ox,oy,W,H);camera.updateProjectionMatrix();
-  /* same transform on the photos: photo px -> q px -> screen */
-  const k=Math.max(W/IW,H/IH)*OVER,px0=(W-IW*k)*.5,py0=(H-IH*k)*.62;
-  const op=[1,sm(1.35,1.6,zoom),sm(2.4,2.8,zoom)];
-  BD.forEach((im,n)=>{const L=LAY[n];
-    im.style.transform=`translate(${zoom*(px0+k*L.tx)-ox}px,${zoom*(py0+k*L.ty)-oy}px) scale(${zoom*k*L.s})`;
-    im.style.opacity=op[n];});
-}
 const clock=new T.Clock();let elapsed=0,flowT=0,spS=SPEED/300;const UP=new T.Vector3(0,1,0);
 function frame(){
   const dt=Math.min(.05,clock.getDelta());elapsed+=dt;
   const f=progress();const i=Math.floor(f),t=f-i,j=Math.min(K.length-1,i+1);
-  const P=K[i].p.clone().lerp(K[j].p,t),Z=Math.exp(Math.log(K[i].z)*(1-t)+Math.log(K[j].z)*t);
+  const {P,Tg}=camAt(f);
   const w=k=>Math.max(0,1-Math.abs(f-k));
   spS+=(SPEED/300-spS)*(reduce?1:1-Math.exp(-dt*6));const w5=w(5);
   flowT+=dt*.12*(1+(spS*2-1)*w5);
-  const k=reduce?1:1-Math.exp(-dt*5);focus.lerp(P,k);zoom=Math.exp(Math.log(zoom)+(Math.log(Z)-Math.log(zoom))*k);
-  view();
-  const ex=0;/* the wing stays bolted on */
+  const k=reduce?1:1-Math.exp(-dt*5);camPos.lerp(P,k);camTgt.lerp(Tg,k);
+  camera.position.copy(camPos);camera.lookAt(camTgt);
+  /* the wing lifts off, turns to show itself, then goes back home as you scroll on */
+  const ex=Math.pow(w(6),.8);wing.rotation.y=reduce?0:Math.sin(elapsed*.45)*.7*ex;
   for(const p in parts)parts[p].forEach(o=>o.position.copy(o.userData.base).addScaledVector(o.userData.off,ex));
   const pulse=reduce?1:.75+.25*Math.sin(elapsed*3);
   for(const p in PART_CH){const v=Math.max(...PART_CH[p].map(w))*.06*pulse;partMats[p].forEach(m=>m.emissiveIntensity=0);}
