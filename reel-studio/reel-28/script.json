@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Sono le tre di notte. Tu dormi. E un cliente ti scrive."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "«Avete posto sabato sera per quattro?» Il tuo assistente AI risponde in pochi secondi."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Controlla il calendario, propone due orari e prende il nome. Prenotazione fatta."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Alle sette arriva una richiesta di preventivo. L'assistente raccoglie i dettagli e te li prepara."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "La mattina apri il telefono e trovi tutto in ordine. Nessun cliente perso nella notte."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi un assistente così per la tua attività? Scrivi NOTTE in DM: la prima call è gratuita."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Il regalo più utile per la tua attività non si incarta."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "È tempo. Quello che perdi ogni giorno tra domande ripetute, preventivi e promemoria."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Per dicembre apriamo quindici call gratuite di analisi."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Guardiamo insieme come lavori e troviamo cosa si può automatizzare. L'obiettivo: un'ora libera al giorno nel 2027."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Nessun impegno. Alla fine della call sai da dove partire."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Scrivi REGALO in DM. I posti sono quindici."
+  }
+ ]
+}

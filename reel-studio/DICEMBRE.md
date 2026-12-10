@@ -16,6 +16,22 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | gio 10 | 27 | All I Want for Christmas: 25 anni per il numero uno | Da scegliere (non ripetere gli ultimi) | 🗓️ |
 | ven 11 | Planimetria 1 | Presentazione di Planimetria | Reel fornito da Gabriele | ⏳ serve il video di Gabriele |
 | dom 13 | 20 | Il pulsante «Mi piace» doveva chiamarsi Awesome | Plastilina | 🗓️ |
+| lun 14 | 22 | Harlem Shake e la classifica Billboard | Editoriale bianco e nero | ⏳ copione pronto (apertura rivista) |
+| mer 16 | carosello | 5 automazioni da attivare prima di gennaio | Stile dell'agenzia | ⏳ testi pronti in `caroselli/2026-12-16-automazioni-gennaio/` |
+| gio 17 | 21 | FOMO e il rimedio JOMO | Stampa risograph | ⏳ copione pronto (apertura rivista) |
+| ven 18 | 28 | Cosa fa un assistente AI alle 3 di notte | Stile dell'agenzia (demo chat) | ⏳ copione pronto |
+| dom 20 | 29 | Il regalo per la tua attività: call gratuite (15 posti) | Stile dell'agenzia | ⏳ copione pronto, da confermare l'offerta |
+
+## Revisione settimana 3–9 dicembre (fatta il 10)
+- Visione media ferma a 7–8 secondi su reel di 33–37: la gente scorre via prima di metà.
+- Vanno meglio i temi di curiosità sul web (Wrapped 145 persone raggiunte, gatti 112) di quelli tecnici (sito 26, carosello 7, che però ha preso un salvataggio).
+- Reel 23 quasi fermo (5 persone raggiunte): un caso isolato, da ricontrollare domenica.
+
+**Regole per le aperture, dalla settimana 14–20:**
+1. La prima frase dura al massimo 2–3 secondi e contiene già la promessa o la contraddizione («Trenta secondi di ballo… numero uno in America»).
+2. Il testo grande è sullo schermo dal primo fotogramma, non dopo l'animazione.
+3. Primo cambio di scena entro 1,5 secondi.
+4. Durata totale intorno ai 30 secondi.
 
 ---
 
@@ -103,3 +119,59 @@ Se potessi rinominare il «Mi piace», come lo chiameresti? 👇
 Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
 
 #facebook #like #socialmedia #storiadiinternet #neuralisstudio
+
+## Reel 22 · Harlem Shake (lun 14 dicembre)
+Trenta secondi di ballo assurdo. E una canzone vola al numero uno in America. 🕺
+
+Febbraio 2013: esplode l'Harlem Shake. Uno balla da solo, mascherato, in mezzo a gente che non se ne accorge. Stacco: impazziscono tutti. In pochi giorni ne escono migliaia di versioni, in ufficio, in palestra, a scuola.
+Proprio quel mese Billboard inizia a contare anche le visualizzazioni di YouTube. E la canzone di Baauer debutta direttamente al primo posto della classifica americana.
+
+Il consiglio per la tua attività: un format facile da rifare si diffonde da solo. Dai ai tuoi clienti qualcosa che possano ripetere e far loro.
+
+Hai mai girato anche tu un Harlem Shake? 👇
+
+Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
+
+#harlemshake #viral #musica #storiadiinternet #neuralisstudio
+
+## Reel 21 · FOMO e JOMO (gio 17 dicembre)
+Stai scrollando per paura di perderti qualcosa? Quella paura ha un nome. 📲
+
+FOMO: fear of missing out, la paura di restare fuori. Nel 2004 Patrick McGinnis, studente di Harvard, la rende famosa con un articolo sul giornale della scuola. Nel 2013 la parola entra nei dizionari Oxford, spinta dai social: vedi la vita degli altri e ti senti indietro.
+Il rimedio ha un nome anche lui: JOMO, la gioia di perdersi qualcosa. Scegliere tu cosa lasciare fuori.
+
+Il consiglio per queste feste: togli le notifiche per qualche giorno. Il mondo ti aspetta. E se hai un'attività, fai in modo che a rispondere ai clienti ci pensi qualcun altro, anche un assistente AI.
+
+Tu sei più FOMO o JOMO? 👇
+
+Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
+
+#fomo #jomo #socialmedia #storiadiinternet #neuralisstudio
+
+## Reel 28 · L'assistente AI alle 3 di notte (ven 18 dicembre)
+Sono le 3 di notte. Tu dormi. Un cliente ti scrive. 🌙
+
+«Avete posto sabato sera per quattro?» Il tuo assistente AI risponde in pochi secondi: controlla il calendario, propone due orari, prende il nome. Prenotazione fatta.
+Alle 7 arriva una richiesta di preventivo: l'assistente raccoglie i dettagli e te li prepara.
+La mattina apri il telefono e trovi tutto in ordine.
+
+Il consiglio: guarda a che ora ti scrivono i clienti. Se molti messaggi arrivano di sera o nel weekend, lì perdi occasioni senza saperlo.
+
+A che ora ti arriva di solito il primo messaggio della giornata? 👇
+
+Vuoi un assistente così? Scrivi NOTTE in DM: la prima call è gratuita.
+
+#assistenteai #automazioni #chatbot #piccoleimprese #neuralisstudio
+
+## Reel 29 · Il regalo per la tua attività (dom 20 dicembre)
+Il regalo più utile per la tua attività non si incarta. 🎁
+
+È tempo. Quello che perdi ogni giorno tra domande ripetute, preventivi e promemoria.
+Per dicembre apriamo 15 call gratuite di analisi: guardiamo insieme come lavori e troviamo cosa si può automatizzare. L'obiettivo è un'ora libera al giorno nel 2027.
+Nessun impegno: alla fine della call sai da dove partire.
+
+Qual è l'attività che ti ruba più tempo ogni settimana? 👇
+
+Scrivi REGALO in DM per prenotare la tua call. I posti sono 15.
+
+#automazioni #intelligenzaartificiale #imprenditori #natale #neuralisstudio
