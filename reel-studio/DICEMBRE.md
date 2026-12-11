@@ -14,13 +14,15 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | lun 7 | 23 | Perché i video verticali hanno vinto | Capitoli a colori | 🗓️ |
 | mer 9 | 26 | 3 segnali che il tuo sito ti fa perdere clienti | Stile dell'agenzia | 🗓️ |
 | gio 10 | 27 | All I Want for Christmas: 25 anni per il numero uno | Da scegliere (non ripetere gli ultimi) | 🗓️ |
-| ven 11 | Planimetria 1 | Presentazione di Planimetria | Reel fornito da Gabriele | ⏳ serve il video di Gabriele |
+| ven 11 | Planimetria 1 | Impianto elettrico | Reel fornito da Gabriele | 🗓️ (didascalia di Gabriele, CTA PROGETTO) |
 | dom 13 | 20 | Il pulsante «Mi piace» doveva chiamarsi Awesome | Plastilina | 🗓️ |
-| lun 14 | 22 | Harlem Shake e la classifica Billboard | Editoriale bianco e nero | ⏳ copione pronto (apertura rivista) |
-| mer 16 | carosello | 5 automazioni da attivare prima di gennaio | Stile dell'agenzia | ⏳ testi pronti in `caroselli/2026-12-16-automazioni-gennaio/` |
-| gio 17 | 21 | FOMO e il rimedio JOMO | Stampa risograph | ⏳ copione pronto (apertura rivista) |
-| ven 18 | 28 | Cosa fa un assistente AI alle 3 di notte | Stile dell'agenzia (demo chat) | ⏳ copione pronto |
-| dom 20 | 29 | Il regalo per la tua attività: call gratuite (15 posti) | Stile dell'agenzia | ⏳ copione pronto, da confermare l'offerta |
+| lun 14 | 22 | Harlem Shake e la classifica Billboard | Editoriale bianco e nero | 🗓️ |
+| mer 16 | carosello | 5 automazioni da attivare prima di gennaio | Stile dell'agenzia | 🗓️ (7 slide in `caroselli/2026-12-16-automazioni-gennaio/`) |
+| gio 17 | 21 | FOMO e il rimedio JOMO | Stampa risograph | 🗓️ |
+| ven 18 | 28 | Cosa fa un assistente AI alle 3 di notte | Stile dell'agenzia (demo chat) | 🗓️ |
+| dom 20 | 29 | Il regalo per la tua attività: call gratuite (15 posti) | Stile dell'agenzia | 🗓️ |
+| mar 22 | Planimetria 2 | Rete e CLI | Reel fornito da Gabriele | 🗓️ |
+| lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
 
 ## Revisione settimana 3–9 dicembre (fatta il 10)
 - Visione media ferma a 7–8 secondi su reel di 33–37: la gente scorre via prima di metà.

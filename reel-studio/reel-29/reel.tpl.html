@@ -1,0 +1,341 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 29 · Il regalo per la tua attività</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+/* Stile dell'agenzia Neuralis Studio (come reel-26): fondo #0F1110, testo #E2E8E4, lime #C5FF4D, linee #2D3230. Tocco natalizio sobrio: neve leggera, nastro, cartellino. */
+:root{--bg:#0F1110;--fg:#E2E8E4;--acid:#C5FF4D;--line:#2D3230;--mute:#8A938E;--card:#171A18}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Inter Tight',sans-serif;color:var(--fg)}
+#bgl{position:absolute;inset:0;background:radial-gradient(1100px 900px at 50% 40%,rgba(197,255,77,.07),transparent 70%),radial-gradient(900px 900px at 0% 100%,rgba(197,255,77,.04),transparent 70%)}
+#gridl{position:absolute;inset:-200px;background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:120px 120px;opacity:.18}
+#snow{position:absolute;inset:0;z-index:41;pointer-events:none}
+#snow i{position:absolute;border-radius:50%;background:#E2E8E4}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:var(--acid);padding-right:.08em}
+#hdr{position:absolute;left:80px;right:80px;top:236px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.logo{display:inline-flex;align-items:baseline;gap:12px}
+.logo .dot{width:14px;height:14px;border-radius:50%;background:var(--acid);transform:translateY(-4px)}
+.logo .w{font-family:'Instrument Serif';font-style:italic;font-size:46px;line-height:1;color:var(--fg)}
+.logo .s{font-family:'JetBrains Mono';font-size:16px;letter-spacing:.2em;color:var(--mute)}
+#hdr .xm{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.18em;color:var(--mute)}#hdr .xm b{color:var(--acid);font-weight:500}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1.04;padding:.04em .16em .14em .04em;margin-left:-.04em;z-index:12}
+.kt>span{display:inline-block}
+.h{font-weight:700;letter-spacing:-.02em;color:var(--fg)}
+.sf{font-family:'Instrument Serif';font-weight:400;letter-spacing:-.01em;color:var(--fg)}
+.k{font-family:'JetBrains Mono';font-weight:500;letter-spacing:.18em;color:var(--acid)}
+.m{font-family:'JetBrains Mono';font-weight:400;letter-spacing:.12em;color:var(--mute)}
+.lime{color:var(--acid)}
+#ov{position:absolute;inset:0;z-index:12}
+.o{position:absolute;left:0;top:0;opacity:0}
+/* regalo */
+#gift{width:420px;height:420px;z-index:8;transform-origin:50% 50%}
+/* orologio */
+#rays{width:1000px;height:1000px;border-radius:50%;z-index:6;background:repeating-conic-gradient(rgba(197,255,77,.16) 0deg 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%)}
+#clk{width:520px;height:520px;border-radius:50%;background:#171A18;border:12px solid var(--acid);box-shadow:0 40px 80px rgba(0,0,0,.55);z-index:7;transform-origin:50% 50%}
+#clk .sec{position:absolute;inset:26px;border-radius:50%}
+#clk .tk{position:absolute;left:244px;top:12px;width:8px;height:30px;border-radius:4px;background:#4A524D;transform-origin:4px 236px}
+#clk .mh{position:absolute;left:243px;top:58px;width:10px;height:190px;border-radius:5px;background:var(--acid);transform-origin:5px 190px}
+#clk .hh{position:absolute;left:242px;top:118px;width:12px;height:130px;border-radius:6px;background:var(--fg);transform-origin:6px 130px}
+#clk .cn{position:absolute;left:233px;top:233px;width:30px;height:30px;border-radius:50%;background:var(--acid)}
+/* schede "ladri di tempo" */
+.card{width:840px;height:180px;border-radius:34px;background:#171A18;border:3px solid #2D3230;display:flex;align-items:center;gap:30px;padding:0 34px;z-index:9;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.card .ic{width:108px;height:108px;border-radius:26px;border:3px solid var(--acid);display:flex;align-items:center;justify-content:center;flex:none}
+.card .t{font-weight:700;font-size:56px;letter-spacing:-.02em;line-height:1.05}
+.card .u{font-family:'JetBrains Mono';font-size:24px;letter-spacing:.12em;color:var(--mute);margin-top:8px}
+.card .ok{position:absolute;right:30px;top:50%;width:76px;height:76px;margin-top:-38px;border-radius:50%;background:var(--acid);display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.card.done{border-color:var(--acid)}
+/* caselle del calendario */
+.tile{width:150px;height:150px;border-radius:24px;background:#171A18;border:3px solid #2D3230;display:flex;align-items:center;justify-content:center;z-index:8;transform-origin:50% 50%}
+.tile svg{width:56%;height:56%}
+.tile.on{background:var(--acid);border-color:var(--acid)}
+#star{width:300px;height:300px;z-index:8}
+/* call */
+#call{left:120px;top:650px;width:840px;height:560px;border-radius:40px;background:#171A18;border:3px solid #2D3230;box-shadow:0 40px 80px rgba(0,0,0,.5);z-index:8;overflow:hidden}
+#call .top{position:absolute;left:0;right:0;top:0;height:76px;border-bottom:2px solid #232724;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-family:'JetBrains Mono';font-size:22px;letter-spacing:.14em;color:var(--mute)}
+#call .top b{color:var(--acid);font-weight:500}
+#call .pn{position:absolute;top:100px;width:376px;height:320px;border-radius:28px;background:#1D201E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#call .av{width:150px;height:150px;border-radius:50%;background:#262B28;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif';font-style:italic;font-size:76px;color:var(--fg);position:relative}
+#call .av.n{background:var(--acid);color:var(--bg)}
+#call .rg{position:absolute;inset:-14px;border-radius:50%;border:4px solid var(--acid);opacity:0}
+#call .nm{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.16em;color:var(--mute)}
+#call .ctl{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:26px}
+#call .ctl i{width:74px;height:74px;border-radius:50%;background:#262B28;display:block}
+#call .ctl i.x{background:var(--acid)}
+/* giornata */
+#day{left:80px;top:1080px;width:920px;height:110px;z-index:8}
+#day .bk{position:absolute;top:0;height:110px;border-radius:20px;background:#232724;border:2px solid #2D3230;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:500;font-size:22px;letter-spacing:.14em;color:var(--bg);overflow:hidden}
+#day .bk.on{background:var(--acid);border-color:var(--acid)}
+/* cartellino */
+#tag{left:210px;top:740px;width:660px;height:520px;z-index:8;transform-origin:50% 0}
+/* percorso */
+#path{left:90px;top:780px;width:900px;height:520px;z-index:8}
+/* sottotitoli */
+#sub{position:absolute;left:0;right:0;top:1352px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:rgba(23,26,24,.94);border:2px solid #2D3230;border-radius:26px;color:var(--fg);font-family:'Inter Tight';font-weight:700;font-size:56px;letter-spacing:-.01em;padding:10px 26px 16px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#sub span{display:inline-block;margin:0 .17em;padding:0 .1em;border-radius:10px}
+#sub span.on{background:var(--acid);color:var(--bg)}
+/* passaggio: un nastro che attraversa lo schermo */
+#wp{position:absolute;left:0;top:-200px;width:1900px;height:2320px;background:#141715;z-index:25;transform:translateX(2400px) rotate(8deg)}
+#wp:before,#wp:after{content:'';position:absolute;top:0;bottom:0;width:34px;background:var(--acid)}
+#wp:before{left:0}#wp:after{right:0}
+#wp .rb{position:absolute;top:0;bottom:0;left:50%;width:90px;margin-left:-45px;background:var(--acid);opacity:.9}
+#wp .rb2{position:absolute;top:0;bottom:0;left:50%;width:14px;margin-left:-7px;background:#141715}
+/* finale */
+#fin{position:absolute;inset:0;background:var(--bg);z-index:40;opacity:0;overflow:hidden}
+#fin .glow{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 35%,rgba(197,255,77,.10),transparent 70%)}
+#fin .lg{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center}
+#fin .lg .dot{width:22px;height:22px;transform:translateY(-8px)}#fin .lg .w{font-size:92px}#fin .lg .s{font-size:26px}
+#fin .h2{position:absolute;left:80px;right:80px;top:450px;text-align:center;font-family:'Instrument Serif';font-size:124px;line-height:1.0;color:var(--fg)}
+#fin .h2 span{display:block;overflow:hidden;padding:0 .1em .08em}#fin .h2 span i{display:inline-block;font-style:normal}
+#fin .dm{position:absolute;left:80px;right:80px;top:770px;border:3px solid var(--acid);border-radius:40px;padding:36px 30px 40px;background:rgba(197,255,77,.06);text-align:center}
+#fin .dm .l{font-family:'JetBrains Mono';font-size:26px;letter-spacing:.18em;color:var(--mute)}
+#fin .dm .w{font-size:74px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:14px;white-space:nowrap}
+#fin .dm .w span{display:inline-block;background:var(--acid);color:var(--bg);padding:0 20px 4px;border-radius:18px;letter-spacing:.03em}
+#fin .dm .bow{position:absolute;left:50%;top:-46px;width:120px;height:70px;margin-left:-60px}
+#fin .ps{position:absolute;left:0;right:0;top:1075px;text-align:center;font-weight:700;font-size:52px;letter-spacing:-.01em;color:var(--fg)}
+#fin .ps b{color:var(--acid);font-weight:800}
+#fin .dots{position:absolute;left:0;right:0;top:1160px;display:flex;justify-content:center;gap:14px}
+#fin .dots i{width:30px;height:30px;border-radius:50%;background:var(--acid);display:block;transform:scale(0)}
+#fin .sig{position:absolute;left:0;right:0;top:1240px;text-align:center;font-size:46px;font-weight:500;color:var(--mute)}#fin .sig b{color:var(--fg);font-weight:700}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:screen;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="bgl"></div><div id="gridl"></div>
+<div id="st">
+  <div id="hdr"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span class="xm"><b>✦</b> DICEMBRE</span></div>
+  <div class="o" id="rays"></div>
+  <div class="o" id="clk"><div class="sec" id="sec"></div><div id="tks"></div><div class="hh" id="hh"></div><div class="mh" id="mh"></div><div class="cn"></div></div>
+  <svg class="o" id="gift" viewBox="0 0 420 420">
+    <rect x="34" y="176" width="352" height="234" rx="20" fill="#1B1E1C" stroke="#3A403C" stroke-width="4"/>
+    <rect x="186" y="176" width="48" height="234" fill="#C5FF4D"/>
+    <path d="M34 228h352" stroke="#262B28" stroke-width="3"/>
+    <g id="lid">
+      <rect x="14" y="116" width="392" height="72" rx="16" fill="#232724" stroke="#3A403C" stroke-width="4"/>
+      <rect x="186" y="116" width="48" height="72" fill="#C5FF4D"/>
+      <g id="bow">
+        <ellipse cx="166" cy="92" rx="50" ry="27" transform="rotate(-24 166 92)" fill="none" stroke="#C5FF4D" stroke-width="15"/>
+        <ellipse cx="254" cy="92" rx="50" ry="27" transform="rotate(24 254 92)" fill="none" stroke="#C5FF4D" stroke-width="15"/>
+        <path d="M200 116l-26 54M220 116l26 54" stroke="#C5FF4D" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="210" cy="112" r="20" fill="#C5FF4D"/>
+      </g>
+    </g>
+  </svg>
+  <div id="cards"></div>
+  <div id="tiles"></div>
+  <svg class="o" id="star" viewBox="0 0 300 300"><g fill="none" stroke="#C5FF4D" stroke-width="8" stroke-linecap="round"><path d="M150 20v260M20 150h260"/><path d="M58 58l184 184M242 58L58 242" stroke-width="5" opacity=".6"/></g><circle cx="150" cy="150" r="22" fill="#C5FF4D"/></svg>
+  <div class="o" id="call">
+    <div class="top"><span>CALL DI ANALISI</span><span><b>●</b> IN CORSO</span></div>
+    <div class="pn" style="left:30px"><div class="av" id="av1">Tu<div class="rg" id="rg1"></div></div><div class="nm">LA TUA ATTIVITÀ</div></div>
+    <div class="pn" style="left:434px"><div class="av n" id="av2">N<div class="rg" id="rg2"></div></div><div class="nm">NEURALIS STUDIO</div></div>
+    <div class="ctl"><i></i><i class="x"></i><i></i></div>
+  </div>
+  <div class="o" id="day"></div>
+  <svg class="o" id="tag" viewBox="0 0 660 520">
+    <path d="M330 0V150" stroke="#8A938E" stroke-width="4"/>
+    <path d="M200 150h260l110 90v220a40 40 0 0 1-40 40H130a40 40 0 0 1-40-40V240z" fill="#171A18" stroke="#C5FF4D" stroke-width="5"/>
+    <circle cx="330" cy="200" r="20" fill="#0F1110" stroke="#C5FF4D" stroke-width="5"/>
+    <text x="330" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="30" letter-spacing="5" fill="#8A938E">PER LA TUA ATTIVITÀ</text>
+    <text x="330" y="400" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="92" fill="#C5FF4D">call gratuita</text>
+    <path d="M250 440h160" stroke="#2D3230" stroke-width="3"/>
+  </svg>
+  <svg class="o" id="path" viewBox="0 0 900 520">
+    <path d="M90 400 C 260 420, 250 190, 450 240 S 690 130, 800 90" fill="none" stroke="#2D3230" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>
+    <path id="pl" d="M90 400 C 260 420, 250 190, 450 240 S 690 130, 800 90" fill="none" stroke="#C5FF4D" stroke-width="10" stroke-linecap="round"/>
+    <circle id="pr" cx="90" cy="400" r="40" fill="none" stroke="#C5FF4D" stroke-width="5"/>
+    <circle cx="90" cy="400" r="22" fill="#C5FF4D"/>
+    <text x="40" y="480" font-family="JetBrains Mono" font-size="26" letter-spacing="4" fill="#C5FF4D">PARTI DA QUI</text>
+    <g id="pend" transform="translate(800 90)"><path d="M0-46L11-14 46 0 11 14 0 46-11 14-46 0-11-14z" fill="#C5FF4D"/></g>
+  </svg>
+</div>
+<div id="ov"></div>
+<div id="wp"><div class="rb"></div><div class="rb2"></div></div>
+<div id="sub"></div>
+<div id="fin"><div class="glow"></div>
+  <div class="lg"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span></div>
+  <div class="h2"><span><i>Il regalo</i></span><span><i>è <em>tempo.</em></i></span></div>
+  <div class="dm"><svg class="bow" viewBox="0 0 120 70"><ellipse cx="34" cy="34" rx="30" ry="17" transform="rotate(-20 34 34)" fill="#0F1110" stroke="#C5FF4D" stroke-width="8"/><ellipse cx="86" cy="34" rx="30" ry="17" transform="rotate(20 86 34)" fill="#0F1110" stroke="#C5FF4D" stroke-width="8"/><circle cx="60" cy="40" r="13" fill="#C5FF4D"/></svg>
+    <div class="l">MESSAGGIO DIRETTO</div><div class="w">Scrivi <span>REGALO</span> in DM</div></div>
+  <div class="ps">I posti sono <b>15</b></div>
+  <div class="dots" id="dots"></div>
+  <div class="sig"><b>NeuralisAI</b> · Neuralis Studio</div>
+</div>
+<div id="snow"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const OB = []; const ob = (a, anim) => OB.push({ a, anim });
+const op = (id, o) => { $(id).style.opacity = o; };
+const place = (id, cx, cy, w, h, s = 1, r = 0) => { $(id).style.transform = `translate(${cx - w / 2}px,${cy - h / 2}px) rotate(${r}deg) scale(${s})`; };
+let T = {}, C = [];
+const sub = t => { let k = 0; for (let i = 0; i < C.length; i++) if (t >= C[i]) k = i; return k; };
+const ICON = [
+  '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M3 5h12v8H8l-4 3z" fill="none" stroke="#C5FF4D" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 9h4v8l-3-2h-7v-2" fill="none" stroke="#C5FF4D" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z" fill="none" stroke="#C5FF4D" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10h7M9 14h7M9 18h4" stroke="#C5FF4D" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z" fill="none" stroke="#C5FF4D" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 21h4" stroke="#C5FF4D" stroke-width="1.8" stroke-linecap="round"/></svg>'];
+const CARD = [['Domande ripetute', 'SEMPRE LE STESSE RISPOSTE'], ['Preventivi', 'DA SCRIVERE A MANO'], ['Promemoria', 'DA RICORDARE A TUTTI']];
+const STAR = c => `<svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="${c}"/></svg>`;
+const DAYW = [.13, .11, .15, .14, .1, .13, .12, .12];
+function build() {
+  T = { per: wt('per'), att: wt('attività'), non: wt('non'), inc: wt('incarta'), tempo: wt('tempo'), quello: wt('quello'), ogni: wt('ogni'),
+    dom: wt('domande'), prev: wt('preventivi'), prom: wt('promemoria'), dic: wt('dicembre'), apr: wt('apriamo'), q15: wt('quindici'), grat: wt('gratuite'), ana: wt('analisi'),
+    guard: wt('guardiamo'), ins: wt('insieme'), lav: wt('lavori'), trov: wt('troviamo'), aut: wt('automatizzare'), obi: wt('lobiettivo'), ora: wt("un'ora"), lib: wt('libera'), nel: wt('nel'),
+    ness: wt('nessun'), imp: wt('impegno'), alla: wt('alla'), sai: wt('sai'), part: wt('partire'), scr: wt('scrivi'), reg: wt('regalo', 1), posti: wt('posti'), q15b: wt('quindici', 1) };
+  C = [0, T.per - .06, T.non - .06, B[1], T.quello - .06, T.dom - .1, B[2], T.q15 - .08, B[3], T.trov - .1, T.obi - .1, B[4], T.alla - .08, B[5]];
+  const U = i => C[i + 1];
+  // A · aggancio: testo grande già al primo fotogramma
+  tx(-1, 'Il regalo', 80, 350, 210, { cls: 'sf', until: U(0) });
+  tx(-1, '<em>più utile</em>', 80, 580, 210, { cls: 'sf', until: U(0) });
+  // B
+  tx(C[1], 'per la tua', 80, 350, 210, { cls: 'sf', until: U(1), dur: .2 });
+  tx(C[1] + .04, '<em>attività</em>', 80, 580, 230, { cls: 'sf', until: U(1), dur: .2 });
+  // C
+  tx(C[2], 'Non si', 80, 360, 190, { cls: 'h', until: U(2), dur: .2 });
+  tx(T.inc - .12, '<em>incarta.</em>', 80, 570, 240, { cls: 'sf', until: U(2), from: 'scale' });
+  ob(C[1], 'pop'); ob(C[2], 'pop');
+  // D · È tempo
+  tx(B[1] + .04, 'È', 80, 360, 240, { cls: 'sf', until: U(3) });
+  tx(T.tempo - .1, '<em>tempo.</em>', 270, 360, 240, { cls: 'sf', until: U(3) });
+  ob(T.tempo + .05, 'pop');
+  // E · quello che perdi
+  tx(C[4], 'Quello che perdi', 80, 350, 100, { cls: 'h', until: U(4), dur: .2 });
+  tx(T.ogni - .1, '<em>ogni giorno</em>', 80, 470, 150, { cls: 'sf', until: U(4) });
+  ob(C[4], 'pop');
+  // F · ladri di tempo
+  tx(C[5], 'Ti rubano', 80, 350, 120, { cls: 'sf', until: U(5), dur: .2 });
+  tx(C[5] + .08, '<em>tempo</em>', 530, 350, 120, { cls: 'sf', until: U(5), dur: .2 });
+  CARD.forEach(([a, b], i) => { const d = document.createElement('div'); d.className = 'o card'; d.id = 'cd' + i;
+    d.innerHTML = `<div class="ic">${ICON[i]}</div><div><div class="t">${a}</div><div class="u">${b}</div></div><div class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11" fill="none" stroke="#0F1110" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+    $('cards').appendChild(d); });
+  ob(T.dom, 'pop'); ob(T.prev, 'pop'); ob(T.prom, 'pop');
+  // G · dicembre, le caselle
+  tx(B[2] + .04, 'Per <em>dicembre</em>', 80, 350, 150, { cls: 'sf', until: U(6) });
+  tx(T.apr - .1, 'apriamo…', 80, 540, 110, { cls: 'h', until: U(6) });
+  for (let i = 0; i < 15; i++) { const d = document.createElement('div'); d.className = 'o tile'; d.id = 'tl' + i; d.innerHTML = STAR('#3A403C'); $('tiles').appendChild(d); }
+  ob(B[2] + .1, 'pop'); ob(T.apr + .1, 'pop');
+  // H · 15
+  tx(C[7], '15', 80, 290, 470, { cls: 'sf lime', until: U(7), from: 'scale', dur: .28 });
+  tx(C[7] + .15, 'call gratuite', 80, 870, 110, { cls: 'h', until: U(7) });
+  tx(T.ana - .15, '<em>di analisi</em>', 80, 990, 140, { cls: 'sf', until: U(7) });
+  // I · la call
+  tx(B[3] + .04, 'Guardiamo', 80, 350, 130, { cls: 'h', until: U(8) });
+  tx(T.ins - .1, '<em>insieme</em> come lavori', 80, 490, 110, { cls: 'sf', until: U(8) });
+  ob(B[3] + .2, 'down');
+  // J · si automatizza
+  tx(C[9], 'Cosa si può', 80, 350, 110, { cls: 'h', until: U(9), dur: .2 });
+  tx(T.aut - .12, '<em>automatizzare</em>', 80, 470, 150, { cls: 'sf', until: U(9) });
+  tx(T.aut + .75, 'FATTO IN AUTOMATICO', 80, 900, 40, { cls: 'k', until: U(9) });
+  ob(C[9], 'pop'); [0, 1, 2].forEach(i => ob(T.aut + .1 + i * .12, 'pop'));
+  // K · un'ora
+  tx(C[10], "L'obiettivo", 80, 380, 170, { cls: 'sf', until: T.ora - .12, dur: .2 });
+  tx(T.ora - .12, "L'OBIETTIVO", 86, 330, 30, { cls: 'k', until: U(10) });
+  tx(T.ora - .12, "un'ora", 80, 370, 300, { cls: 'sf lime', until: U(10), from: 'scale', dur: .3 });
+  tx(T.lib - .08, 'libera al giorno', 80, 730, 100, { cls: 'h', until: U(10) });
+  tx(T.nel - .1, 'nel <em>2027</em>', 80, 860, 120, { cls: 'sf', until: U(10) });
+  tx(C[10] + .2, 'LA TUA GIORNATA', 86, 1030, 24, { cls: 'm', until: U(10) });
+  DAYW.forEach((w, i) => { const d = document.createElement('div'); d.className = 'bk'; d.id = 'bk' + i; $('day').appendChild(d); });
+  ob(C[10], 'pop'); ob(T.lib, 'pop');
+  // L · nessun impegno
+  tx(B[4] + .04, 'Nessun', 80, 350, 170, { cls: 'h', until: U(11) });
+  tx(T.imp - .1, '<em>impegno.</em>', 80, 540, 190, { cls: 'sf', until: U(11) });
+  ob(B[4] + .25, 'down');
+  // M · sai da dove partire
+  tx(C[12], 'ALLA FINE DELLA CALL', 86, 330, 30, { cls: 'k', until: U(12), dur: .2 });
+  tx(C[12] + .06, 'sai da dove', 80, 380, 120, { cls: 'h', until: U(12), dur: .2 });
+  tx(T.part - .15, '<em>partire.</em>', 80, 520, 190, { cls: 'sf', until: U(12) });
+  ob(C[12], 'pop'); ob(T.part, 'pop');
+  // neve leggera
+  for (let i = 0; i < 34; i++) { const s = document.createElement('i'); const z = 4 + rnd(i + 3) * 7; s.style.width = s.style.height = z + 'px'; s.style.opacity = .16 + rnd(i + 9) * .3; $('snow').appendChild(s); }
+  for (let i = 0; i < 15; i++) $('dots').appendChild(document.createElement('i'));
+  for (let i = 0; i < 12; i++) { const k = document.createElement('div'); k.className = 'tk'; k.style.transform = `rotate(${i * 30}deg)`; if (i % 3 === 0) { k.style.background = '#8A938E'; k.style.height = '40px'; } $('tks').appendChild(k); }
+  const pl = $('pl'); const L = pl.getTotalLength(); pl.style.strokeDasharray = L; pl.dataset.l = L;
+}
+function snow(t) { [...$('snow').children].forEach((s, i) => { const sp = 40 + rnd(i + 1) * 70, x = rnd(i + 5) * 1080 + Math.sin(t * (.6 + rnd(i) * .6) + i) * 30, y = ((rnd(i + 7) * 2100 + t * sp) % 2100) - 90;
+  s.style.transform = `translate(${x}px,${y}px)`; }); }
+function gift(t, k) {
+  const on = k <= 3 && t < T.tempo + 1.3; op('gift', on ? 1 : 0); if (!on) return;
+  let cx = 540, cy = 1080, s = 1, r = Math.sin(t * 3) * 3;
+  if (k === 0) { s = 1 + .03 * Math.sin(t * 5); cy = 1080 + (1 - e5(seg(t, 0, .5))) * 40; }
+  if (k === 1) { cx = 560; cy = 1060; s = 1.16; r = -7 + Math.sin(t * 3) * 3; }
+  if (k === 2) { const sh = Math.exp(-Math.max(0, t - T.inc + .1) * 4) * (t > T.inc - .1 ? 1 : 0); r += Math.sin(t * 45) * 7 * sh; }
+  if (k === 3) { cy = 1110 + (1 - e5(seg(t, B[1], B[1] + .4))) * 500; r = 0; const out = seg(t, T.tempo + .8, T.tempo + 1.3); cy += ei(out) * 700; }
+  place('gift', cx, cy, 420, 420, s, r);
+  const bp = seg(t, T.inc - .1, T.inc + .45); const bow = $('bow');
+  bow.setAttribute('transform', bp > 0 ? `translate(${e5(bp) * 260} ${-e5(bp) * 700 + bp * bp * 300}) rotate(${bp * 260} 210 100)` : ''); bow.style.opacity = k >= 3 ? 0 : 1;
+  const lp = seg(t, T.tempo - .15, T.tempo + .35); $('lid').setAttribute('transform', lp > 0 ? `translate(${-e5(lp) * 420} ${-e5(lp) * 760}) rotate(${-lp * 50} 210 150)` : '');
+}
+function clock(t, k) {
+  let on = false, cx = 540, cy = 940, s = 1, sec = 360, run = t * 40;
+  if (k === 3 && t >= T.tempo - .05) { on = true; const p = e5(seg(t, T.tempo - .05, T.tempo + .6)); cx = 540; cy = lerp(1130, 830, p); s = .66 + .06 * p; run = t * 60; }
+  if (k === 4) { on = true; cy = 940; s = 1 + .04 * seg(t, C[4], C[5]); sec = lerp(360, 70, eio(seg(t, C[4] + .2, C[5]))); run = (t - C[4]) * 900; }
+  if (k === 5) { on = true; cx = 915; cy = 418; s = .3; sec = lerp(70, 10, seg(t, C[5], C[6])); run = (t - C[4]) * 900; }
+  op('clk', on ? (k === 3 ? seg(t, T.tempo - .05, T.tempo + .1) : 1) : 0); op('rays', k === 3 && on ? seg(t, T.tempo, T.tempo + .4) : 0); if (!on) return;
+  place('clk', cx, cy, 520, 520, s, k === 5 ? Math.sin(t * 30) * 4 : 0); place('rays', cx, cy, 1000, 1000, .9 + .05 * Math.sin(t * 3), t * 18);
+  $('sec').style.background = `conic-gradient(rgba(197,255,77,.32) ${sec}deg, transparent 0)`;
+  $('mh').style.transform = `rotate(${run}deg)`; $('hh').style.transform = `rotate(${run / 12 + 40}deg)`;
+}
+function cards(t, k) {
+  [0, 1, 2].forEach(i => { const d = $('cd' + i); let on = false, x = 120, y = 0, r = 0, s = 1;
+    if (k === 5) { const a = [T.dom, T.prev, T.prom][i] - .08; on = t >= a; const p = e5(seg(t, a, a + .35)); y = 560 + i * 200; x = 120 + (1 - p) * 900; r = [-2, 1.5, -1][i] + (1 - p) * 12; s = 1 + .04 * pop(t, a, .4) * 0; }
+    if (k === 9) { const a = C[9] + i * .08; on = t >= a; const p = e5(seg(t, a, a + .3)); y = 660 + i * 200; x = 120 - (1 - p) * 1000;
+      const f = T.aut + .1 + i * .12, fp = seg(t, f + .2, f + .6); x += ei(fp) * 1300; y -= ei(fp) * 420; r = fp * 24;
+      d.querySelector('.ok').style.transform = `scale(${pop(t, f, .4)})`; d.className = 'o card' + (t >= f ? ' done' : ''); }
+    else d.querySelector('.ok').style.transform = 'scale(0)';
+    d.style.opacity = on ? 1 : 0; if (on) d.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`; });
+}
+function tiles(t, k) {
+  for (let i = 0; i < 15; i++) { const d = $('tl' + i); const on = k === 6 || k === 7; d.style.opacity = on ? 1 : 0; if (!on) continue;
+    const c = i % 5, rw = Math.floor(i / 5); const gx = 117 + c * 174, gy = 770 + rw * 174;
+    const rx = 81 + i * 62, ry = 1200; const m = e5(seg(t, C[7] + i * .015, C[7] + .4 + i * .015));
+    const x = lerp(gx, rx, m), y = lerp(gy, ry, m), s = lerp(1, 50 / 150, m);
+    const ap = pop(t, B[2] + .02 + i * .025, .4), opn = T.apr - .05 + i * .035;
+    const lit = t >= opn; d.className = 'o tile' + (lit ? ' on' : ''); d.innerHTML = STAR(lit ? '#0F1110' : '#3A403C');
+    const flip = lit && t < opn + .2 ? Math.cos(seg(t, opn, opn + .2) * Math.PI * 2) : 1;
+    d.style.transform = `translate(${x - 75 * (1 - s)}px,${y - 75 * (1 - s)}px) scale(${s * (k === 6 ? ap : 1)}) scaleX(${Math.abs(flip) < .05 ? .05 : flip})`;
+    if (k === 7) d.style.transformOrigin = '0 0', d.style.transform = `translate(${x}px,${y}px) scale(${s})`; else d.style.transformOrigin = '50% 50%'; }
+  const so = k === 7; op('star', so ? 1 : 0); if (so) place('star', 790, 560, 300, 300, pop(t, C[7] + .1, .5) * (1 + .05 * Math.sin(t * 4)), t * 25);
+}
+function call(t, k) {
+  const on = k === 8; op('call', on ? 1 : 0); if (!on) return; const p = e5(seg(t, B[3], B[3] + .45));
+  $('call').style.transform = `translateY(${(1 - p) * 1200}px) perspective(1800px) rotateX(${Math.sin(t * 1.1) * 3}deg)`;
+  const sp = Math.floor((t - B[3]) * 1.6) % 2; ['rg1', 'rg2'].forEach((id, i) => { const a = i === sp; $(id).style.opacity = a ? .5 + .5 * Math.sin(t * 12) : 0; $(id).style.transform = `scale(${1 + .06 * Math.sin(t * 12)})`; });
+}
+function day(t, k) {
+  const on = k === 10; op('day', on ? 1 : 0); if (!on) return; let x = 0;
+  DAYW.forEach((w, i) => { const d = $('bk' + i), W = w * 920 - 10 + (i === 3 ? 0 : 0); const a = C[10] + .15 + i * .05; const p = pop(t, a, .4);
+    d.style.left = x + 'px'; d.style.width = W + 'px'; x += w * 920 + 1.4;
+    const lit = i === 3 && t >= T.lib - .05; d.className = 'bk' + (lit ? ' on' : ''); d.textContent = lit ? 'LIBERA' : '';
+    d.style.transform = `scale(${p * (lit ? 1 + .12 * pop(t, T.lib - .05, .5) - .12 * seg(t, T.lib + .4, T.lib + .6) : 1)})`; d.style.opacity = p > 0 ? 1 : 0; });
+}
+function tagf(t, k) {
+  const on = k === 11; op('tag', on ? 1 : 0); if (!on) return; const p = seg(t, B[4], B[4] + 1.6);
+  const sw = Math.sin((t - B[4]) * 5) * 16 * Math.exp(-(t - B[4]) * 1.2) + Math.sin(t * 2) * 2;
+  $('tag').style.transform = `translateY(${(1 - e5(seg(t, B[4], B[4] + .45))) * -900}px) rotate(${sw}deg)`;
+}
+function pathf(t, k) {
+  const on = k === 12; op('path', on ? 1 : 0); if (!on) return; const L = +$('pl').dataset.l;
+  const p = eio(seg(t, C[12] + .2, T.part + .5)); $('pl').style.strokeDashoffset = L * (1 - p);
+  $('pr').setAttribute('r', 30 + 18 * ((t * 1.5) % 1)); $('pr').style.opacity = 1 - ((t * 1.5) % 1);
+  const ep = pop(t, T.part + .35, .5); $('pend').setAttribute('transform', `translate(800 90) scale(${ep}) rotate(${t * 40})`);
+  $('path').style.transform = `translateY(${(1 - e5(seg(t, C[12], C[12] + .4))) * 300}px)`;
+}
+function wipe(t) { let x = 2400; for (let k = 1; k <= 4; k++) { const p = seg(t, B[k] - .24, B[k] + .26); if (p > 0 && p < 1) x = lerp(1300, -2300, eio(p)); } $('wp').style.transform = `translateX(${x}px) rotate(8deg)`; }
+function fin(t) {
+  const d = $('fin'), t0 = B[5]; const on = t >= t0 - .25; d.style.opacity = on ? 1 : 0; if (!on) return;
+  d.style.clipPath = `circle(${e5(seg(t, t0 - .25, t0 + .25)) * 130}% at 50% 55%)`;
+  const lg = d.querySelector('.lg'); const lp = e5(seg(t, t0, t0 + .5)); lg.style.opacity = lp; lg.style.transform = `translateY(${(1 - lp) * 40}px)`;
+  [...d.querySelectorAll('.h2 i')].forEach((s, i) => { const a = t0 + .05 + i * .18; s.style.transform = `translateY(${(1 - e5(seg(t, a, a + .4))) * 120}%)`; });
+  const dm = d.querySelector('.dm'); const p = pop(t, T.scr - .2, .5); dm.style.opacity = p > 0 ? 1 : 0; dm.style.transform = `scale(${p})`;
+  const ch = dm.querySelector('.w span'); ch.style.transform = `scale(${1 + .07 * Math.max(0, Math.sin((t - T.reg) * 6)) * seg(t, T.reg, T.reg + .2)})`;
+  const ps = d.querySelector('.ps'); ps.style.opacity = seg(t, T.posti - .15, T.posti + .1); ps.style.transform = `translateY(${(1 - e5(seg(t, T.posti - .15, T.posti + .3))) * 30}px)`;
+  [...$('dots').children].forEach((x, i) => { x.style.transform = `scale(${pop(t, T.posti + .05 + i * .04, .35)})`; });
+  const sg = d.querySelector('.sig'); const sa = T.q15b; sg.style.opacity = seg(t, sa, sa + .3); sg.style.transform = `translateY(${(1 - e5(seg(t, sa, sa + .45))) * 30}px)`;
+}
+window.renderAt = function (t) { const k = sub(t), f = Math.round(t * 30);
+  const punch = 1 + .05 * (1 - e5(seg(t, C[k], C[k] + .3))) * (k > 0 ? 1 : 0);
+  $('st').style.transform = `scale(${punch * (1 + .022 * seg(t, C[k], C[k + 1] || END))}) translateY(${Math.sin(t * .7) * 6}px)`;
+  $('gridl').style.transform = `translate(${(t * 14) % 120}px,${(t * 22) % 120}px)`;
+  $('hdr').style.opacity = 1;
+  gift(t, k); clock(t, k); cards(t, k); tiles(t, k); call(t, k); day(t, k); tagf(t, k); pathf(t, k);
+  txRender(t); wipe(t); subs(t, B[5] - .25); fin(t); snow(t); grain(f); };
+Promise.all(['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"', '700 60px "Inter Tight"', '600 60px "Inter Tight"', '500 60px "Inter Tight"', '500 30px "JetBrains Mono"', '400 30px "JetBrains Mono"'].map(x => document.fonts.load(x))).then(() => {
+  build(); window.DURATION = END; });
+</script></body></html>

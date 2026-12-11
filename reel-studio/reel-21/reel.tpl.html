@@ -1,0 +1,233 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 21 · FOMO e JOMO</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@600;800&family=DM+Mono:wght@500&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--pk:#FF48B0;--bl:#0078BF;--pa:#F3EFE6;--ye:#FFE800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE6}
+#st{position:absolute;inset:0;transform-origin:50% 50%}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;z-index:10;mix-blend-mode:multiply}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1.02;padding:.06em .2em .12em .08em;margin-left:-.08em;font-family:'Rubik Mono One';color:var(--bl)}
+.kt>span{display:inline-block;text-shadow:.05em .035em 0 var(--pk)}
+.kt.p{color:var(--pk)}.kt.p>span{text-shadow:.05em .035em 0 var(--ye)}
+.kt.m{font-family:'DM Mono';font-weight:500;letter-spacing:.06em}.kt.m>span{text-shadow:none}
+.kt.tag>span{background:var(--ye);padding:0 .3em;text-shadow:none;color:var(--bl)}
+#hud{position:absolute;inset:0;z-index:20;font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.08em;color:var(--bl);mix-blend-mode:multiply}
+#hud .l{position:absolute;left:70px;top:240px}#hud .r{position:absolute;right:70px;top:240px}
+#hud .rule{position:absolute;left:70px;right:70px;top:290px;height:4px;background:repeating-linear-gradient(90deg,var(--pk) 0 14px,transparent 14px 22px)}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#0078BF;color:#fff;font-family:'Rubik';font-weight:800;font-size:62px;padding:10px 28px 16px;border-radius:14px;box-shadow:8px 6px 0 #FF48B0}
+#sub span{display:inline-block;margin:0 .16em;opacity:.4}#sub span.on{color:#FFE800}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div id="ov"></div></div>
+<div id="hud"><div class="l">FOMO · EP.21</div><div class="r" id="yr">FOMO</div><div class="rule"></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const g = $('cv').getContext('2d'), PK = '#FF48B0', BL = '#0078BF', YE = '#FFE800', PA = '#F3EFE6';
+const beat = 60 / BPM;
+// retino a punti per ogni inchiostro
+const HT = {}; function ht(c, s = 14, r = .38) { const k = c + s + r; if (HT[k]) return HT[k]; const p = document.createElement('canvas'); p.width = p.height = s; const q = p.getContext('2d'); q.fillStyle = c; q.beginPath(); q.arc(s / 2, s / 2, s * r, 0, 7); q.fill(); return HT[k] = g.createPattern(p, 'repeat'); }
+// scene visive: tagli rapidi sulle parole chiave (dentro i segmenti della voce)
+const V = [];
+function buildV() {
+  V.push([0, 'scroll'], [wt('paura') - .08, 'paura'], [wt('qualcosa') - .08, 'qualcosa'], [wt('quella') - .08, 'nome'],
+    [B[1], 'fomo'], [wt('fear') - .08, 'fear'], [wt('la', 0, 1) - .08, 'fuori'],
+    [B[2], '2004'], [wt('di', 0, 2) - .1, 'harvard'], [wt('rende') - .1, 'famosa'], [wt('sul') - .06, 'giornale'],
+    [B[3], '2013'], [wt('dizionari') - .12, 'dizionario'], [wt('merito') - .08, 'social'], [wt('vedi') - .08, 'vite'], [wt('ti', 0, 3) - .08, 'indietro'],
+    [B[4], 'natale'], [wt('scegli') - .08, 'scegli'], [wt('si', 0, 4) - .06, 'jomo'], [wt('gioia') - .14, 'gioia'], [B[5], 'cta']);
+}
+const vk = t => { let k = 0; for (let i = 0; i < V.length; i++) if (t >= V[i][0]) k = i; return k; };
+// fuori registro: ogni inchiostro si sposta sulla battuta, con un colpo più forte a ogni taglio
+let KICK = 1;
+const mis = (t, i) => { const b = Math.floor(t / beat); return [(rnd(b * 3 + i) - .5) * 8 * KICK, (rnd(b * 7 + i) - .5) * 6 * KICK]; };
+function ink(t, i, fn) { g.save(); g.globalCompositeOperation = 'multiply'; const [dx, dy] = mis(t, i); g.translate(dx, dy); fn(); g.restore(); }
+const F = (t, i, c, fn) => ink(t, i, () => { g.fillStyle = c; g.beginPath(); fn(); g.fill(); });
+const S = (t, i, c, w, fn) => ink(t, i, () => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); fn(); g.stroke(); });
+function rr(x, y, w, h, r) { g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+const C = (x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, Math.max(0, r), 0, 7); };
+function heart(x, y, s) { g.moveTo(x, y + s * .35); g.bezierCurveTo(x - s * .9, y - s * .3, x - s * .4, y - s * .95, x, y - s * .4); g.bezierCurveTo(x + s * .4, y - s * .95, x + s * .9, y - s * .3, x, y + s * .35); }
+function rays(t, cx, cy, R, n, c1, c2, sp) { for (let i = 0; i < n; i++) { const a0 = i / n * 6.283 + t * sp, a1 = a0 + 6.283 / n / 2;
+  F(t, i % 2, i % 2 ? ht(c2, 16, .44) : c1, () => { g.moveTo(cx, cy); g.arc(cx, cy, R, a0, a1); g.closePath(); }); } }
+function canvasText(s, x, y, size, col, font = 'Rubik Mono One', align = 'center') { g.save(); g.globalCompositeOperation = 'multiply'; g.font = `${size}px "${font}"`; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
+// telefono: cornice + contenuto ritagliato
+function phone(t, x, y, w, h, rot, content) { g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(rot); g.translate(-w / 2, -h / 2);
+  g.save(); g.beginPath(); rr(14, 14, w - 28, h - 28, 30); g.clip(); content(w, h); g.restore();
+  S(t, 1, BL, 12, () => rr(0, 0, w, h, 44)); F(t, 0, PK, () => rr(w / 2 - 50, 26, 100, 16, 8)); g.restore(); }
+// giornale (testata finta, nessun logo)
+function paper(t, cx, cy, s, rot) { g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(s, s);
+  F(t, 0, ht(PK, 14, .4), () => g.rect(-262, -302, 540, 640));
+  g.save(); g.globalCompositeOperation = 'source-over'; g.fillStyle = PA; g.fillRect(-280, -320, 540, 640); g.restore();
+  S(t, 1, BL, 6, () => g.rect(-280, -320, 540, 640)); F(t, 1, BL, () => g.rect(-250, -290, 480, 54));
+  g.save(); g.globalCompositeOperation = 'source-over'; g.fillStyle = PA; g.font = '500 30px "DM Mono"'; g.textAlign = 'center'; g.fillText('GIORNALE DELLA SCUOLA', -10, -252); g.restore();
+  canvasText('FOMO', -6, -100, 150, PK); canvasText('FOMO', -14, -106, 150, BL);
+  F(t, 0, ht(YE, 12, .45), () => g.rect(-250, -60, 220, 230)); F(t, 0, ht(PK, 12, .3), () => g.rect(-250, -60, 220, 230));
+  for (let i = 0; i < 9; i++) F(t, 1, BL, () => { g.rect(0, -56 + i * 26, 230 - (i % 3) * 30, 10); });
+  for (let i = 0; i < 4; i++) F(t, 1, BL, () => { g.rect(-250, 200 + i * 26, 480 - (i % 2) * 60, 10); });
+  g.restore(); }
+function bell(t, x, y, s, c) { F(t, 1, c, () => { g.moveTo(x - s * .5, y + s * .3); g.quadraticCurveTo(x - s * .45, y - s * .6, x, y - s * .6); g.quadraticCurveTo(x + s * .45, y - s * .6, x + s * .5, y + s * .3); g.closePath(); C(x, y + s * .42, s * .13); }); }
+function bubble(t, x, y, w, h, c) { F(t, 0, c, () => { rr(x, y, w, h, 24); g.moveTo(x + 30, y + h - 2); g.lineTo(x + 20, y + h + 30); g.lineTo(x + 70, y + h - 2); });
+  F(t, 1, BL, () => { g.rect(x + 28, y + 26, w * .55, 12); g.rect(x + 28, y + 54, w * .35, 12); }); }
+function tree(t, cx, base, s) { [[0, 1], [1, .78], [2, .56]].forEach(([i, k]) => { const yb = base - i * 150 * s, w = 330 * k * s, h = 230 * s;
+  F(t, 0, YE, () => { g.moveTo(cx - w, yb); g.lineTo(cx, yb - h); g.lineTo(cx + w, yb); g.closePath(); });
+  F(t, 1, ht(BL, 12, .5), () => { g.moveTo(cx - w, yb); g.lineTo(cx, yb - h); g.lineTo(cx + w, yb); g.closePath(); }); });
+  F(t, 0, PK, () => g.rect(cx - 30 * s, base, 60 * s, 70 * s)); }
+function star(t, x, y, r, c) { F(t, 0, c, () => { for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 - 1.57, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); }); }
+
+function draw(t) { const k = vk(t), lt = t - V[k][0], name = V[k][1]; KICK = 1 + 3 * (1 - seg(lt, 0, .22));
+  g.globalCompositeOperation = 'source-over'; g.fillStyle = PA; g.fillRect(0, 0, 1080, 1920);
+  if (name === 'scroll') { // il pollice scorre: il feed non finisce mai
+    F(t, 0, ht(YE, 18, .48), () => C(560, 980, 380));
+    const off = (t * 1400) % 250;
+    phone(t, 300, 640, 480, 680, -.05, (w, h) => { for (let j = -1; j < 5; j++) { const y = 70 + j * 250 - off, q = (j + Math.floor(t * 1400 / 250)) % 3;
+      F(t, 1, BL, () => C(60, y + 20, 26)); F(t, 1, BL, () => g.rect(100, y + 8, 180, 12));
+      F(t, 0, q === 0 ? ht(PK, 12, .42) : q === 1 ? ht(BL, 12, .38) : PK, () => rr(30, y + 54, w - 60, 150, 16)); } });
+    S(t, 0, PK, 14, () => { const y = 1120 - (t * 900) % 340; g.moveTo(880, y + 140); g.lineTo(880, y); g.moveTo(850, y + 30); g.lineTo(880, y); g.lineTo(910, y + 30); });
+  }
+  if (name === 'paura') { // allarme: cerchi che pulsano
+    F(t, 0, ht(YE, 18, .5), () => C(540, 980, 330));
+    for (let i = 0; i < 6; i++) { const r = (lt * 620 + i * 120) % 720; S(t, i % 2, i % 2 ? BL : PK, 12 - r / 90, () => C(540, 980, r)); }
+    const j = (rnd(Math.floor(t * 30)) - .5) * 14; F(t, 1, BL, () => C(540 + j, 980, 60));
+  }
+  if (name === 'qualcosa') { // un punto interrogativo gigante e notifiche che spuntano
+    canvasText('?', 552, 1290, 720, PK); g.save(); g.globalCompositeOperation = 'multiply'; g.font = '720px "Rubik Mono One"'; g.textAlign = 'center'; g.fillStyle = ht(BL, 18, .46); g.fillText('?', 540, 1280); g.restore();
+    [[90, 700], [700, 760], [120, 1010], [730, 1060], [380, 1180]].forEach(([x, y], i) => { const p = pop(t, V[k][0] + .1 + i * .16, .4); if (p <= 0) return;
+      g.save(); g.translate(x + 120, y + 50); g.scale(p, p); g.translate(-x - 120, -y - 50); bubble(t, x, y, 260, 100, i % 2 ? YE : PK); g.restore(); });
+  }
+  if (name === 'nome') { // un'etichetta ancora vuota
+    const p = e5(seg(lt, 0, .4)); g.save(); g.translate(540, 990); g.rotate(-.06 + Math.sin(t * 3) * .03); g.scale(p, p);
+    S(t, 1, BL, 6, () => { g.moveTo(-290, -10); g.lineTo(-360, -260); });
+    F(t, 0, ht(PK, 14, .4), () => rr(-340 + 14, -170 + 12, 680, 360, 40)); S(t, 1, BL, 12, () => { rr(-340, -170, 680, 360, 40); C(-280, -10, 22); });
+    for (let i = 0; i < 4; i++) F(t, 1, BL, () => g.rect(-200 + i * 120, 90, 90, 14));
+    const sw = e5(seg(lt, .3, 1.2)); F(t, 0, YE, () => g.rect(-220, -60, 460 * sw, 120)); g.restore();
+  }
+  if (name === 'fomo' || name === 'jomo') { rays(t, 540, 1000, 440, 18, name === 'fomo' ? YE : BL, name === 'fomo' ? PK : YE, .25); const pp = e5(seg(lt, 0, .3)); g.save(); g.globalCompositeOperation = 'source-over'; g.fillStyle = PA; g.beginPath(); rr(540 - 470 * pp, 850, 940 * pp, 280, 40); g.fill(); g.restore(); S(t, 1, BL, 10, () => rr(540 - 470 * pp, 850, 940 * pp, 280, 40)); }
+  if (name === 'fear') { // il gruppo e chi resta fuori
+    S(t, 1, BL, 10, () => rr(110, 1020, 560, 260, 40)); F(t, 0, ht(PK, 12, .4), () => rr(124, 1034, 560, 260, 40));
+    for (let i = 0; i < 5; i++) F(t, 0, PK, () => C(190 + i * 100, 1150 + Math.sin(t * 6 + i) * 10, 36));
+    const q = e5(seg(t, wt('out') - .15, wt('out') + .3)); F(t, 1, BL, () => C(lerp(600, 870, q), 1150 - Math.sin(q * 3.14) * 120, 40));
+  }
+  if (name === 'fuori') { // la festa oltre la porta, tu fuori
+    F(t, 0, YE, () => g.rect(560, 720, 360, 580));
+    for (let i = 0; i < 26; i++) F(t, i % 2, i % 2 ? BL : PK, () => C(590 + rnd(i) * 300, 740 + ((rnd(i + 9) * 540 + lt * 160 * (1 + rnd(i + 3))) % 540), 10));
+    S(t, 0, PK, 8, () => { g.moveTo(560, 760); g.quadraticCurveTo(740, 860, 920, 760); });
+    F(t, 1, ht(BL, 14, .45), () => { g.moveTo(560, 720); g.lineTo(470, 690); g.lineTo(470, 1330); g.lineTo(560, 1300); g.closePath(); });
+    S(t, 1, BL, 10, () => g.rect(560, 720, 360, 580));
+    const sx = 250 + Math.sin(t * 2) * 6; F(t, 1, BL, () => { C(sx, 1000, 54); rr(sx - 64, 1070, 128, 230, 50); });
+    F(t, 0, PK, () => rr(sx + 40, 1110, 50, 84, 10));
+  }
+  if (name === '2004') { // libri che cadono: uno studente
+    [[520, PK], [460, BL], [500, YE], [420, PK]].forEach(([w, c], i) => { const p = e5(seg(lt, .05 + i * .14, .35 + i * .14)); if (p <= 0) return;
+      const y = 1220 - i * 100 - (1 - p) * 500; F(t, i % 2, i % 2 ? c : ht(c, 12, .45), () => rr(540 - w / 2 + (i % 2 ? 20 : -20), y, w, 88, 10)); S(t, 1, BL, 5, () => rr(540 - w / 2 + (i % 2 ? 20 : -20), y, w, 88, 10)); });
+  }
+  if (name === 'harvard') { // un edificio universitario qualsiasi, disegnato a retino
+    F(t, 0, YE, () => C(780, 780, 130));
+    const p = e5(seg(lt, 0, .45)), up = (1 - p) * 300;
+    F(t, 0, ht(PK, 14, .45), () => { g.moveTo(220, 900 + up); g.lineTo(540, 740 + up); g.lineTo(860, 900 + up); g.closePath(); });
+    F(t, 1, BL, () => g.rect(220, 900 + up, 640, 44));
+    for (let i = 0; i < 6; i++) { const q = e5(seg(lt, .1 + i * .05, .4 + i * .05)); F(t, 1, ht(BL, 12, .44), () => g.rect(250 + i * 110, 944 + up + 250 * (1 - q), 60, 250 * q)); }
+    for (let i = 0; i < 3; i++) F(t, i % 2, i % 2 ? PK : BL, () => g.rect(200 - i * 20, 1194 + i * 34 + up, 680 + i * 40, 26));
+  }
+  if (name === 'famosa') { const p = e5(seg(lt, 0, .7)); paper(t, 540, 1010, .2 + .8 * p, (1 - p) * 9.4 - .05); }
+  if (name === 'giornale') { [-.12, .1, -.02].forEach((r, i) => { const p = e5(seg(lt, i * .35, i * .35 + .4)); if (p <= 0) return; paper(t, 540 + (1 - p) * 900 + (i - 1) * 40, 1000 + (i - 1) * 16, .9, r); }); }
+  if (name === '2013') { // il calendario sfoglia gli anni
+    S(t, 1, BL, 10, () => rr(290, 720, 500, 560, 30)); F(t, 1, BL, () => rr(290, 720, 500, 110, 30));
+    for (let i = 0; i < 4; i++) S(t, 0, PK, 12, () => { g.moveTo(370 + i * 113, 690); g.lineTo(370 + i * 113, 760); });
+    canvasText('2013', 548, 1120, 150, PK); canvasText('2013', 540, 1112, 150, BL);
+    for (let i = 0; i < 6; i++) { const a = V[k][0] + i * .12, q = seg(t, a, a + .5); if (q <= 0 || q >= 1) continue;
+      g.save(); g.translate(540 + q * (i % 2 ? 800 : -800), 1000 + q * 300); g.rotate(q * (i % 2 ? 2 : -2)); F(t, i % 2, i % 2 ? ht(PK, 12, .4) : ht(YE, 12, .5), () => g.rect(-240, -200, 480, 420)); g.restore(); }
+  }
+  if (name === 'dizionario') { // il dizionario si apre sulla voce
+    const p = e5(seg(lt, 0, .5));
+    F(t, 0, ht(PK, 14, .4), () => { g.moveTo(540, 800); g.lineTo(540 - 430 * p, 760); g.lineTo(540 - 430 * p, 1280); g.lineTo(540, 1320); g.lineTo(540 + 430 * p, 1280); g.lineTo(540 + 430 * p, 760); g.closePath(); });
+    S(t, 1, BL, 8, () => { g.moveTo(540, 780); g.lineTo(540 - 410 * p, 740); g.lineTo(540 - 410 * p, 1260); g.lineTo(540, 1300); g.lineTo(540 + 410 * p, 1260); g.lineTo(540 + 410 * p, 740); g.lineTo(540, 780); g.lineTo(540, 1300); });
+    if (p > .9) { for (let i = 0; i < 12; i++) F(t, 1, BL, () => g.rect(190, 820 + i * 34, 300 - (i % 4) * 40, 10));
+      const h = e5(seg(lt, .45, .8)); F(t, 0, YE, () => g.rect(580, 880, 340 * h, 110));
+      canvasText('FOMO', 600, 960, 68, BL, 'Rubik Mono One', 'left'); canvasText('n.', 860, 958, 36, PK, 'DM Mono', 'left');
+      canvasText('fear of', 590, 1050, 30, BL, 'DM Mono', 'left'); canvasText('missing out', 590, 1090, 30, BL, 'DM Mono', 'left');
+      for (let i = 0; i < 4; i++) F(t, 1, BL, () => g.rect(590, 1130 + i * 34, 300 - (i % 2) * 70, 10)); }
+  }
+  if (name === 'social') { // cuori, fumetti e campanelle: le icone dei social, generiche
+    for (let i = 0; i < 12; i++) { const x = 200 + (i % 4) * 226, y = 760 + Math.floor(i / 4) * 190, p = pop(t, V[k][0] + .05 + i * .07, .4); if (p <= 0) continue;
+      g.save(); g.translate(x, y + Math.sin(t * 5 + i) * 8); g.scale(p, p); const ty = i % 3;
+      if (ty === 0) F(t, 0, PK, () => heart(0, 0, 80)); else if (ty === 1) bubble(t, -70, -50, 140, 84, YE); else { bell(t, 0, 0, 110, BL); F(t, 0, PK, () => C(36, -50, 18)); }
+      g.restore(); }
+  }
+  if (name === 'vite') { // le vite degli altri scorrono, sempre perfette
+    for (let i = 0; i < 4; i++) { const x = 260 - lt * 640 + i * 360; if (x < -360 || x > 1100) continue;
+      phone(t, x, 720, 300, 540, (i % 2 ? .05 : -.05), (w, h) => {
+        if (i === 0) { F(t, 0, YE, () => C(150, 200, 70)); F(t, 1, ht(BL, 12, .45), () => g.rect(0, 280, w, h)); }
+        if (i === 1) { F(t, 1, ht(BL, 12, .45), () => { g.moveTo(-20, 470); g.lineTo(120, 200); g.lineTo(320, 470); g.closePath(); }); F(t, 0, PK, () => { g.moveTo(120, 200); g.lineTo(120, 120); g.lineTo(180, 140); g.lineTo(120, 160); }); }
+        if (i === 2) { F(t, 0, ht(PK, 12, .45), () => rr(50, 260, 200, 150, 16)); for (let c = 0; c < 3; c++) { F(t, 1, BL, () => g.rect(95 + c * 50, 200, 12, 60)); F(t, 0, YE, () => C(101 + c * 50, 188, 12)); } }
+        if (i === 3) for (let c = 0; c < 22; c++) F(t, c % 2, c % 2 ? BL : PK, () => C(30 + rnd(c + 50) * 240, 60 + rnd(c + 70) * 400, 12));
+        const hp = pop(t, V[k][0] + .3 + i * .3, .4); if (hp > 0) { g.save(); g.translate(230, 440); g.scale(hp, hp); F(t, 0, PK, () => heart(0, 0, 60)); g.restore(); } }); }
+  }
+  if (name === 'indietro') { // la gara: gli altri davanti, tu indietro
+    S(t, 1, BL, 6, () => { for (let i = 0; i < 4; i++) { g.moveTo(90, 820 + i * 130); g.lineTo(990, 820 + i * 130); } });
+    ink(t, 0, () => { g.strokeStyle = PK; g.lineWidth = 10; g.setLineDash([22, 16]); g.beginPath(); g.moveTo(940, 760); g.lineTo(940, 1290); g.stroke(); });
+    [0, 1, 3].forEach((l, i) => { const x = 160 + e5(seg(lt, 0, .9)) * (620 + i * 50); F(t, 0, PK, () => C(x, 755 + l * 130, 40)); });
+    const xb = 300 - e5(seg(lt, .2, 1)) * 120; F(t, 1, BL, () => C(xb, 1015, 44)); canvasText('TU', xb, 1105, 40, BL, 'DM Mono');
+  }
+  if (name === 'natale') { // albero: giallo + blu sovrapposti = verde da stampa
+    for (let i = 0; i < 40; i++) F(t, 1, BL, () => C(80 + rnd(i) * 920, 640 + ((rnd(i + 4) * 700 + lt * (80 + rnd(i + 8) * 90)) % 700), 6 + rnd(i + 2) * 6));
+    const p = e5(seg(lt, 0, .5)); g.save(); g.translate(540, 1300); g.scale(p, p); g.translate(-540, -1300);
+    tree(t, 540, 1230, 1); star(t, 540, 690, 56, PK); star(t, 545, 694, 40, YE);
+    [[430, 1150], [650, 1130], [520, 990], [610, 860], [470, 900]].forEach(([x, y], i) => F(t, i % 2, i % 2 ? PK : YE, () => C(x, y, 22))); g.restore();
+  }
+  if (name === 'scegli') { // le notifiche si spengono
+    const tp = wt('perderti', 1), q = e5(seg(t, tp - .15, tp + .2));
+    bell(t, 540, 780, 150, BL); if (q > 0) S(t, 0, PK, 14, () => { g.moveTo(450, 690); g.lineTo(450 + 180 * q, 690 + 190 * q); }); if (q < 1) { g.save(); g.globalAlpha = 1 - q; F(t, 0, PK, () => C(590, 720, 26)); g.restore(); }
+    F(t, 0, q < .5 ? PK : ht(BL, 12, .3), () => rr(240, 960, 600, 240, 120)); S(t, 1, BL, 12, () => rr(240, 960, 600, 240, 120));
+    F(t, 1, BL, () => C(lerp(720, 360, q), 1080, 92));
+  }
+  if (name === 'gioia') { // tazza calda, telefono girato, lucine
+    S(t, 1, BL, 5, () => { g.moveTo(80, 680); g.quadraticCurveTo(540, 820, 1000, 680); });
+    for (let i = 0; i < 9; i++) { const x = 120 + i * 105, y = 680 + Math.sin(i / 8 * 3.14) * 70 + 22; const on = (Math.floor(t * 4) + i) % 3 !== 0; F(t, i % 2, on ? (i % 2 ? PK : YE) : ht(PK, 10, .3), () => C(x, y, 20)); }
+    F(t, 0, ht(PK, 12, .46), () => rr(190, 950, 260, 280, 30)); S(t, 1, BL, 10, () => { rr(190, 950, 260, 280, 30); g.moveTo(450, 1010); g.arc(470, 1090, 70, -1.4, 1.4); });
+    for (let s = 0; s < 3; s++) S(t, 1, BL, 8, () => { for (let y = 0; y < 150; y += 10) { const x = 250 + s * 70 + Math.sin(y / 22 + t * 4 + s) * 16; y ? g.lineTo(x, 920 - y) : g.moveTo(x, 920 - y); } });
+    F(t, 1, BL, () => rr(560, 1160, 360, 70, 22)); canvasText('z z', 760, 1120 - (t * 30) % 40, 50, PK, 'DM Mono');
+    tree(t, 800, 1060, .45); star(t, 800, 850, 26, PK);
+  }
+  // tendine d'inchiostro sui cambi di segmento
+  if (t < B[5]) for (let j = 1; j < 5; j++) { const d = t - B[j]; if (d >= 0 && d < .26) ink(t, j % 2, () => { g.fillStyle = j % 2 ? PK : BL; const w = 1080 * (1 - e5(d / .26)); j % 2 ? g.fillRect(1080 - w, 0, w, 1920) : g.fillRect(0, 0, w, 1920); }); }
+}
+// testo per scena: entra al taglio (o a una parola) ed esce al taglio successivo
+const S0 = n => V[V.findIndex(v => v[1] === n)][0], S1 = n => V[V.findIndex(v => v[1] === n) + 1][0];
+const T = (n, html, x, y, size, o = {}) => tx(o.at != null ? o.at : S0(n), html, x, y, size, Object.assign({ until: S1(n) }, o));
+function buildText() {
+  T('scroll', 'STAI', 70, 330, 130, { at: -1 }); T('scroll', 'SCROLLANDO?', 70, 470, 120, { at: -1, cls: 'p' });
+  T('paura', 'PAURA', 70, 340, 200, { cls: 'p', from: 'scale' }); T('paura', 'di perderti', 70, 560, 64, { cls: 'm', at: wt('perderti') - .1 });
+  T('qualcosa', 'QUALCOSA?', 70, 380, 120);
+  T('nome', 'HA UN', 70, 330, 110); T('nome', 'NOME', 70, 470, 170, { cls: 'p', at: wt('nome') - .15, from: 'scale' });
+  ['F', 'O', 'M', 'O'].forEach((c, i) => T('fomo', c, 95 + i * 228, 880, 205, { at: B[1] + i * .07, from: 'scale', dur: .25, fit: false }));
+  T('fomo', 'fear of missing out', 70, 400, 56, { cls: 'm', at: wt('fear') - .1 });
+  [['fear', 'FEAR', ''], ['of', 'OF', 'p'], ['missing', 'MISSING', ''], ['out', 'OUT', 'p']].forEach(([w, s, c], i) => T('fear', s, 70, 330 + i * 165, 150, { cls: c, at: Math.max(S0('fear'), wt(w) - .1) }));
+  T('fuori', 'la paura di', 70, 330, 54, { cls: 'm' }); T('fuori', 'RESTARE', 70, 410, 120, { at: wt('restare') - .12 }); T('fuori', 'FUORI', 70, 550, 150, { cls: 'p', at: wt('fuori') - .12, from: 'scale' });
+  T('2004', '2004', 70, 340, 300); T('2004', 'uno studente', 70, 700, 60, { cls: 'm', at: wt('studente') - .15 });
+  T('harvard', 'HARVARD', 70, 330, 140); T('harvard', 'Patrick McGinnis', 70, 500, 72, { cls: 'm tag', at: wt('patrick') - .1, from: 'left' });
+  T('famosa', 'LA RENDE', 70, 330, 110); T('famosa', 'FAMOSA', 70, 460, 140, { cls: 'p', at: wt('famosa') - .12, from: 'scale' });
+  T('giornale', 'SUL GIORNALE', 70, 330, 100); T('giornale', 'della scuola', 70, 470, 64, { cls: 'm', at: wt('scuola') - .2 });
+  T('2013', '2013', 70, 340, 300, { cls: 'p' }); T('2013', 'entra nei', 70, 620, 60, { cls: 'm', at: wt('entra') - .1 });
+  T('dizionario', 'DIZIONARI', 70, 330, 120); T('dizionario', 'OXFORD', 70, 480, 120, { cls: 'p', at: wt('oxford') - .12 });
+  T('social', 'MERITO', 70, 330, 130); T('social', 'DEI SOCIAL', 70, 490, 120, { cls: 'p', at: wt('social') - .12 });
+  T('vite', 'LA VITA', 70, 330, 130); T('vite', 'DEGLI ALTRI', 70, 490, 120, { cls: 'p', at: wt('degli') - .1 });
+  T('indietro', 'TI SENTI', 70, 330, 120); T('indietro', 'INDIETRO', 70, 480, 150, { cls: 'p', at: wt('indietro') - .12, from: 'scale' });
+  T('natale', 'IL RIMEDIO', 70, 330, 110); T('natale', 'A NATALE?', 70, 470, 120, { cls: 'p', at: wt('natale') - .12 });
+  T('scegli', 'SCEGLI TU', 70, 330, 130); T('scegli', 'cosa perderti', 70, 500, 64, { cls: 'm', at: wt('cosa') - .1 });
+  ['J', 'O', 'M', 'O'].forEach((c, i) => T('jomo', c, 95 + i * 228, 880, 205, { cls: 'p', at: wt('jomo') - .12 + i * .07, from: 'scale', dur: .25, fit: false }));
+  T('jomo', 'si chiama', 70, 400, 64, { cls: 'm' });
+  T('gioia', 'LA GIOIA', 70, 330, 140, { cls: 'p', from: 'scale' }); T('gioia', 'di perdersi qualcosa', 70, 500, 56, { cls: 'm', at: wt('perdersi') - .1 });
+}
+// eventi per gli effetti sonori: un colpo a ogni taglio interno
+const OB = [];
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30), v = vk(t), nm = V[v][1]; draw(t);
+  const lt = t - V[v][0]; $('st').style.transform = v > 0 && t < B[5] ? `scale(${1 + .06 * (1 - e5(seg(lt, 0, .3)))}) rotate(${(1 - e5(seg(lt, 0, .3))) * (v % 2 ? 1.2 : -1.2)}deg)` : 'none';
+  $('yr').textContent = k === 2 ? '2004' : k === 3 ? '2013' : k === 4 ? (nm === 'natale' ? 'NATALE' : 'JOMO') : 'FOMO'; $('hud').style.opacity = k < 5 ? 1 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['100px "Rubik Mono One"', '800 60px "Rubik"', '600 46px "Rubik"', '500 30px "DM Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  buildV(); V.forEach(([a], i) => { if (i > 0 && a < B[5] && !B.some(b => Math.abs(b - a) < .05)) OB.push({ a, from: 'left' }); });
+  buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

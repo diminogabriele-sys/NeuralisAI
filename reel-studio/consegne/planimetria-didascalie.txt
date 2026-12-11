@@ -1,0 +1,59 @@
+REEL PLANIMETRIA · DESCRIZIONI PER INSTAGRAM
+============================================
+
+------------------------------------------------------------
+REEL 1 · IMPIANTO ELETTRICO  (file: Reel 1 - Impianto elettrico.mp4)
+------------------------------------------------------------
+
+Dalla pianta al quadro, senza cambiare programma ⚡
+
+Disegni la pianta, posizioni punti luce e prese, e l'app calcola da sola:
+✅ sezioni dei cavi
+✅ caduta di tensione
+✅ corrente di cortocircuito
+✅ selettività del quadro
+✅ schema unifilare e relazione tecnica
+
+Calcoli basati sulla CEI 64-8, tutto nel browser.
+
+👇 Vuoi la tua versione? Scrivi PROGETTO nei commenti oppure scrivimi in privato.
+
+#impiantielettrici #elettricista #progettazioneelettrica #cei648 #ingegneria #impiantistica #quadrielettrici #progettista #software #edilizia
+
+
+------------------------------------------------------------
+REEL 2 · RETE E CLI  (file: Reel 2 - Rete e CLI.mp4)
+------------------------------------------------------------
+
+Configurare uno switch senza toccare lo switch 🖥️
+
+In Planimetria ogni apparato ha la sua riga di comando: switch, firewall e PC.
+Scrivi "interface range gi1/0/1-4", poi "switchport access vlan 20", e le porte cambiano davvero nel progetto.
+
+Rete dati, rack, Wi-Fi, telecamere, VLAN e firewall in un'unica pianta. Alla fine scarichi le configurazioni pronte per Cisco, Aruba, FortiGate e MikroTik.
+
+👇 Scrivi PROGETTO nei commenti o contattami in privato per avere la tua versione.
+
+#networking #ciscoccna #packettracer #networkengineer #sistemista #retiinformatiche #cablaggiostrutturato #vlan #it #cybersecurity
+
+
+------------------------------------------------------------
+REEL 3 · SUBNETTING  (file: Reel 3 - Subnetting.mp4)
+------------------------------------------------------------
+
+Quanti host ci sono in una /27? 🤔
+
+Risposta: 30 (2⁵ − 2).
+
+Il subnetting lo fa l'app: rete, broadcast, maschera e gateway in un attimo, più il VLSM automatico per dividere gli indirizzi tra le VLAN.
+Controlla anche il tuo piano IP e ti avvisa se trova:
+🔴 VLAN che si sovrappongono
+🔴 gateway dentro il DHCP
+🔴 reti VPN in conflitto con quelle di casa
+🔴 DHCP troppo piccoli
+
+Salva il reel per il prossimo esame CCNA 📌
+
+👇 Vuoi provarla? Scrivi PROGETTO nei commenti o scrivimi in privato.
+
+#subnetting #ccna #networking #ipaddressing #reti #informatica #networkengineer #studiareinformatica #cisco #itstudent

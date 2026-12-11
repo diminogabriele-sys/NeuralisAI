@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.606
+  ],
+  [
+   2,
+   9.821
+  ],
+  [
+   3,
+   16.904
+  ],
+  [
+   4,
+   24.607
+  ],
+  [
+   5,
+   31.335
+  ],
+  [
+   6,
+   39.132
+  ]
+ ],
+ "duration": 39.132,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 5.36,
+   "text": "Stai scrollando per paura di perderti qualcosa? Quella paura ha un nome."
+  },
+  {
+   "t": 5.656,
+   "file": "vo\\clip_01.wav",
+   "dur": 3.96,
+   "text": "FOMO: fear of missing out. La paura di restare fuori."
+  },
+  {
+   "t": 9.871,
+   "file": "vo\\clip_02.wav",
+   "dur": 6.83,
+   "text": "Nel 2004 uno studente di Harvard, Patrick McGinnis, la rende famosa con un articolo sul giornale della scuola."
+  },
+  {
+   "t": 16.954,
+   "file": "vo\\clip_03.wav",
+   "dur": 7.45,
+   "text": "Nel 2013 entra nei dizionari Oxford. Merito dei social: vedi la vita degli altri, e ti senti indietro."
+  },
+  {
+   "t": 24.657,
+   "file": "vo\\clip_04.wav",
+   "dur": 6.48,
+   "text": "Il rimedio, a Natale? Scegli tu cosa perderti. Si chiama JOMO: la gioia di perdersi qualcosa."
+  },
+  {
+   "t": 31.385,
+   "file": "vo\\clip_05.wav",
+   "dur": 7.55,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  5.61,
+  9.82,
+  16.9,
+  24.61,
+  31.34
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.37
+  ],
+  [
+   2,
+   12.159
+  ],
+  [
+   3,
+   17.954
+  ],
+  [
+   4,
+   23.637
+  ],
+  [
+   5,
+   30.944
+  ],
+  [
+   6,
+   38.278
+  ]
+ ],
+ "duration": 38.278,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 5.12,
+   "text": "Trenta secondi di ballo assurdo. E una canzone vola al numero uno in America."
+  },
+  {
+   "t": 5.42,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.54,
+   "text": "Febbraio 2013. Uno balla da solo, mascherato. Stacco. E impazziscono tutti."
+  },
+  {
+   "t": 12.209,
+   "file": "vo\\clip_02.wav",
+   "dur": 5.54,
+   "text": "In pochi giorni ne escono migliaia di versioni: in ufficio, in palestra, a scuola."
+  },
+  {
+   "t": 18.004,
+   "file": "vo\\clip_03.wav",
+   "dur": 5.43,
+   "text": "Proprio quel mese, Billboard inizia a contare anche le visualizzazioni di YouTube."
+  },
+  {
+   "t": 23.687,
+   "file": "vo\\clip_04.wav",
+   "dur": 7.06,
+   "text": "Cos\u00ec l'Harlem Shake di Baauer debutta al primo posto. Un format facile da copiare si diffonde da solo."
+  },
+  {
+   "t": 30.994,
+   "file": "vo\\clip_05.wav",
+   "dur": 7.08,
+   "text": "Vuoi portare l'intelligenza artificiale nella tua attivit\u00e0? Siti web e automazioni su misura: link in bio."
+  }
+ ],
+ "cues": [
+  5.37,
+  12.16,
+  17.95,
+  23.64,
+  30.94
+ ]
+}

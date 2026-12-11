@@ -1,0 +1,219 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 22 · Harlem Shake</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@500;600;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2F1EC}
+#bg{position:absolute;inset:0;background:#F2F1EC}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.06) 2px,transparent 2px);background-size:90px 90px}
+#stage{position:absolute;inset:0;transform-origin:50% 45%}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:.98;padding:.04em .14em .12em .08em;margin-left:-.08em;color:var(--fg)}
+.kt>span{display:inline-block}
+.G{font-family:'Bricolage Grotesque';font-weight:700;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.M{font-family:'IBM Plex Mono';font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+#crowd{position:absolute;left:0;top:0;z-index:8;color:var(--fg)}
+#crowd line,#crowd polyline{stroke:currentColor;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#crowd circle{fill:currentColor}
+#crowd .mk{fill:currentColor}#crowd .ey{fill:var(--bgc)}
+#tw{position:absolute;left:0;right:0;top:600px;height:680px;overflow:hidden;z-index:7;opacity:0}
+#tiles{position:absolute;left:70px;top:0;width:940px;height:700px;transform-origin:0 0}
+#tiles .t{position:absolute;width:108px;height:92px;border:4px solid var(--fg);border-radius:6px;color:var(--fg)}
+#tiles .t svg{position:absolute;left:50%;top:50%;width:70px;height:80px;margin:-40px 0 0 -35px}
+#tiles .t b{position:absolute;left:6px;bottom:4px;width:22px;height:5px;background:var(--fg)}
+#slot{position:absolute;left:70px;right:70px;top:560px;height:230px;overflow:hidden;z-index:9;opacity:0;border-top:4px solid var(--fg);border-bottom:4px solid var(--fg)}
+#slot .col{position:absolute;left:0;top:0;width:100%}
+#slot .col div{height:230px;line-height:230px;font-family:'Bricolage Grotesque';font-weight:800;font-size:176px;letter-spacing:-.05em;color:var(--fg);white-space:nowrap}
+#led{position:absolute;left:70px;right:70px;top:560px;z-index:9;opacity:0;border:5px solid var(--fg);padding:26px 34px 30px;background:var(--bgc)}
+#led small{display:block;font-family:'IBM Plex Mono';font-weight:600;font-size:30px;letter-spacing:.12em;color:var(--fg);opacity:.6;margin-bottom:18px}
+#led .r{font-family:'IBM Plex Mono';font-weight:700;font-size:58px;letter-spacing:.04em;color:var(--fg);height:84px;line-height:84px;white-space:nowrap}
+#led .r i{display:inline-block;width:38px;height:38px;border:5px solid var(--fg);margin-right:26px;vertical-align:-3px}
+#led .r i.on{background:var(--fg)}
+#led .yt{margin-top:14px;font-family:'Bricolage Grotesque';font-weight:800;font-size:104px;letter-spacing:-.04em;background:var(--fg);color:var(--bgc);padding:4px 26px 14px;white-space:nowrap;transform-origin:0 50%}
+#chart{position:absolute;left:70px;right:70px;top:560px;height:470px;z-index:9;opacity:0}
+#chart small{position:absolute;left:0;top:0;font-family:'IBM Plex Mono';font-weight:600;font-size:30px;letter-spacing:.12em;color:var(--fg);opacity:.6}
+#chart .win{position:absolute;left:0;right:0;top:50px;height:420px;overflow:hidden;border-top:4px solid var(--fg)}
+#chart .rk{position:absolute;left:0;width:110px;height:140px;line-height:140px;font-family:'IBM Plex Mono';font-weight:700;font-size:80px;color:var(--fg);border-bottom:3px solid var(--fg)}
+#chart .row{position:absolute;left:130px;right:0;height:140px;border-bottom:3px solid var(--fg);display:flex;align-items:center;padding:0 24px}
+#chart .row u{display:block;height:30px;background:var(--fg);opacity:.28}
+#chart .song{background:var(--bgc);font-family:'IBM Plex Mono';font-weight:700;font-size:46px;letter-spacing:.02em;color:var(--fg);white-space:nowrap;flex-direction:column;align-items:flex-start;justify-content:center}
+#chart .song em{font-style:normal;font-size:26px;letter-spacing:.12em;opacity:.65}
+#cal{position:absolute;left:70px;width:940px;top:1000px;z-index:9;opacity:0;font-family:'IBM Plex Mono';color:var(--fg)}
+#cal .h{display:grid;grid-template-columns:repeat(7,1fr);font-size:24px;font-weight:600;letter-spacing:.1em;opacity:.6;border-bottom:3px solid var(--fg);padding-bottom:8px;margin-bottom:6px}
+#cal .d{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+#cal .d span{height:50px;line-height:50px;font-size:34px;font-weight:700}
+#tl{position:absolute;left:70px;right:70px;top:1150px;z-index:9;font-family:'IBM Plex Mono';font-weight:600;font-size:34px;color:var(--fg)}
+#tl .bar{position:relative;height:26px;border:4px solid var(--fg);margin-top:14px}#tl .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--fg)}
+#tl .lb{display:flex;justify-content:space-between}
+#rise{position:absolute;left:0;top:0;z-index:8;opacity:0}
+#hud{position:absolute;inset:0;z-index:20;font-family:'IBM Plex Mono';font-weight:500;font-size:28px;letter-spacing:.06em;color:var(--fg)}
+#hud .l{position:absolute;left:70px;top:248px}#hud .r{position:absolute;right:70px;top:248px}
+#hud .rule{position:absolute;left:70px;right:70px;top:298px;height:2px;background:currentColor}
+#sub{position:absolute;left:0;right:0;top:1350px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:var(--sbg);color:var(--sfg);font-family:'Bricolage Grotesque';font-weight:700;font-size:62px;letter-spacing:-.02em;padding:10px 26px 16px;border-radius:8px}
+#sub span{display:inline-block;margin:0 .16em;opacity:.35}#sub span.on{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="stage">
+<div id="ov"></div>
+<svg id="crowd" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="cal"><div class="h"><span>LUN</span><span>MAR</span><span>MER</span><span>GIO</span><span>VEN</span><span>SAB</span><span>DOM</span></div><div class="d"></div></div>
+<div id="tl"><div class="lb"><span>00:00</span><span>00:30</span></div><div class="bar"><i></i></div></div>
+<svg id="rise" width="1080" height="1920" viewBox="0 0 1080 1920"><polyline id="rl" points="90,1290 240,1230 330,1255 470,1150 560,1180 700,1060 790,1090 990,940" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/><circle id="rd" r="22" fill="var(--fg)"/></svg>
+<div id="tw"><div id="tiles"></div></div>
+<div id="slot"><div class="col"><div>UFFICIO</div><div>PALESTRA</div><div>SCUOLA</div></div></div>
+<div id="led"><small>LA CLASSIFICA CONTA</small><div class="r"><i></i>VENDITE</div><div class="r"><i></i>RADIO</div><div class="r"><i></i>STREAMING</div><div class="yt">+ YouTube</div></div>
+<div id="chart"><small>CLASSIFICA USA · FEBBRAIO 2013</small><div class="win">
+  <div class="rk" style="top:0">1</div><div class="rk" style="top:140px">2</div><div class="rk" style="top:280px">3</div>
+  <div class="row" id="r1"><u style="width:62%"></u></div><div class="row" id="r2"><u style="width:48%"></u></div><div class="row" id="r3"><u style="width:55%"></u></div>
+  <div class="row song" id="rs">HARLEM SHAKE<em>BAAUER · NUOVO INGRESSO</em></div></div></div>
+</div>
+<div id="hud"><div class="l">HARLEM SHAKE</div><div class="r" id="sec">01 · IL BALLO</div><div class="rule"></div></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const PAPER = { fg: '#0B0B0C', bg: '#F2F1EC' }, INK = { fg: '#F2F1EC', bg: '#0B0B0C' };
+function theme(c) { const r = document.documentElement.style; r.setProperty('--fg', c.fg); r.setProperty('--bgc', c.bg); r.setProperty('--sbg', c.fg); r.setProperty('--sfg', c.bg); $('bg').style.background = c.bg; $('grid').style.opacity = c === PAPER ? 1 : .12; }
+const SVGNS = 'http://www.w3.org/2000/svg';
+const mk = (tag, at, par) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
+// ---------- folla di omini stilizzati (pittogrammi, nessuna persona reale) ----------
+const FIG = [], MASKED = 6;
+// folla su tre file (dietro piccoli, davanti grandi)
+const LAY = [[150, 905, .6], [345, 905, .6], [540, 905, .6], [735, 905, .6], [930, 905, .6], [230, 1090, .75], [455, 1090, .75], [680, 1090, .75], [905, 1090, .75], [200, 1290, .9], [540, 1290, .9], [880, 1290, .9]];
+function buildCrowd() { const sv = $('crowd');
+  for (let i = 0; i < 16; i++) { const g = mk('g', {}, sv); const f = { g, i };
+    f.la = mk('polyline', {}, g); f.ra = mk('polyline', {}, g); f.ll = mk('polyline', {}, g); f.rl = mk('polyline', {}, g);
+    f.to = mk('line', { x1: 0, y1: -160, x2: 0, y2: -82 }, g);
+    if (i === MASKED) { f.hd = mk('g', {}, g); mk('rect', { class: 'mk', x: -30, y: -226, width: 60, height: 62, rx: 8 }, f.hd); mk('rect', { class: 'ey', x: -20, y: -206, width: 15, height: 8 }, f.hd); mk('rect', { class: 'ey', x: 5, y: -206, width: 15, height: 8 }, f.hd); }
+    else f.hd = mk('circle', { cx: 0, cy: -190, r: 24 }, g);
+    FIG.push(f); } }
+const P = (pts) => pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+function limb(x0, y0, a, b, l1, l2, side) { const x1 = x0 + side * l1 * Math.sin(a), y1 = y0 + l1 * Math.cos(a); const x2 = x1 + side * l2 * Math.sin(a + b), y2 = y1 + l2 * Math.cos(a + b); return P([[x0, y0], [x1, y1], [x2, y2]]); }
+// mode 0 = fermo, 1 = balla da solo, 2 = scatenato
+function pose(f, x, y, s, mode, t) { const i = f.i, q = Math.floor(t * 15) / 15, ph = i * 2.3 + rnd(i) * 6;
+  let aL, aR, bL, bR, lL, lR, kL, kR, rot = 0, by = 0, jx = 0;
+  if (mode === 0) { const br = Math.sin(t * 2 + ph) * .04; aL = .12 + br; aR = .12 - br; bL = bR = .1; lL = lR = .1; kL = kR = 0; }
+  else if (mode === 1) { const w = Math.sin(q * 11); aL = .5 + .35 * w; aR = .5 - .35 * w; bL = -.6 + .3 * w; bR = -.6 - .3 * w; lL = .22 + .12 * w; lR = .22 - .12 * w; kL = kR = -.3; rot = 7 * w; by = -10 * Math.abs(w); }
+  else { const w1 = Math.sin(q * 13 + ph), w2 = Math.sin(q * 17 + ph * 1.7), w3 = Math.sin(q * 9 + ph * .6);
+    aL = 1.7 + 1.2 * w1; aR = 1.5 + 1.3 * w2; bL = .9 * w2; bR = -.9 * w3; lL = .35 + .35 * w3; lR = .25 - .35 * w1; kL = -.5 * Math.abs(w2); kR = -.6 * Math.abs(w1);
+    rot = 16 * w3 + (rnd(Math.floor(q * 15) + i * 13) - .5) * 10; by = -26 * Math.abs(w1); jx = (rnd(Math.floor(q * 15) * 3 + i) - .5) * 16; }
+  f.la.setAttribute('points', limb(0, -150, aL, bL, 48, 46, -1)); f.ra.setAttribute('points', limb(0, -150, aR, bR, 48, 46, 1));
+  f.ll.setAttribute('points', limb(0, -84, lL, kL, 46, 44, -1)); f.rl.setAttribute('points', limb(0, -84, lR, kR, 46, 44, 1));
+  f.g.setAttribute('transform', `translate(${x + jx},${y + by * s}) scale(${s}) rotate(${rot} 0 -100)`); f.g.style.display = ''; f.g.style.opacity = f.op == null ? 1 : f.op; }
+function hideCrowd() { FIG.forEach(f => f.g.style.display = 'none'); }
+// ---------- griglia di "video" che si moltiplicano ----------
+const TC = 8, TR = 7, TL = []; function buildTiles() { const el = $('tiles'); const c0 = 3, r0 = 3;
+  for (let r = 0; r < TR; r++) for (let c = 0; c < TC; c++) { const d = document.createElement('div'); d.className = 't'; d.style.left = c * 119 + 'px'; d.style.top = r * 101 + 'px';
+    d.innerHTML = `<svg viewBox="-60 -240 120 250"><g><circle cx="0" cy="-190" r="24" fill="currentColor"/><polyline points="0,-160 0,-82" stroke="currentColor" stroke-width="16" stroke-linecap="round" fill="none"/><polyline points="0,-150 -40,-190 -30,-236" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="0,-150 44,-120 60,-160" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="0,-84 -30,-46 -40,0" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="0,-84 26,-44 46,-10" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg><b></b>`;
+    el.appendChild(d); TL.push({ d, g: d.querySelector('g'), k: Math.hypot(c - c0, r - r0) + rnd(r * 9 + c) * .9, i: r * TC + c }); }
+  TL.sort((a, b) => a.k - b.k); }
+let CUTS, SEC;
+function buildText() {
+  const D = 'rgba(128,128,128,.6)';
+  // 1 · apertura: il testo grande c'è già al primo fotogramma
+  tx(-1, '30', 70, 330, 430, { cls: 'G', until: wt('ballo') });
+  tx(-1, 'secondi', 70, 760, 200, { cls: 'G', until: wt('ballo') });
+  tx(-1, '→ numero uno', 76, 1010, 64, { cls: 'M', until: wt('ballo') });
+  tx(wt('ballo') - .02, 'di ballo', 70, 360, 210, { cls: 'G', until: wt('canzone'), dur: .2 });
+  tx(wt('assurdo') - .03, 'ASSURDO.', 70, 620, 200, { cls: 'G', until: wt('canzone'), dur: .2, fn: shake(18) });
+  tx(wt('canzone') - .03, 'E una canzone', 70, 360, 130, { cls: 'G', until: wt('numero'), dim: wt('vola') - .03, dimTo: D });
+  tx(wt('vola') - .03, 'vola', 70, 560, 330, { cls: 'G', until: wt('numero'), fn: (it, t) => { it.d.style.transform = `translateY(${-160 * eio(seg(t, wt('vola'), wt('numero')))}px)`; } });
+  tx(wt('numero') - .03, 'N.1', 70, 330, 520, { cls: 'G', until: B[1], from: 'scale', dur: .22 });
+  tx(wt('america') - .05, 'in America', 70, 960, 120, { cls: 'G', until: B[1] });
+  // 2 · febbraio 2013, il ballo
+  tx(B[1] - .01, 'Febbraio', 70, 360, 190, { cls: 'G', until: wt('uno', 0, 1), dur: .25 });
+  tx(wt('2013') - .03, '2013', 70, 560, 400, { cls: 'G', until: wt('uno', 0, 1), dur: .25 });
+  tx(wt('uno', 0, 1) - .03, 'Uno balla da solo,', 70, 340, 104, { cls: 'G', until: wt('stacco'), dim: wt('mascherato') - .03, dimTo: D });
+  tx(wt('mascherato') - .03, 'mascherato.', 70, 460, 104, { cls: 'G', until: wt('stacco') });
+  tx(wt('stacco') - .03, 'STACCO.', 70, 620, 300, { cls: 'G', until: wt('impazziscono') - .2, from: 'scale', dur: .18 });
+  tx(wt('impazziscono') - .25, 'E impazziscono', 70, 340, 128, { cls: 'G', until: B[2], fn: shake(10) });
+  tx(wt('tutti') - .03, 'tutti.', 70, 480, 128, { cls: 'G', until: B[2], fn: shake(14) });
+  // 3 · le copie
+  tx(B[2] - .01, 'In pochi giorni', 70, 360, 140, { cls: 'G', until: wt('migliaia') - .03, dur: .25 });
+  tx(wt('migliaia') - .03, 'migliaia', 70, 340, 150, { cls: 'G', until: wt('ufficio') - .1 });
+  tx(wt('versioni') - .03, 'di versioni', 70, 480, 104, { cls: 'G', until: wt('ufficio') - .1 });
+  tx(wt('ufficio') - .1, 'in', 70, 400, 120, { cls: 'G', until: wt('palestra') - .15 });
+  tx(wt('palestra') - .15, 'in', 70, 400, 120, { cls: 'G', until: wt('scuola') - .2 });
+  tx(wt('scuola') - .2, 'a', 70, 400, 120, { cls: 'G', until: B[3] });
+  // 4 · Billboard
+  tx(B[3] - .01, 'Proprio', 70, 360, 190, { cls: 'G', until: wt('billboard') - .03, dur: .25 });
+  tx(wt('quel') - .03, 'quel mese', 70, 560, 190, { cls: 'G', until: wt('billboard') - .03 });
+  tx(wt('mese') + .1, 'febbraio 2013', 76, 820, 60, { cls: 'M', until: wt('billboard') - .03 });
+  tx(wt('billboard') - .03, 'Billboard', 70, 420, 236, { cls: 'G', until: wt('visualizzazioni') - .03, from: 'scale', dur: .2 });
+  tx(wt('inizia') - .03, 'inizia a contare', 70, 720, 110, { cls: 'G', until: wt('visualizzazioni') - .03, dim: wt('anche') - .03, dimTo: D });
+  tx(wt('anche') - .03, 'anche le views', 70, 860, 110, { cls: 'G', until: wt('visualizzazioni') - .03 });
+  tx(wt('visualizzazioni') - .03, 'Le visualizzazioni', 70, 360, 120, { cls: 'G', until: B[4] });
+  // 5 · numero uno
+  tx(B[4] - .01, 'Così', 70, 340, 120, { cls: 'G', until: wt('debutta') - .03, dim: wt('lharlem') - .03, dimTo: D, dur: .22 });
+  tx(wt('lharlem') - .03, 'Harlem Shake', 70, 470, 170, { cls: 'G', until: wt('debutta') - .03, fn: shake(8) });
+  tx(wt('baauer') - .03, 'di Baauer', 76, 680, 72, { cls: 'M', until: wt('debutta') - .03 });
+  tx(wt('debutta') - .03, 'Debutta', 70, 340, 170, { cls: 'G', until: wt('un', 0, 4) - .02, dur: .2 });
+  tx(wt('primo') - .03, 'al primo posto.', 70, 1080, 110, { cls: 'G', until: wt('un', 0, 4) - .02 });
+  tx(wt('un', 0, 4) - .02, 'Un format', 70, 360, 190, { cls: 'G', until: wt('copiare') - .02, dim: wt('facile') - .03, dimTo: D, dur: .2 });
+  tx(wt('facile') - .03, 'facile', 70, 580, 330, { cls: 'G', until: wt('copiare') - .02, from: 'scale', dur: .2 });
+  for (let i = 0; i < 7; i++) tx(wt('copiare') - .02 + i * .07, 'da copiare', 70, 340 + i * 132, 124, { cls: 'G', until: wt('diffonde') - .03, dim: wt('copiare') - .02 + (i + 1) * .07, dimTo: D, dur: .16 });
+  tx(wt('diffonde') - .03, 'Si diffonde', 70, 340, 150, { cls: 'G', until: B[5], dim: wt('solo', 0, 4) - .05, dimTo: D, dur: .2 });
+  tx(wt('solo', 0, 4) - .05, 'da solo.', 70, 500, 150, { cls: 'G', until: B[5], from: 'scale', dur: .2 });
+}
+const shake = a => (it, t) => { const q = Math.floor(t * 15); it.d.style.transform = `translate(${(rnd(q + it.at * 7) - .5) * a}px,${(rnd(q * 3 + 1 + it.at) - .5) * a}px) rotate(${(rnd(q * 5 + 2) - .5) * a * .12}deg)`; };
+function sceneCrowd(t, k) { hideCrowd(); FIG.forEach(f => f.op = 1);
+  // 2a: uno balla da solo in mezzo agli altri fermi
+  if (t >= wt('uno', 0, 1) - .03 && t < wt('stacco') - .03) for (let i = 0; i < 12; i++) { const f = FIG[i], L = LAY[i]; f.op = i === MASKED ? 1 : .4; pose(f, L[0], L[1], L[2], i === MASKED ? 1 : 0, t); }
+  // 2b: dopo lo stacco, tutti scatenati
+  if (t >= wt('impazziscono') - .2 && t < B[2]) for (let i = 0; i < 12; i++) { const L = LAY[i]; pose(FIG[i], L[0], L[1], L[2], 2, t); }
+  // 1b: il ballo, un omino grande
+  if (t >= wt('ballo') - .02 && t < wt('canzone') - .03) pose(FIG[MASKED], 560, 1290, 1.85, t < wt('assurdo') - .03 ? 1 : 2, t);
+  // 3c: uffici, palestre, scuole
+  if (t >= wt('ufficio') - .1 && t < B[3]) { for (let i = 0; i < 5; i++) pose(FIG[i === 0 ? 15 : i], 160 + i * 190, 1240, .82, 2, t); }
+  // 5a: Harlem Shake di Baauer
+  if (t >= B[4] && t < wt('debutta') - .03) { for (let i = 0; i < 3; i++) pose(FIG[i === 1 ? MASKED : i], 270 + i * 270, 1220, 1.15, t < wt('lharlem') ? 1 : 2, t); }
+  // 5d: si diffonde da solo
+  if (t >= wt('diffonde') - .03 && t < B[5]) { const n = Math.min(15, 1 + Math.floor(seg(t, wt('diffonde'), wt('solo', 0, 4)) * 15)); for (let i = 0; i < n; i++) pose(FIG[i], 160 + (i % 5) * 190, 900 + Math.floor(i / 5) * 190, .78, 2, t); }
+}
+function sceneTiles(t) { const a = B[2], m = wt('migliaia'), on = t >= a && t < wt('ufficio') - .1; $('tw').style.opacity = on ? 1 : 0; if (!on) return;
+  $('tw').style.top = t < m - .03 ? '560px' : '660px';
+  const p = t < m - .03 ? .2 * eo(seg(t, a, m)) : .2 + .8 * eio(seg(t, m - .03, wt('versioni') + .5));
+  const n = Math.max(1, Math.round(Math.pow(TL.length, p))); const sc = lerp(5.2, 1, eio(seg(t, a + .1, wt('versioni') + .7)));
+  const cx = 3 * 119 + 54, cy = 3 * 101 + 46; $('tiles').style.transform = `translate(${470 - cx * sc}px,${350 - cy * sc}px) scale(${sc})`;
+  const q = Math.floor(t * 12); TL.forEach((it, j) => { it.d.style.visibility = j < n ? 'visible' : 'hidden'; it.g.setAttribute('transform', `rotate(${(rnd(q + it.i * 7) - .5) * 30} 0 -100) translate(${(rnd(q * 2 + it.i) - .5) * 14},0)`); }); }
+function sceneSlot(t) { const a = wt('ufficio') - .1, on = t >= a && t < B[3]; $('slot').style.opacity = on ? 1 : 0; if (!on) return;
+  const st = [[a, 0], [wt('palestra') - .15, 1], [wt('scuola') - .2, 2]]; let y = 0;
+  for (const [s, i] of st) if (t >= s) y = i === 0 ? 0 : lerp(i - 1, i, e5(seg(t, s, s + .22)));
+  const blur = st.some(([s, i]) => i > 0 && t >= s && t < s + .15);
+  $('slot').firstChild.style.transform = `translateY(${-y * 230}px)`; $('slot').firstChild.style.filter = blur ? 'blur(3px)' : 'none'; }
+function sceneLed(t) { const a = wt('visualizzazioni') - .03, on = t >= a && t < B[4]; $('led').style.opacity = on ? 1 : 0; if (!on) return;
+  const L = $('led'); L.style.transform = `translateY(${(1 - e5(seg(t, a, a + .3))) * 60}px)`;
+  [...L.querySelectorAll('.r')].forEach((r, i) => { r.style.opacity = t >= a + .1 + i * .16 ? 1 : 0; r.firstChild.className = t >= a + .2 + i * .16 ? 'on' : ''; });
+  const y = L.querySelector('.yt'), yt = wt('youtube') - .05; y.style.opacity = t >= yt ? 1 : 0; y.style.transform = `scale(${pop(t, yt, .45)}) rotate(${(1 - pop(t, yt, .45)) * -6}deg)`; }
+function sceneChart(t) { const a = wt('debutta') - .03, z = wt('un', 0, 4) - .02, on = t >= a && t < z; $('chart').style.opacity = on ? 1 : 0; if (!on) return;
+  const p = eio(seg(t, a + .15, wt('primo') + .05)); const ys = [0, 140, 280];
+  ['r1', 'r2', 'r3'].forEach((id, i) => $(id).style.top = ys[i] + p * 140 + 'px');
+  const s = $('rs'); s.style.top = lerp(430, 0, p) + 'px'; const won = t >= wt('primo') + .05;
+  s.style.background = won ? 'var(--fg)' : 'var(--bgc)'; s.style.color = won ? 'var(--bgc)' : 'var(--fg)'; s.style.transform = `scale(${won ? 1 + .05 * (1 - pop(t, wt('primo') + .05, .4)) : 1})`; s.style.transformOrigin = '0 50%'; }
+function buildCal() { const d = $('cal').querySelector('.d'); for (let i = 0; i < 4; i++) d.insertAdjacentHTML('beforeend', '<span></span>'); for (let i = 1; i <= 28; i++) d.insertAdjacentHTML('beforeend', `<span>${i}</span>`); }
+function sceneExtra(t) {
+  // timeline dei 30 secondi (c'è dal primo fotogramma)
+  const tl = $('tl'), on0 = t < wt('ballo') - .02; tl.style.opacity = on0 ? 1 : 0; tl.querySelector('i').style.width = (8 + 92 * eo(seg(t, 0, wt('ballo') - .1))) + '%';
+  // linea che sale: la canzone vola
+  const a = wt('canzone') - .03, z = wt('numero') - .03, on1 = t >= a && t < z; $('rise').style.opacity = on1 ? 1 : 0;
+  if (on1) { const p = eio(seg(t, a + .1, z - .1)); const pl = $('rl'); pl.setAttribute('stroke-dashoffset', 1 - p); const L = pl.getTotalLength(); const pt = pl.getPointAtLength(L * p); const r = $('rd'); r.setAttribute('cx', pt.x); r.setAttribute('cy', pt.y); r.setAttribute('r', 22 + 10 * pop(t, z - .2, .3) * (t > z - .2 ? 1 : 0)); }
+  // calendario di febbraio 2013 (il 1° era venerdì)
+  const c = $('cal'), s1 = wt('2013') - .03, on2 = (t >= s1 && t < wt('uno', 0, 1) - .03) || (t >= wt('mese') && t < wt('billboard') - .03); c.style.opacity = on2 ? 1 : 0;
+  if (on2) { const s0 = t < B[2] ? s1 : wt('mese'); [...c.querySelectorAll('.d span')].forEach((e, i) => { e.style.opacity = t >= s0 + i * .022 ? 1 : 0; }); }
+}
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  let c = PAPER, c0 = 0, c1 = END; for (let i = 0; i < CUTS.length; i++) if (t >= CUTS[i][0]) { c = CUTS[i][1]; c0 = CUTS[i][0]; c1 = CUTS[i + 1] ? CUTS[i + 1][0] : END; } theme(c);
+  $('stage').style.transform = `scale(${1 + .035 * eo(seg(t, c0, c1))})`; // spinta lenta della "camera" dentro ogni inquadratura
+  sceneCrowd(t, k); sceneExtra(t); sceneTiles(t); sceneSlot(t); sceneLed(t); sceneChart(t);
+  let s = SEC[0][1]; for (const [a, l] of SEC) if (t >= a) s = l; $('sec').textContent = s;
+  $('hud').style.opacity = k < 5 ? 1 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[5], wt('siti') + .3, wt('link') + .2); grain(f); };
+Promise.all(['700 100px "Bricolage Grotesque"', '800 100px "Bricolage Grotesque"', '600 30px "IBM Plex Mono"', '700 60px "IBM Plex Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => {
+  CUTS = [[0, PAPER], [wt('ballo') - .02, INK], [wt('canzone') - .03, PAPER], [wt('numero') - .03, INK], [B[1], PAPER], [wt('uno', 0, 1) - .03, INK], [wt('stacco') - .03, PAPER], [wt('impazziscono') - .2, INK],
+    [B[2], PAPER], [wt('migliaia') - .03, INK], [wt('ufficio') - .1, PAPER], [wt('palestra') - .15, INK], [wt('scuola') - .2, PAPER],
+    [B[3], INK], [wt('billboard') - .03, PAPER], [wt('visualizzazioni') - .03, INK], [B[4], PAPER], [wt('debutta') - .03, INK], [wt('un', 0, 4) - .02, PAPER], [wt('copiare') - .02, INK], [wt('diffonde') - .03, PAPER], [B[5], INK]];
+  SEC = [[0, '01 · IL BALLO'], [B[1], '02 · FEB 2013'], [B[2], '03 · LE COPIE'], [B[3], '04 · LA CLASSIFICA'], [B[4], '05 · IL FORMAT']];
+  theme(PAPER); buildCrowd(); buildTiles(); buildCal(); buildText(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

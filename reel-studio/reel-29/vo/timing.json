@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.191
+  ],
+  [
+   2,
+   10.493
+  ],
+  [
+   3,
+   13.912
+  ],
+  [
+   4,
+   22.215
+  ],
+  [
+   5,
+   26.092
+  ],
+  [
+   6,
+   29.939
+  ]
+ ],
+ "duration": 29.939,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.94,
+   "text": "Il regalo pi\u00f9 utile per la tua attivit\u00e0 non si incarta."
+  },
+  {
+   "t": 4.241,
+   "file": "vo\\clip_01.wav",
+   "dur": 6.05,
+   "text": "\u00c8 tempo. Quello che perdi ogni giorno tra domande ripetute, preventivi e promemoria."
+  },
+  {
+   "t": 10.543,
+   "file": "vo\\clip_02.wav",
+   "dur": 3.17,
+   "text": "Per dicembre apriamo quindici call gratuite di analisi."
+  },
+  {
+   "t": 13.962,
+   "file": "vo\\clip_03.wav",
+   "dur": 8.05,
+   "text": "Guardiamo insieme come lavori e troviamo cosa si pu\u00f2 automatizzare. L'obiettivo: un'ora libera al giorno nel 2027."
+  },
+  {
+   "t": 22.265,
+   "file": "vo\\clip_04.wav",
+   "dur": 3.63,
+   "text": "Nessun impegno. Alla fine della call sai da dove partire."
+  },
+  {
+   "t": 26.142,
+   "file": "vo\\clip_05.wav",
+   "dur": 3.6,
+   "text": "Scrivi REGALO in DM. I posti sono quindici."
+  }
+ ],
+ "cues": [
+  4.19,
+  10.49,
+  13.91,
+  22.22,
+  26.09
+ ]
+}

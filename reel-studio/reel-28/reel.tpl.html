@@ -1,0 +1,394 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 28 · L'assistente AI alle 3 di notte</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+/* Stile dell'agenzia Neuralis Studio (come reel-26): fondo #0F1110, testo #E2E8E4, lime #C5FF4D, linee #2D3230. Variante notturna. */
+:root{--bg:#0F1110;--fg:#E2E8E4;--acid:#C5FF4D;--line:#2D3230;--mute:#8A938E;--card:#171A18}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Inter Tight',sans-serif;color:var(--fg)}
+#bgl{position:absolute;inset:0;background:radial-gradient(1100px 900px at 100% 0%,rgba(197,255,77,.07),transparent 70%),radial-gradient(900px 900px at 0% 100%,rgba(197,255,77,.04),transparent 70%)}
+#night{position:absolute;inset:0;background:radial-gradient(1200px 1000px at 80% 10%,rgba(60,80,150,.30),transparent 70%),linear-gradient(180deg,rgba(14,20,44,.85),rgba(8,10,16,.2))}
+#dawn{position:absolute;inset:0;opacity:0;background:radial-gradient(1300px 900px at 50% 105%,rgba(255,170,90,.30),transparent 70%),linear-gradient(0deg,rgba(255,150,80,.10),rgba(40,50,90,.25))}
+#day{position:absolute;inset:0;opacity:0;background:radial-gradient(1200px 1000px at 85% 8%,rgba(255,214,140,.22),transparent 70%),radial-gradient(900px 900px at 0% 100%,rgba(197,255,77,.06),transparent 70%)}
+#stars{position:absolute;inset:0}
+#gridl{position:absolute;inset:-200px;background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:120px 120px;opacity:.16}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:var(--acid);padding-right:.08em}
+#hdr{position:absolute;left:80px;right:80px;top:236px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.logo{display:inline-flex;align-items:baseline;gap:12px}
+.logo .dot{width:14px;height:14px;border-radius:50%;background:var(--acid);transform:translateY(-4px)}
+.logo .w{font-family:'Instrument Serif';font-style:italic;font-size:46px;line-height:1;color:var(--fg)}
+.logo .s{font-family:'JetBrains Mono';font-size:16px;letter-spacing:.2em;color:var(--mute)}
+#count{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:var(--mute);display:flex;align-items:center;gap:12px}#count b{color:var(--acid);font-weight:500}
+#count i{width:12px;height:12px;border-radius:50%;background:var(--acid);display:inline-block}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1.04;padding:.04em .16em .14em .04em;margin-left:-.04em;z-index:12}
+.kt>span{display:inline-block}
+.h{font-weight:700;letter-spacing:-.02em;color:var(--fg)}
+.sf{font-family:'Instrument Serif';font-weight:400;letter-spacing:-.01em;color:var(--fg)}
+.k{font-family:'JetBrains Mono';font-weight:500;letter-spacing:.18em;color:var(--acid)}
+#ov{position:absolute;inset:0;z-index:12}
+/* scene a schermo intero */
+.sc{position:absolute;inset:0;opacity:0;z-index:6}
+.big{position:absolute;left:80px;white-space:nowrap;line-height:1}
+.dig{font-family:'Inter Tight';font-weight:800;letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums}
+.dig b{color:var(--acid);font-weight:800}
+.lab{position:absolute;font-family:'JetBrains Mono';font-weight:500;letter-spacing:.18em;color:var(--acid);font-size:30px;white-space:nowrap}
+.lab.m{color:var(--mute)}
+.zz{position:absolute;font-family:'Instrument Serif';font-style:italic;color:var(--acid);line-height:1}
+/* telefono */
+#ph{position:absolute;left:240px;top:570px;width:600px;height:760px;border-radius:76px;background:#1B1E1C;border:3px solid #3A403C;box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 10px #121413;opacity:0;z-index:8}
+#ph .scr{position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:60px;background:#0B0C0B;overflow:hidden}
+#ph .notch{position:absolute;left:50%;top:14px;width:130px;height:32px;margin-left:-65px;border-radius:20px;background:#000;z-index:9}
+#ph .sb{position:absolute;left:44px;top:22px;font-family:'JetBrains Mono';font-size:20px;color:var(--fg);z-index:9}
+.pg{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;left:0;right:0;top:62px;height:92px;display:flex;align-items:center;gap:16px;padding:0 30px;border-bottom:2px solid #1E2220;background:#0B0C0B;z-index:3}
+.av{width:60px;height:60px;border-radius:50%;background:#262B28;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif';font-style:italic;font-size:36px;color:var(--fg);flex:none}
+.ch .n{font-weight:700;font-size:28px}.ch .s{font-family:'JetBrains Mono';font-size:16px;color:var(--acid);letter-spacing:.1em;margin-top:4px;display:flex;align-items:center;gap:8px}
+.ch .s i{width:10px;height:10px;border-radius:50%;background:var(--acid);display:inline-block}
+.msgs{position:absolute;left:0;right:0;top:0;bottom:0}
+.bub{position:absolute;max-width:430px;padding:18px 24px 20px;font-weight:600;font-size:30px;line-height:1.2;opacity:0;white-space:normal}
+.bub.c{left:24px;border-radius:30px 30px 30px 8px;background:#222724;color:var(--fg);transform-origin:0 100%}
+.bub.a{right:24px;border-radius:30px 30px 8px 30px;background:var(--acid);color:var(--bg);transform-origin:100% 100%}
+.bub .who{display:block;font-family:'JetBrains Mono';font-weight:500;font-size:15px;letter-spacing:.12em;margin-bottom:6px;opacity:.65}
+.bub .wd{transition:none}
+.chips{display:flex;gap:12px;margin-top:14px}
+.chips span{display:inline-block;padding:8px 18px;border-radius:22px;border:3px solid var(--bg);font-family:'JetBrains Mono';font-weight:500;font-size:26px;transform:scale(0)}
+.chips span.sel{background:var(--bg);color:var(--acid)}
+.typ{position:absolute;padding:18px 24px;border-radius:30px 30px 8px 30px;background:#2A3A12;display:flex;gap:10px;opacity:0;right:24px}
+.typ i{width:14px;height:14px;border-radius:50%;background:var(--acid)}
+.top{position:absolute;left:0;right:0;top:0;height:64px;background:#0B0C0B;z-index:3}
+.inp{position:absolute;left:20px;right:20px;bottom:20px;height:70px;border-radius:35px;background:#1A1D1B;display:flex;align-items:center;padding:0 26px;font-size:24px;color:#59605C;z-index:3}
+/* schermata di blocco */
+.lk{position:absolute;left:0;right:0;text-align:center}
+.nt{position:absolute;left:22px;right:22px;border-radius:30px;background:rgba(30,34,32,.96);border:2px solid #2A2F2C;padding:20px 22px;display:flex;gap:18px;align-items:center;opacity:0}
+.nt .ic{width:62px;height:62px;border-radius:18px;background:var(--acid);flex:none;display:flex;align-items:center;justify-content:center}
+.nt .tt{font-weight:700;font-size:26px;color:var(--fg)}.nt .dd{font-size:21px;color:var(--mute);margin-top:4px;white-space:nowrap}
+.nt .ck{margin-left:auto;width:44px;height:44px;border-radius:50%;border:3px solid #3A403C;flex:none;display:flex;align-items:center;justify-content:center}
+.nt .ck.on{background:var(--acid);border-color:var(--acid)}
+/* card */
+.card{position:absolute;left:100px;right:100px;border-radius:40px;background:var(--card);border:2px solid #262B28;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.card .hd{display:flex;justify-content:space-between;align-items:center;padding:30px 40px;border-bottom:2px solid #262B28}
+.card .hd .t{font-family:'JetBrains Mono';font-size:26px;letter-spacing:.16em;color:var(--mute)}
+.pill{display:inline-block;padding:8px 20px;border-radius:24px;background:rgba(197,255,77,.12);border:2px solid var(--acid);color:var(--acid);font-family:'JetBrains Mono';font-size:22px;letter-spacing:.08em}
+.slot{position:absolute;left:30px;right:30px;height:96px;border-radius:24px;display:flex;align-items:center;padding:0 30px;gap:30px;border:2px solid transparent}
+.slot .o{font-family:'JetBrains Mono';font-weight:500;font-size:40px;color:var(--fg);width:150px}
+.slot .bar{flex:1;height:18px;border-radius:9px;background:#262B28}
+.slot .st{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.12em;color:var(--mute);width:150px;text-align:right}
+.slot.free{border-color:var(--acid);background:rgba(197,255,77,.08)}.slot.free .st{color:var(--acid)}.slot.free .bar{background:var(--acid)}
+.slot.busy .o{color:#5A615D}.slot.busy .bar{background:#3A403C}
+#scan{position:absolute;left:20px;right:20px;height:6px;border-radius:3px;background:var(--acid);box-shadow:0 0 30px 6px rgba(197,255,77,.5)}
+.fr{display:flex;align-items:center;gap:24px;padding:0 40px;height:104px;border-bottom:2px solid #222624}
+.fr:last-child{border-bottom:none}
+.fr .l{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.14em;color:var(--mute);width:190px;flex:none}
+.fr .v{font-weight:600;font-size:36px;color:var(--fg);white-space:nowrap;overflow:hidden;flex:1}
+.fr .v span{display:inline-block}
+.fr .bx{width:48px;height:48px;border-radius:12px;border:3px solid #3A403C;flex:none;display:flex;align-items:center;justify-content:center}
+.fr .bx.on{background:var(--acid);border-color:var(--acid)}
+.stamp{position:absolute;padding:14px 34px 18px;border:6px solid var(--acid);border-radius:20px;color:var(--acid);font-family:'JetBrains Mono';font-weight:500;font-size:44px;letter-spacing:.14em;background:rgba(15,17,16,.92);white-space:nowrap;opacity:0}
+/* sottotitoli */
+#sub{position:absolute;left:0;right:0;top:1360px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:rgba(23,26,24,.94);border:2px solid #2D3230;border-radius:26px;color:var(--fg);font-family:'Inter Tight';font-weight:700;font-size:56px;letter-spacing:-.01em;padding:10px 26px 16px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#sub span{display:inline-block;margin:0 .17em;padding:0 .1em;border-radius:10px}
+#sub span.on{background:var(--acid);color:var(--bg)}
+#wp{position:absolute;left:-100px;right:-100px;top:0;height:2300px;background:#141715;z-index:25;border-top:22px solid var(--acid);transform:translateY(2400px) rotate(-4deg)}
+#fl{position:absolute;inset:0;background:#E2E8E4;opacity:0;z-index:26;pointer-events:none}
+/* finale */
+#fin{position:absolute;inset:0;background:var(--bg);z-index:40;opacity:0;overflow:hidden}
+#fin .glow{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 40%,rgba(197,255,77,.10),transparent 70%),radial-gradient(900px 700px at 90% 0%,rgba(60,80,150,.25),transparent 70%)}
+#fin .lg{position:absolute;left:0;right:0;top:290px;display:flex;justify-content:center}
+#fin .lg .dot{width:22px;height:22px;transform:translateY(-8px)}#fin .lg .w{font-size:92px}#fin .lg .s{font-size:26px}
+#fin .h2{position:absolute;left:80px;right:80px;top:420px;text-align:center;font-family:'Instrument Serif';font-size:100px;line-height:1.02;color:var(--fg)}
+#fin .h2 span{display:block;overflow:hidden;padding:0 .1em .08em}#fin .h2 span i{display:inline-block;font-style:normal}
+#fin .dm{position:absolute;left:80px;right:80px;top:770px;border:3px solid var(--acid);border-radius:40px;padding:34px 40px 40px;background:rgba(197,255,77,.06);text-align:center}
+#fin .dm .l{font-family:'JetBrains Mono';font-size:26px;letter-spacing:.18em;color:var(--mute)}
+#fin .dm .w1{font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:14px}
+#fin .dm .nw{display:inline-block;margin-top:10px;background:var(--acid);color:var(--bg);font-weight:800;font-size:168px;line-height:1;letter-spacing:.02em;padding:6px 40px 18px;border-radius:26px}
+#fin .dm .lb{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.1em;color:var(--acid);margin-top:22px}
+#fin .sig{position:absolute;left:0;right:0;top:1330px;text-align:center;font-size:46px;font-weight:500;color:var(--mute)}#fin .sig b{color:var(--fg);font-weight:700}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:screen;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="bgl"></div><div id="night"></div><div id="dawn"></div><div id="day"></div><canvas id="stars" width="1080" height="1920"></canvas><div id="gridl"></div>
+<div id="st">
+  <div id="hdr"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span id="count"></span></div>
+
+  <!-- 0a · sono le tre di notte (testo grande dal primo fotogramma) -->
+  <div class="sc" id="s0a">
+    <svg id="moon" style="position:absolute;left:760px;top:330px" width="190" height="190" viewBox="0 0 190 190"><path d="M120 18a80 80 0 1 0 52 120A66 66 0 0 1 120 18z" fill="#E2E8E4"/></svg>
+    <div class="big sf" id="o1" style="top:340px;font-size:150px">Sono le</div>
+    <div class="big dig" id="o2" style="top:520px;font-size:390px;left:60px">3<b id="col1">:</b>00</div>
+    <div class="big sf" id="o3" style="top:950px;font-size:170px"><em>di notte.</em></div>
+  </div>
+  <!-- 0b · tu dormi -->
+  <div class="sc" id="s0b">
+    <div class="big sf" id="d1" style="top:360px;font-size:230px">Tu</div>
+    <div class="big sf" id="d2" style="top:580px;font-size:230px"><em>dormi.</em></div>
+    <div class="zz" id="z1" style="left:720px;top:470px;font-size:120px">z</div><div class="zz" id="z2" style="left:800px;top:380px;font-size:90px">z</div><div class="zz" id="z3" style="left:860px;top:310px;font-size:66px">z</div>
+    <div id="alarm" style="position:absolute;left:300px;top:930px;width:480px;height:250px;border-radius:44px;background:#161917;border:3px solid #2D3230;box-shadow:0 30px 60px rgba(0,0,0,.5)">
+      <div class="dig" style="position:absolute;left:0;right:0;top:40px;text-align:center;font-size:150px;color:var(--acid);line-height:1">03<span id="col2">:</span>00</div>
+    </div>
+    <div style="position:absolute;left:160px;right:160px;top:1186px;height:16px;border-radius:8px;background:#2D3230"></div>
+  </div>
+  <!-- 2a · calendario -->
+  <div class="sc" id="s2a">
+    <div class="card" id="cal" style="top:600px;height:720px">
+      <div class="hd"><span class="t">SABATO SERA</span><span class="pill">TAVOLO PER 4</span></div>
+      <div id="slots" style="position:absolute;left:0;right:0;top:110px;bottom:0"></div>
+      <div id="scan"></div>
+    </div>
+  </div>
+  <!-- 2c · prenotazione fatta -->
+  <div class="sc" id="s2c">
+    <svg id="okc" style="position:absolute;left:400px;top:600px" width="280" height="280" viewBox="0 0 280 280"><circle cx="140" cy="140" r="130" fill="#C5FF4D"/><path id="okp" d="M80 144l40 40 82-90" fill="none" stroke="#0F1110" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/></svg>
+    <div class="card" id="okcard" style="top:920px;height:400px">
+      <div class="fr"><span class="l">GIORNO</span><span class="v">Sabato sera</span></div>
+      <div class="fr"><span class="l">ORARIO</span><span class="v">21:30</span></div>
+      <div class="fr"><span class="l">PERSONE</span><span class="v">4</span></div>
+      <div class="fr"><span class="l">NOME</span><span class="v">Giulia</span></div>
+    </div>
+  </div>
+  <!-- 3a · alle sette -->
+  <div class="sc" id="s3a">
+    <div id="sun" style="position:absolute;left:340px;top:1000px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#FFD27A 0%,#FFB45A 55%,rgba(255,170,90,0) 72%)"></div>
+    <div class="big sf" id="a1" style="top:340px;font-size:150px">Alle</div>
+    <div class="big dig" id="a2" style="top:520px;font-size:390px;left:60px"><span id="hr7">7</span><b>:</b>00</div>
+    <div class="lab" id="a3" style="left:86px;top:940px;font-size:34px">ARRIVA UNA RICHIESTA</div>
+  </div>
+  <!-- 3c · dettagli del preventivo -->
+  <div class="sc" id="s3c">
+    <div class="card" id="form" style="top:590px;height:540px">
+      <div class="hd"><span class="t">PREVENTIVO · DETTAGLI</span><span class="pill">BOZZA</span></div>
+      <div id="frows"></div>
+    </div>
+    <div class="stamp" id="stp" style="left:330px;top:1170px">PRONTO PER TE</div>
+  </div>
+  <!-- 4a · la mattina -->
+  <div class="sc" id="s4a">
+    <div id="sun2" style="position:absolute;left:290px;top:820px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#FFE29A 0%,#FFC15E 50%,rgba(255,190,100,0) 72%)"></div>
+    <div class="lab m" id="m0" style="left:86px;top:350px">BUONGIORNO</div>
+    <div class="big sf" id="m1" style="top:420px;font-size:170px">La</div>
+    <div class="big sf" id="m2" style="top:590px;font-size:200px"><em>mattina</em></div>
+  </div>
+  <!-- 4c · nessun cliente perso -->
+  <div class="sc" id="s4c">
+    <div class="big sf" id="n1" style="top:380px;font-size:150px">Nessun cliente</div>
+    <div class="big sf" id="n2" style="top:560px;font-size:230px"><em>perso</em></div>
+    <div class="big sf" id="n3" style="top:810px;font-size:130px">nella notte.</div>
+    <svg id="moon2" style="position:absolute;left:420px;top:1010px" width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="120" r="112" fill="#171A18" stroke="#C5FF4D" stroke-width="6"/><path d="M140 52a62 62 0 1 0 44 96A52 52 0 0 1 140 52z" fill="#E2E8E4"/><circle cx="178" cy="182" r="38" fill="#C5FF4D"/><path d="M160 183l12 12 24-26" fill="none" stroke="#0F1110" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- telefono condiviso -->
+  <div id="ph"><div class="notch"></div><div class="sb" id="sbt">03:00</div><div class="scr">
+    <div class="pg" id="p0">
+      <div class="lk dig" style="top:130px;font-size:130px">03:00</div>
+      <div class="lk" style="top:280px;font-family:'JetBrains Mono';font-size:22px;letter-spacing:.16em;color:var(--mute)">NOTTE</div>
+      <div class="nt" id="n0" style="top:380px"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#0F1110"/></svg></span><span><div class="tt">Nuovo messaggio</div><div class="dd">Un cliente ti ha scritto · ora</div></span></div>
+    </div>
+    <div class="pg" id="p1"><div class="msgs" id="mg1"></div><div class="top"></div>
+      <div class="ch"><div class="av">C</div><div><div class="n">Nuovo cliente</div><div class="s"><i></i>ASSISTENTE AI ATTIVO</div></div></div>
+      <div class="inp">Scrivi un messaggio…</div></div>
+    <div class="pg" id="p3"><div class="msgs" id="mg3"></div><div class="top"></div>
+      <div class="ch"><div class="av">C</div><div><div class="n">Nuovo cliente</div><div class="s"><i></i>ASSISTENTE AI ATTIVO</div></div></div>
+      <div class="inp">Scrivi un messaggio…</div></div>
+    <div class="pg" id="p4">
+      <div class="lk sf" style="top:110px;font-size:84px">Buongiorno</div>
+      <div class="lk" style="top:215px;font-family:'JetBrains Mono';font-size:20px;letter-spacing:.16em;color:var(--mute)">MENTRE DORMIVI</div>
+      <div id="nts"></div>
+    </div>
+  </div></div>
+</div>
+<div id="ov"></div>
+<div id="wp"></div>
+<div id="fl"></div>
+<div id="sub"></div>
+<div id="fin"><div class="glow"></div>
+  <div class="lg"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span></div>
+  <div class="h2"><span><i>Un assistente così</i></span><span><i>per la tua</i></span><span><i><em>attività</em>?</i></span></div>
+  <div class="dm"><div class="l">MESSAGGIO DIRETTO</div><div class="w1">Scrivi</div><div class="nw" id="nw">NOTTE</div><div class="w1">in DM</div><div class="lb">la prima call è gratuita</div></div>
+  <div class="sig"><b>NeuralisAI</b> · Neuralis Studio</div>
+</div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const OB = []; const ob = (a, anim) => OB.push({ a, anim });
+let T = {}, SC = [], CUTS = [], MS = { mg1: [], mg3: [] }, NTS = [], FR = [], SL = [];
+const CHK = '<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11" fill="none" stroke="#0F1110" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// messaggi della chat: who c = cliente, a = assistente; words = parole che si accendono sul parlato
+function msg(box, m) { const d = document.createElement('div'); d.className = 'bub ' + m.who;
+  if (m.typing) { d.className = 'typ'; d.innerHTML = '<i></i><i></i><i></i>'; }
+  else d.innerHTML = (m.who === 'a' ? '<span class="who">ASSISTENTE AI</span>' : '') + m.html;
+  $(box).appendChild(d); m.d = d; MS[box].push(m); }
+function layout(box) { let y = 178; MS[box].forEach(m => { m.top = y; m.d.style.top = y + 'px'; m.h = m.d.offsetHeight; if (!m.typing) y += m.h + 18; }); }
+function build() {
+  T = { tre: wt('tre'), notte: wt('notte'), tu: wt('tu'), dormi: wt('dormi'), e0: wt('e'), cliente: wt('cliente'), scrive: wt('scrive'),
+    avete: wt('avete'), posto: wt('posto'), sabato: wt('sabato'), sera: wt('sera'), per: wt('per'), quattro: wt('quattro'),
+    il: wt('il'), ass1: wt('assistente'), risponde: wt('risponde'), pochi: wt('pochi'), secondi: wt('secondi'),
+    controlla: wt('controlla'), calendario: wt('calendario'), propone: wt('propone'), due: wt('due'), orari: wt('orari'), prende: wt('prende'), nome: wt('nome'), prenot: wt('prenotazione'), fatta: wt('fatta'),
+    alle: wt('alle'), sette: wt('sette'), arriva: wt('arriva'), richiesta: wt('richiesta'), preventivo: wt('preventivo'), lass: wt('lassistente'), raccoglie: wt('raccoglie'), dettagli: wt('dettagli'), prepara: wt('prepara'),
+    mattina: wt('mattina'), apri: wt('apri'), telefono: wt('telefono'), tutto: wt('tutto'), ordine: wt('ordine'), nessun: wt('nessun'), perso: wt('perso'), notte2: wt('notte', 1),
+    vuoi: wt('vuoi'), ass3: wt('assistente', 1), attivita: wt('attività'), scrivi: wt('scrivi'), nottecta: wt('notte', 2), prima: wt('prima'), gratuita: wt('gratuita') };
+  // sotto-scene: [inizio, nome]
+  SC = [[0, '0a'], [1.3, '0b'], [T.e0 - .06, '0c'], [B[1], '1'], [B[2], '2a'], [T.propone - .08, '2b'], [T.prenot - .06, '2c'],
+    [B[3], '3a'], [T.richiesta - .1, '3b'], [T.raccoglie - .08, '3c'], [B[4], '4a'], [T.apri - .08, '4b'], [T.nessun - .08, '4c'], [B[5], '5']];
+  // tagli interni (punch + suono); i tagli su B usano la tendina
+  CUTS = [1.3, T.e0 - .06, T.il - .06, T.propone - .08, T.prende - .06, T.prenot - .06, T.richiesta - .1, T.raccoglie - .08, T.apri - .08, T.tutto - .06, T.nessun - .08, T.per - .15, T.risponde - .1, T.prepara - .15];
+  CUTS.forEach(c => ob(c, 'down'));
+  const S = n => SC[SC.findIndex(x => x[1] === n) + 1][0]; // fine della sotto-scena
+  // 0c · un cliente ti scrive
+  tx(T.e0 - .06, '03:00', 80, 318, 30, { cls: 'k', until: B[1] });
+  tx(T.e0 - .03, 'E un cliente', 80, 362, 100, { cls: 'h', until: B[1] });
+  tx(T.scrive - .2, '<em>ti scrive.</em>', 80, 462, 100, { cls: 'sf', until: B[1] });
+  // 1 · il cliente scrive, l'assistente risponde
+  tx(B[1] + .05, '03:00 · NUOVO MESSAGGIO', 80, 318, 30, { cls: 'k', until: T.il - .06 });
+  tx(B[1] + .12, 'Sabato sera,', 80, 362, 100, { cls: 'h', until: T.il - .06 });
+  tx(T.per - .15, '<em>per quattro?</em>', 80, 462, 100, { cls: 'sf', until: T.il - .06 });
+  tx(T.il - .06, 'ASSISTENTE AI', 80, 318, 30, { cls: 'k', until: B[2] });
+  tx(T.il, 'Risponde', 80, 362, 100, { cls: 'h', until: B[2] });
+  tx(T.pochi - .2, '<em>in pochi secondi</em>', 80, 462, 100, { cls: 'sf', until: B[2] });
+  // 2a · calendario
+  tx(B[2] + .05, '03:00 · SABATO SERA', 80, 318, 30, { cls: 'k', until: S('2a') });
+  tx(B[2] + .1, 'Controlla il', 80, 362, 100, { cls: 'h', until: S('2a') });
+  tx(T.calendario - .15, '<em>calendario</em>', 80, 462, 100, { cls: 'sf', until: S('2a') });
+  // 2b · propone due orari, prende il nome
+  tx(T.propone - .08, 'PROPOSTA', 80, 318, 30, { cls: 'k', until: T.prende - .06 });
+  tx(T.propone - .05, 'Propone', 80, 362, 100, { cls: 'h', until: T.prende - .06 });
+  tx(T.due - .1, '<em>due orari</em>', 80, 462, 100, { cls: 'sf', until: T.prende - .06 });
+  tx(T.prende - .06, 'CONFERMA', 80, 318, 30, { cls: 'k', until: S('2b') });
+  tx(T.prende - .03, 'Prende', 80, 362, 100, { cls: 'h', until: S('2b') });
+  tx(T.nome - .25, '<em>il nome</em>', 80, 462, 100, { cls: 'sf', until: S('2b') });
+  // 2c · prenotazione fatta
+  tx(T.prenot - .06, 'CONFERMATA', 80, 318, 30, { cls: 'k', until: B[3] });
+  tx(T.prenot - .03, 'Prenotazione', 80, 362, 110, { cls: 'h', until: B[3] });
+  tx(T.fatta - .15, '<em>fatta.</em>', 80, 474, 110, { cls: 'sf', until: B[3] });
+  // 3b · richiesta di preventivo
+  tx(T.richiesta - .1, '07:00 · NUOVO MESSAGGIO', 80, 318, 30, { cls: 'k', until: S('3b') });
+  tx(T.richiesta - .05, 'Richiesta di', 80, 362, 100, { cls: 'h', until: S('3b') });
+  tx(T.preventivo - .15, '<em>preventivo</em>', 80, 462, 100, { cls: 'sf', until: S('3b') });
+  // 3c · raccoglie i dettagli
+  tx(T.raccoglie - .08, "L'ASSISTENTE", 80, 318, 30, { cls: 'k', until: B[4] });
+  tx(T.raccoglie - .05, 'Raccoglie i', 80, 362, 100, { cls: 'h', until: B[4] });
+  tx(T.dettagli - .15, '<em>dettagli</em>', 80, 462, 100, { cls: 'sf', until: B[4] });
+  // 4b · apri il telefono, tutto in ordine
+  tx(T.apri - .08, 'MATTINA', 80, 318, 30, { cls: 'k', until: S('4b') });
+  tx(T.apri - .05, 'Apri il telefono', 80, 362, 100, { cls: 'h', until: T.tutto - .06 });
+  tx(T.tutto - .06, 'Tutto', 80, 362, 100, { cls: 'h', until: S('4b') });
+  tx(T.ordine - .2, '<em>in ordine</em>', 80, 462, 100, { cls: 'sf', until: S('4b') });
+  // chat 1: prenotazione
+  const ws = ['avete', 'posto', 'sabato', 'sera', 'per', 'quattro'].map(w => T[w]);
+  msg('mg1', { who: 'c', t: T.avete - .12, html: ['Avete', 'posto', 'sabato', 'sera', 'per', 'quattro?'].map((w, i) => `<span class="wd" data-t="${ws[i]}">${w}</span>`).join(' ') });
+  msg('mg1', { who: 'a', typing: true, t: T.il, end: T.risponde - .1 });
+  msg('mg1', { who: 'a', t: T.risponde - .1, html: 'Ciao! Controllo subito il calendario.' });
+  msg('mg1', { who: 'a', t: T.propone - .05, html: 'Sabato sera ho due orari liberi:<div class="chips"><span data-t="' + (T.due - .05) + '">20:00</span><span data-t="' + (T.orari - .05) + '" data-sel="' + (T.prende - .25) + '">21:30</span></div>' });
+  msg('mg1', { who: 'c', t: T.prende - .25, html: 'Alle 21:30, grazie!' });
+  msg('mg1', { who: 'a', t: T.prende + .1, html: 'Perfetto. A che nome?' });
+  msg('mg1', { who: 'c', t: T.nome - .05, html: 'Giulia' });
+  // chat 3: preventivo
+  msg('mg3', { who: 'c', t: T.richiesta - .05, html: 'Buongiorno! Mi fate un preventivo per una festa di compleanno?' });
+  msg('mg3', { who: 'a', typing: true, t: T.preventivo + .3, end: T.lass - .05 });
+  msg('mg3', { who: 'a', t: T.lass - .05, html: 'Certo! Le chiedo qualche dettaglio.' });
+  layout('mg1'); layout('mg3');
+  MS.mg1.concat(MS.mg3).forEach(m => { if (!m.typing) ob(m.t, 'pop'); });
+  // slot del calendario
+  [['19:30', 0], ['20:00', 1], ['20:30', 0], ['21:00', 0], ['21:30', 1]].forEach(([o, f], i) => { const d = document.createElement('div'); d.className = 'slot'; d.style.top = (20 + i * 116) + 'px';
+    d.innerHTML = `<span class="o">${o}</span><span class="bar"></span><span class="st">${f ? 'LIBERO' : 'OCCUPATO'}</span>`; $('slots').appendChild(d); SL.push({ d, f, t: T.controlla + .15 + i * .3 }); });
+  SL.forEach(s => ob(s.t, s.f ? 'pop' : ''));
+  // righe del preventivo
+  [['EVENTO', 'Festa di compleanno'], ['GIORNO', 'Venerdì sera'], ['MENU', 'Degustazione'], ['CONTATTO', 'Telefono']].forEach(([l, v], i) => { const d = document.createElement('div'); d.className = 'fr';
+    d.innerHTML = `<span class="l">${l}</span><span class="v"><span>${v}</span></span><span class="bx">${CHK}</span>`; $('frows').appendChild(d); FR.push({ d, t: T.raccoglie + .05 + i * .38 }); ob(T.raccoglie + .05 + i * .38, 'pop'); });
+  ob(T.prepara - .15, 'pop');
+  // notifiche del mattino
+  [['Prenotazione confermata', 'Sabato sera · 4 persone · Giulia', 'cal'], ['Preventivo pronto', 'Festa di compleanno · dettagli raccolti', 'doc'], ['Chat della notte', 'Ogni cliente ha avuto risposta', 'chat']].forEach(([a, b, ic], i) => {
+    const icon = ic === 'cal' ? '<svg width="34" height="34" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#0F1110" stroke-width="2.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#0F1110" stroke-width="2.6" stroke-linecap="round"/></svg>'
+      : ic === 'doc' ? '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="#0F1110" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 12h7M9 16h7" stroke="#0F1110" stroke-width="2.6" stroke-linecap="round"/></svg>'
+      : '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#0F1110"/></svg>';
+    const d = document.createElement('div'); d.className = 'nt'; d.style.top = (290 + i * 130) + 'px';
+    d.innerHTML = `<span class="ic">${icon}</span><span style="min-width:0"><div class="tt">${a}</div><div class="dd">${b}</div></span><span class="ck">${CHK}</span>`; $('nts').appendChild(d);
+    NTS.push({ d, t: T.apri + .1 + i * .3, c: T.tutto + i * .25 }); ob(T.apri + .1 + i * .3, 'pop'); });
+  // il testo delle notifiche non deve uscire: rimpicciolisci se serve
+  NTS.forEach(n => n.d.querySelectorAll('.dd').forEach(e => { let fs = 21; while (e.scrollWidth > 330 && fs > 15) { fs -= 1; e.style.fontSize = fs + 'px'; } }));
+}
+const sub = t => { let n = SC[0][1]; for (const [a, k] of SC) if (t >= a) n = k; return n; };
+const since = t => { let a0 = 0; for (const [a] of SC) if (t >= a) a0 = a; return t - a0; };
+function scenes(t) {
+  const s = sub(t), ls = since(t);
+  ['0a', '0b', '2a', '2c', '3a', '3c', '4a', '4c'].forEach(k => { $('s' + k).style.opacity = s === k ? 1 : 0; });
+  // 0a: il testo è già pieno al primo fotogramma; si muove soltanto
+  if (s === '0a') { $('o1').style.transform = `translateX(${-t * 18}px)`; $('o2').style.transform = `scale(${1 + t * .03})`; $('o3').style.transform = `translateX(${t * 22}px)`;
+    $('col1').style.opacity = Math.floor(t * 2) % 2 ? .25 : 1; $('moon').style.transform = `translateY(${Math.sin(t * 2) * 8}px) rotate(${-10 + t * 6}deg)`; }
+  if (s === '0b') { $('d1').style.transform = `translateY(${(1 - e5(seg(ls, 0, .3))) * 60}px)`; $('d2').style.transform = `translateX(${(1 - e5(seg(ls, .05, .4))) * -80}px)`;
+    ['z1', 'z2', 'z3'].forEach((z, i) => { const p = (ls * .7 + i * .33) % 1; $(z).style.opacity = Math.sin(p * Math.PI); $(z).style.transform = `translate(${p * 40}px,${-p * 90}px) rotate(${-10 + p * 20}deg)`; });
+    $('col2').style.opacity = Math.floor(t * 2) % 2 ? .25 : 1; $('alarm').style.transform = `translateY(${(1 - e5(seg(ls, 0, .35))) * 200}px)`; }
+  if (s === '2a') { const c = $('cal'); c.style.transform = `translateY(${(1 - e5(seg(ls, 0, .4))) * 300}px) rotate(${(1 - e5(seg(ls, 0, .4))) * -4}deg)`;
+    const ys = 110 + 20 + lerp(0, 5 * 116, seg(t, T.controlla + .1, T.controlla + .1 + 5 * .3)); $('scan').style.top = ys + 'px'; $('scan').style.opacity = t < T.controlla + 1.7 ? 1 : 0;
+    SL.forEach(x => { const on = t >= x.t; x.d.className = 'slot' + (on ? (x.f ? ' free' : ' busy') : ''); x.d.style.transform = `scale(${x.f && on ? 1 + .04 * pop(t, x.t, .4) - .0 : 1})`; x.d.querySelector('.st').style.opacity = on ? 1 : 0; }); }
+  if (s === '2c') { const p = pop(t, T.prenot - .06, .45); $('okc').style.transform = `scale(${p}) rotate(${(1 - p) * -30}deg)`; $('okp').style.strokeDashoffset = 200 * (1 - e5(seg(t, T.prenot + .15, T.prenot + .5)));
+    const c = $('okcard'); c.style.transform = `translateY(${(1 - e5(seg(ls, .15, .55))) * 500}px)`; [...c.children].forEach((r, i) => r.style.opacity = seg(t, T.prenot + .2 + i * .12, T.prenot + .4 + i * .12)); }
+  if (s === '3a') { const p = e5(seg(ls, 0, .5)); $('sun').style.transform = `translateY(${(1 - p) * 260 - ls * 30}px) scale(${.8 + p * .3})`;
+    $('hr7').textContent = ls < .12 ? '3' : ls < .2 ? '5' : '7'; $('a2').style.transform = `scale(${1 + ls * .03})`; $('a1').style.transform = `translateX(${-ls * 20}px)`;
+    $('a3').style.opacity = seg(t, T.arriva - .1, T.arriva + .1); }
+  if (s === '3c') { const c = $('form'); c.style.transform = `translateY(${(1 - e5(seg(ls, 0, .4))) * 400}px)`;
+    FR.forEach(r => { const v = r.d.querySelector('.v span'); v.style.clipPath = `inset(0 ${100 - 100 * seg(t, r.t, r.t + .35)}% 0 0)`; const b = r.d.querySelector('.bx'); b.className = 'bx' + (t >= r.t + .3 ? ' on' : ''); b.firstChild.style.opacity = t >= r.t + .3 ? 1 : 0; });
+    const sp = pop(t, T.prepara - .15, .45); const st = $('stp'); st.style.opacity = sp > 0 ? 1 : 0; st.style.transform = `scale(${lerp(2.2, 1, Math.min(1, sp))}) rotate(-6deg)`; }
+  if (s === '4a') { $('sun2').style.transform = `translateY(${(1 - e5(seg(ls, 0, .7))) * 300}px) scale(${.9 + ls * .1})`; $('m2').style.transform = `translateX(${(1 - e5(seg(ls, 0, .35))) * -100}px)`; $('m1').style.transform = `translateY(${(1 - e5(seg(ls, 0, .3))) * 50}px)`; }
+  if (s === '4c') { $('n1').style.transform = `translateY(${(1 - e5(seg(ls, 0, .3))) * 60}px)`; $('n2').style.transform = `scale(${lerp(1.4, 1, e5(seg(t, T.perso - .2, T.perso + .15)))})`; $('n2').style.opacity = seg(t, T.perso - .2, T.perso); $('n3').style.opacity = seg(t, T.notte2 - .25, T.notte2);
+    $('moon2').style.transform = `scale(${pop(t, T.notte2 - .1, .45)}) rotate(${Math.sin(t * 2) * 5}deg)`; $('n3').style.transform = `translateY(${(1 - e5(seg(t, T.notte2 - .25, T.notte2 + .1))) * 40}px)`; }
+}
+function phone(t) {
+  const s = sub(t), ls = since(t), ph = $('ph'); const on = ['0c', '1', '2b', '3b', '4b'].includes(s); ph.style.opacity = on ? 1 : 0; if (!on) return;
+  const pin = e5(seg(ls, 0, .35)); let shake = 0;
+  if (s === '0c') shake = t > T.cliente - .1 && t < T.cliente + .5 ? Math.sin(t * 90) * 10 * (1 - seg(t, T.cliente - .1, T.cliente + .5)) : 0;
+  const wob = Math.sin(t * 1.3) * 4, tilt = Math.sin(t * .9 + 1) * 2.5;
+  let sc = 1; if (s === '1') sc = t < T.il - .06 ? 1 + .07 * e5(seg(t, T.per - .15, T.per + .15)) : 1 + .07 * e5(seg(t, T.risponde - .1, T.risponde + .2)); // punch sul messaggio
+  ph.style.transform = `translate(${shake}px,${(1 - pin) * 600}px) perspective(1800px) rotateY(${wob}deg) rotateX(${tilt}deg) scale(${sc})`;
+  const pg = s === '0c' ? 'p0' : s === '3b' ? 'p3' : s === '4b' ? 'p4' : 'p1';
+  ['p0', 'p1', 'p3', 'p4'].forEach(p => $(p).style.opacity = p === pg ? 1 : 0);
+  $('sbt').textContent = s === '3b' ? '07:00' : s === '4b' ? '' : '03:00';
+  if (pg === 'p0') { const p = pop(t, T.cliente - .1, .45); $('n0').style.opacity = p > 0 ? 1 : 0; $('n0').style.transform = `translateY(${(1 - Math.min(1, p)) * -60}px) scale(${.9 + .1 * p})`; }
+  if (pg === 'p1' || pg === 'p3') chat(pg === 'p1' ? 'mg1' : 'mg3', t);
+  if (pg === 'p4') NTS.forEach(n => { const p = pop(t, n.t, .45); n.d.style.opacity = p > 0 ? 1 : 0; n.d.style.transform = `translateY(${(1 - Math.min(1, p)) * 60}px) scale(${.92 + .08 * p})`;
+    const c = n.d.querySelector('.ck'); c.className = 'ck' + (t >= n.c ? ' on' : ''); c.firstChild.style.opacity = t >= n.c ? 1 : 0; c.style.transform = `scale(${t >= n.c ? 1 + .25 * (1 - seg(t, n.c, n.c + .3)) : 1})`; });
+}
+function chat(box, t) {
+  const L = 728 - 110; let off = 0;
+  MS[box].forEach((m, i) => {
+    const vis = m.typing ? t >= m.t && t < m.end : t >= m.t; const p = pop(t, m.t, .4);
+    m.d.style.opacity = vis ? 1 : 0; m.d.style.transform = `scale(${vis ? Math.max(.01, p) : 0})`;
+    if (m.typing && vis) [...m.d.children].forEach((d, j) => d.style.transform = `translateY(${-Math.max(0, Math.sin(t * 9 - j * .9)) * 8}px)`);
+    if (!m.typing) { const tg = Math.max(0, m.top + m.h - L); off = Math.max(off, tg * e5(seg(t, m.t, m.t + .3))); }
+    else if (vis) { const tg = Math.max(0, m.top + m.h - L); off = Math.max(off, tg * e5(seg(t, m.t, m.t + .3))); }
+    m.d.querySelectorAll('.wd').forEach(w => w.style.opacity = t >= +w.dataset.t - .05 ? 1 : .22);
+    m.d.querySelectorAll('.chips span').forEach(c => { const a = +c.dataset.t; c.style.transform = `scale(${pop(t, a, .4)})`; if (c.dataset.sel) c.className = t >= +c.dataset.sel ? 'sel' : ''; });
+  });
+  $(box).style.transform = `translateY(${-off}px)`;
+}
+function sky(t) {
+  const dawn = seg(t, B[3] - .1, B[3] + .6) * (1 - seg(t, B[4] - .1, B[4] + .4)), day = seg(t, B[4] - .1, B[4] + .5) * (1 - seg(t, T.nessun - .1, T.nessun + .3) * .6);
+  const night = 1 - seg(t, B[3] - .1, B[3] + .8) + seg(t, T.nessun - .1, T.nessun + .3) * .5;
+  $('night').style.opacity = cl(night); $('dawn').style.opacity = dawn; $('day').style.opacity = day;
+  const g = $('stars').getContext('2d'); g.clearRect(0, 0, 1080, 1920); g.globalAlpha = cl(night);
+  for (let i = 0; i < 90; i++) { const x = rnd(i) * 1080, y = rnd(i + 99) * 1920, r = 1 + rnd(i + 7) * 2.6; g.fillStyle = '#E2E8E4'; g.globalAlpha = cl(night) * (.35 + .65 * (Math.sin(t * (2 + rnd(i + 3) * 4) + i) * .5 + .5));
+    g.beginPath(); g.arc(x + Math.sin(t * .3) * 6, y, r, 0, 7); g.fill(); }
+  // ora nell'intestazione
+  const s = sub(t); const c = $('count');
+  const lab = s === '0a' ? '' : s === '5' ? '' : ['3a', '3b', '3c'].includes(s) ? '07:00' : ['4a', '4b'].includes(s) ? 'MATTINA' : s === '4c' ? '' : '03:00';
+  c.innerHTML = lab ? `<i style="opacity:${Math.floor(t * 2) % 2 ? .3 : 1}"></i><b>${lab}</b>` : '';
+}
+function punch(t) { let last = -9; CUTS.forEach(c => { if (t >= c) last = c; }); const p = seg(t, last, last + .3);
+  $('fl').style.opacity = last > 0 ? .14 * (1 - seg(t, last, last + .12)) : 0; return last > 0 ? .05 * (1 - e5(p)) : 0; }
+function wipe(t) { let y = 2400; for (let k = 1; k <= 4; k++) { const p = seg(t, B[k] - .22, B[k] + .26); if (p > 0 && p < 1) y = lerp(2000, -2500, eio(p)); } $('wp').style.transform = `translateY(${y}px) rotate(-4deg)`; }
+function fin(t) {
+  const d = $('fin'), t0 = B[5]; const on = t >= t0 - .25; d.style.opacity = on ? 1 : 0; if (!on) return;
+  d.style.clipPath = `circle(${e5(seg(t, t0 - .25, t0 + .25)) * 130}% at 50% 60%)`;
+  const lg = d.querySelector('.lg'); const lp = e5(seg(t, t0, t0 + .5)); lg.style.opacity = lp; lg.style.transform = `translateY(${(1 - lp) * 40}px)`;
+  [...d.querySelectorAll('.h2 i')].forEach((s, i) => { const a = [T.vuoi - .1, T.ass3 + .2, T.attivita - .25][i]; s.style.transform = `translateY(${(1 - e5(seg(t, a, a + .4))) * 120}%)`; });
+  const dm = d.querySelector('.dm'); const p = pop(t, T.attivita + .1, .5); dm.style.opacity = p > 0 ? 1 : 0; dm.style.transform = `scale(${p})`;
+  const nw = $('nw'); const np = pop(t, T.nottecta - .1, .5); nw.style.transform = `scale(${(.6 + .4 * np) * (1 + .05 * Math.max(0, Math.sin((t - T.nottecta) * 6)) * seg(t, T.nottecta + .5, T.nottecta + .7))}) rotate(${(1 - Math.min(1, np)) * -8}deg)`;
+  const lb = dm.querySelector('.lb'); lb.style.opacity = seg(t, T.prima - .15, T.prima + .1);
+  const sg = d.querySelector('.sig'); sg.style.opacity = seg(t, T.attivita, T.attivita + .35); sg.style.transform = `translateY(${(1 - e5(seg(t, T.attivita, T.attivita + .5))) * 30}px)`;
+}
+window.renderAt = function (t) { const k = scn(t), f = Math.round(t * 30);
+  $('st').style.transform = `scale(${1 + .03 * seg(t, B[k], B[k + 1]) + punch(t)}) translateY(${Math.sin(t * .7) * 6}px)`;
+  $('gridl').style.transform = `translate(${(t * 14) % 120}px,${(t * 22) % 120}px)`;
+  sky(t); scenes(t); phone(t); txRender(t); wipe(t); subs(t, B[5] - .25); fin(t); grain(f); };
+Promise.all(['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"', '800 60px "Inter Tight"', '700 60px "Inter Tight"', '600 60px "Inter Tight"', '500 60px "Inter Tight"', '500 30px "JetBrains Mono"', '400 30px "JetBrains Mono"'].map(x => document.fonts.load(x))).then(() => {
+  build(); window.DURATION = END; });
+</script></body></html>
