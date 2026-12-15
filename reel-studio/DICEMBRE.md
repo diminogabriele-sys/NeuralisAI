@@ -18,9 +18,10 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | dom 13 | 20 | Il pulsante «Mi piace» doveva chiamarsi Awesome | Plastilina | 🗓️ |
 | lun 14 | 22 | Harlem Shake e la classifica Billboard | Editoriale bianco e nero | 🗓️ |
 | mer 16 | carosello | 5 automazioni da attivare prima di gennaio | Stile dell'agenzia | 🗓️ (7 slide in `caroselli/2026-12-16-automazioni-gennaio/`) |
-| gio 17 | 21 | FOMO e il rimedio JOMO | Stampa risograph | 🗓️ |
+| gio 17 | 30 | Whamageddon: se senti Last Christmas sei eliminato | Pixel art arcade | 🗓️ |
 | ven 18 | 28 | Cosa fa un assistente AI alle 3 di notte | Stile dell'agenzia (demo chat) | 🗓️ |
 | dom 20 | 29 | Il regalo per la tua attività: call gratuite (15 posti) | Stile dell'agenzia | 🗓️ |
+| lun 21 | 21 | FOMO e il rimedio JOMO (spostato da gio 17) | Stampa risograph | 🗓️ |
 | mar 22 | Planimetria 2 | Rete e CLI | Reel fornito da Gabriele | 🗓️ |
 | lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
 
@@ -34,6 +35,14 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 2. Il testo grande è sullo schermo dal primo fotogramma, non dopo l'animazione.
 3. Primo cambio di scena entro 1,5 secondi.
 4. Durata totale intorno ai 30 secondi.
+
+## Revisione settimana 10–14 dicembre (fatta il 15)
+Persone raggiunte, interazioni, visione media: Mariah Carey 996, 78, 13 s · Planimetria 1 60, 2, 3 s · «Mi piace» 200, 7, 7 s · Harlem Shake 102, 3, 7 s (dati parziali).
+- Il tema natalizio, attuale e noto a tutti è andato molto meglio. È un solo caso: lo riproviamo con Whamageddon (gio 17).
+- L'apertura rapida da sola non ha alzato la visione media (Harlem Shake, dati parziali).
+- Planimetria 1 perde quasi tutti dopo 3 secondi: mostrare subito la pianta, non la scritta ferma.
+- Ancora nessun commento: chiudere con una domanda a cui si risponde in una parola.
+- Effetti sonori nuovi in `tools/sfx.py`: stile `festa` e bells, buzzer, scratch, rewind, radio, heartbeat, ding, notif, tictac, gameover, levelup, cheer. Alcuni coprono la voce: vedi `reel-30/duck.py`, che li abbassa mentre si parla.
 
 ---
 
@@ -177,3 +186,18 @@ Qual è l'attività che ti ruba più tempo ogni settimana? 👇
 Scrivi REGALO in DM per prenotare la tua call. I posti sono 15.
 
 #automazioni #intelligenzaartificiale #imprenditori #natale #neuralisstudio
+
+## Reel 30 · Whamageddon (gio 17 dicembre)
+Se senti questa canzone prima di Natale, sei eliminato. 🎮🎄
+
+La canzone è "Last Christmas" degli Wham! e il gioco si chiama Whamageddon. Lo inventa un gruppo di amici in Danimarca. Le regole: si parte il 1° dicembre, si resta in gioco finché non la senti e vale solo la versione originale. Le cover non contano.
+
+E mentre mezzo mondo cerca di evitarla, a gennaio 2021 la canzone arriva per la prima volta al numero 1 nel Regno Unito, 36 anni dopo l'uscita.
+
+Il consiglio per la tua attività: una sfida con una regola sola si capisce subito e si racconta da sola. Inventane una per i tuoi clienti.
+
+Tu sei ancora in gioco o sei già fuori? Scrivi DENTRO o FUORI 👇
+
+Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
+
+#whamageddon #lastchristmas #natale #storiadiinternet #neuralisstudio

@@ -1,0 +1,38 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Se senti questa canzone prima di Natale, sei eliminato."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "È Last Christmas, degli Wham. E il gioco si chiama Whamageddon."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Nasce in Danimarca, tra amici. Si parte il primo dicembre. E le cover non contano."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Intanto, nel 2021, la canzone arriva prima nel Regno Unito. Trentasei anni dopo l'uscita."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "E tu? Sei ancora in gioco, o sei già fuori? Scrivilo nei commenti."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Vuoi l'intelligenza artificiale nella tua attività? Link in bio."
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 """Effetti sonori puliti sincronizzati al reel (al posto della musica).
 
   node tools/events.mjs reel.html > events.json
-  python tools/sfx.py events.json sfx.wav --style paper|pixel|clay|riso|clean [--extra parola:kind,parola#2:kind]
+  python tools/sfx.py events.json sfx.wav --style paper|pixel|clay|riso|clean|festa [--extra parola:kind,parola#2:kind]
 
 Gli eventi arrivano da events.mjs: tagli di scena, testi, pezzi che entrano.
 --extra aggiunge effetti su parole precise del parlato (parola#n = n-esima occorrenza, da 1).
@@ -74,6 +74,50 @@ STYLES = {
 }
 EXTRA = {'shutter': shutter, 'click': click, 'thud': thud, 'boing': boing, 'stamp': stamp, 'chime': chime, 'impact': impact,
          'arp': lambda: arp([523, 659, 784, 1047, 1319, 1568]), 'whoosh': whoosh, 'pop': pop, 'paper': paper}
+# ---------- suoni aggiunti il 15 dicembre (stile "festa" e --extra) ----------
+def seq(parts, total):
+    """monta piu' suoni: [(inizio_in_secondi, suono), ...]"""
+    out = np.zeros(int(total * SR))
+    for t, s in parts: i = int(t * SR); s = s[:max(0, len(out) - i)]; out[i:i + len(s)] += s
+    return out
+def bells(g=.26, n=4):  # sonagli da slitta
+    def shake(k):
+        x = tt(.16); s = sum(np.sin(2 * np.pi * f * x + k) for f in (4150, 5230, 6380, 7420)) * .25
+        return (s + hp(R.standard_normal(len(x)), 5000) * .25) * env(len(x), .003, .04)
+    return norm(seq([(i * .11, shake(i) * (1 if i % 2 == 0 else .6)) for i in range(n)], n * .11 + .1), g)
+def buzzer(d=.5, g=.34):  # risposta sbagliata / eliminato
+    x = tt(d); s = np.sign(np.sin(2 * np.pi * 148 * x)) + np.sign(np.sin(2 * np.pi * 157 * x))
+    return norm(onepole(s, 2200) * env(len(x), .004) * np.minimum(1, (d - x) / .04), g)
+def scratch(g=.34):  # graffio di vinile
+    n = int(.34 * SR); u = np.linspace(0, 1, n); fc = 700 + 3800 * np.abs(np.sin(2.5 * np.pi * u))
+    return norm(hp(onepole(R.standard_normal(n), fc), 500) * np.abs(np.sin(2.5 * np.pi * u)) ** .6, g)
+def rewind(d=.5, g=.22):  # nastro riavvolto
+    x = tt(d); f = 500 + 2400 * (x / d) ** 2 + 260 * np.sin(2 * np.pi * 22 * x); s = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    return norm(s * np.sin(np.pi * x / d) ** .6 + bp(R.standard_normal(len(x)), 1500, 5000) * .15, g)
+def radio(d=.6, g=.22):  # ricerca della stazione
+    x = tt(d); f = 900 + 700 * np.sin(2 * np.pi * 2.3 * x); w = np.sin(2 * np.pi * np.cumsum(f) / SR) * .3
+    return norm((bp(R.standard_normal(len(x)), 700, 4500) + w) * np.sin(np.pi * x / d) ** .5, g)
+def heartbeat(g=.45):
+    def b(a):
+        x = tt(.2); f = 75 + 70 * np.exp(-x / .03); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x / .05) * a
+    return norm(seq([(0, b(1)), (.2, b(.7)), (.62, b(1)), (.82, b(.7))], 1.05), g)
+def ding(f=1568, g=.22):
+    x = tt(.9); return norm((np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x / .08)) * env(len(x), .002, .22), g)
+def notif(g=.22): return norm(seq([(0, ding(1175, 1)), (.11, ding(1568, 1))], 1.0), g)
+def tictac(g=.26, n=4): return norm(seq([(i * .22, tick(2300 if i % 2 == 0 else 1600, 1)) for i in range(n)], n * .22), g)
+def gameover(g=.2): return norm(seq([(i * .13, blip(f, .16, 1)) for i, f in enumerate((587, 494, 392, 247))], .62), g)
+def levelup(g=.2): return norm(arp([440, 587, 740, 988], .06, 1), g)
+def cheer(d=1.0, g=.2):  # brusio di pubblico
+    n = int(d * SR); u = np.linspace(0, 1, n); s = sum(bp(R.standard_normal(n), lo, hi) for lo, hi in ((500, 900), (1100, 1900), (2300, 3200)))
+    return norm(s * np.sin(np.pi * u) ** .8 * (1 + .3 * np.sin(2 * np.pi * 9 * u * d)), g)
+
+STYLES['festa'] = dict(
+    cut=lambda i: [whoosh, bells, rewind, scratch, radio][i % 5](),
+    text=lambda i: [lambda: blip(988, .07, .12), lambda: pop(640, 260, .24), lambda: tick(2100, .16), lambda: click(.2)][i % 4](),
+    item=lambda i, a: ding(1319 + 220 * (i % 3), .14) if i % 2 else pop(720, 300, .2))
+EXTRA.update(bells=bells, buzzer=buzzer, scratch=scratch, rewind=rewind, radio=radio, heartbeat=heartbeat, ding=ding, notif=notif,
+             tictac=tictac, gameover=gameover, levelup=levelup, cheer=cheer)
+
 norm_w = lambda w: re.sub(r"[^a-zàèéìòù0-9']", '', w.lower()).replace("'", '')
 
 def main():

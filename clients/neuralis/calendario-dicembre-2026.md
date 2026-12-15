@@ -66,14 +66,14 @@ Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem S
 |---|---|---|---|---|
 | **Lun 14** | 🔥 | Reel | **Harlem Shake: il ballo che ha cambiato la classifica Billboard** | Copione del lotto 3, già verificato: da febbraio 2013 Billboard conta YouTube e la canzone debutta al numero 1. |
 | **Mer 16** | 🎯 | Carosello | **5 automazioni da attivare prima di gennaio** | Risposte automatiche, preventivi, promemoria agli appuntamenti, recensioni, report. Da salvare. |
-| **Gio 17** | 🔥 | Reel | **FOMO, la paura di perderti qualcosa, e il rimedio JOMO** | Copione del lotto 3. Perfetto per le feste: «la gioia di perderti qualcosa». |
+| **Gio 17** | 🔥 | Reel | **Whamageddon: se senti Last Christmas sei eliminato** | Sostituisce FOMO, spostato a lun 21. Già programmato. |
 | **Ven 18** | 🎯 | Reel | **Cosa fa un assistente AI alle 3 di notte mentre tu dormi** | Demo animata di una chat su sito o social. CTA: call gratuita. |
 | **Dom 20** | 🎯 | Post / reel offerta | **Il regalo per la tua attività: un'ora risparmiata al giorno nel 2027** | Offerta: call gratuita di analisi, **15 posti** a dicembre. CTA: «Scrivi REGALO in DM». |
 
 ### Settimana 4 (21–27 dicembre; 24–26 pausa)
 | Data | Tipo | Formato | Tema / gancio | Note |
 |---|---|---|---|---|
-| **Lun 21** | 🔥 | Reel | **Un tweet venduto per 2,9 milioni… e poi rimesso in vendita a 48** | Copione del lotto 3 (Jack Dorsey, NFT, 2021–2022). |
+| **Lun 21** | 🔥 | Reel | **FOMO e il rimedio JOMO** | Spostato da gio 17 (già programmato). Il tweet da 2,9 milioni passa a gennaio. |
 | **Mar 22** | 📐 | Reel | **Planimetria · reel 2 di 3** | Reel fornito da Gabriele. CTA: «Scrivi PLANIMETRIA in DM». |
 | **Mer 23** | 🎯 | Reel | **Quanto costa un sito? La risposta onesta** | Spiega da cosa dipende il prezzo, senza dare cifre. CTA: «Scrivi SITO in DM per un preventivo». |
 | **Dom 27** | 🔥 | Reel | **Un secchio d'acqua ha raccolto milioni** (Ice Bucket Challenge) | Copione del lotto 3, già verificato. Ripartenza leggera dopo Natale. |
