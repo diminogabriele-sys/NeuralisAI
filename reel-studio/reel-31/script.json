@@ -1,0 +1,33 @@
+{
+ "voice": "echo",
+ "tempo": 1.12,
+ "lead": 0.05,
+ "tail": 0.2,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Un cliente disdice un'ora prima. Tavolo perso? No."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "L'assistente AI legge la disdetta e libera il posto."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Poi scrive al primo in lista d'attesa: «Si è liberato un tavolo alle venti e trenta. Lo vuoi?»"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "«Sì!» Tavolo riassegnato. E tu non hai toccato il telefono."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Vuoi un assistente così? Scrivi POSTO in DM: la prima call è gratuita."
+  }
+ ]
+}

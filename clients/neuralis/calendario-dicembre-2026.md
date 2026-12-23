@@ -75,8 +75,8 @@ Il **lotto 3** di novembre (Ice Bucket, tweet NFT, pulsante Like, FOMO, Harlem S
 |---|---|---|---|---|
 | **Lun 21** | 🔥 | Reel | **FOMO e il rimedio JOMO** | Spostato da gio 17 (già programmato). Il tweet da 2,9 milioni passa a gennaio. |
 | **Mar 22** | 📐 | Reel | **Planimetria · reel 2 di 3** | Reel fornito da Gabriele. CTA: «Scrivi PLANIMETRIA in DM». |
-| **Mer 23** | 🎯 | Reel | **Quanto costa un sito? La risposta onesta** | Spiega da cosa dipende il prezzo, senza dare cifre. CTA: «Scrivi SITO in DM per un preventivo». |
-| **Dom 27** | 🔥 | Reel | **Un secchio d'acqua ha raccolto milioni** (Ice Bucket Challenge) | Copione del lotto 3, già verificato. Ripartenza leggera dopo Natale. |
+| **Mer 23** | 🎯 | Reel | **Quanto costa un sito? La risposta onesta** | Spiega da cosa dipende il prezzo, senza dare cifre. CTA: «Scrivi SITO in DM per un preventivo». **Non prodotto: da spostare.** |
+| **Dom 27** | 🎯 | Reel | **La disdetta dell'ultimo minuto: l'assistente AI riassegna il posto** | Sostituisce Ice Bucket (torna tra le riserve). CTA: «Scrivi POSTO in DM». Già programmato. |
 
 ### Settimana 5 (28–31 dicembre): chiusura dell'anno
 | Data | Tipo | Formato | Tema / gancio | Note |

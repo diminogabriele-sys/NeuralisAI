@@ -23,6 +23,7 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | dom 20 | 29 | Il regalo per la tua attività: call gratuite (15 posti) | Stile dell'agenzia | 🗓️ |
 | lun 21 | 21 | FOMO e il rimedio JOMO (spostato da gio 17) | Stampa risograph | 🗓️ |
 | mar 22 | Planimetria 2 | Rete e CLI | Reel fornito da Gabriele | 🗓️ |
+| dom 27 | 31 | La disdetta dell'ultimo minuto (assistente AI) | Stile dell'agenzia (demo chat) | 🗓️ |
 | lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
 
 ## Revisione settimana 3–9 dicembre (fatta il 10)
@@ -43,6 +44,14 @@ Persone raggiunte, interazioni, visione media: Mariah Carey 996, 78, 13 s · Pla
 - Planimetria 1 perde quasi tutti dopo 3 secondi: mostrare subito la pianta, non la scritta ferma.
 - Ancora nessun commento: chiudere con una domanda a cui si risponde in una parola.
 - Effetti sonori nuovi in `tools/sfx.py`: stile `festa` e bells, buzzer, scratch, rewind, radio, heartbeat, ding, notif, tictac, gameover, levelup, cheer. Alcuni coprono la voce: vedi `reel-30/duck.py`, che li abbassa mentre si parla.
+
+## Revisione settimana 16–22 dicembre (fatta il 23)
+Persone raggiunte, interazioni, visione media: carosello 4, 3 · Whamageddon 142, 5, 8 s · assistente AI 146, 5, 9 s · REGALO 101, 2, 4 s · FOMO 40, 0, 5 s · Planimetria 2 42, 2, 4 s (meno di un giorno).
+- Il tema natalizio non basta: Mariah Carey (996) per ora resta un caso isolato.
+- L'assistente AI è il migliore della settimana, di poco: lo riproviamo con il reel 31, più corto (22 s) e con la chat dal primo fotogramma.
+- I caroselli non girano (7 e 4 persone raggiunte).
+- Zero commenti e zero nuovi follower. DM non controllati.
+- `finish.sh` ora abbassa gli effetti mentre si parla (`tools/duck.py`, margine con `FXMARGIN`).
 
 ---
 
@@ -201,3 +210,20 @@ Tu sei ancora in gioco o sei già fuori? Scrivi DENTRO o FUORI 👇
 Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
 
 #whamageddon #lastchristmas #natale #storiadiinternet #neuralisstudio
+
+## Reel 31 · La disdetta dell'ultimo minuto (dom 27 dicembre)
+Un cliente disdice un'ora prima. Il tavolo resta vuoto? Non per forza. 📲
+
+Nel video vedi un esempio di come può lavorare un assistente AI:
+1. Legge la disdetta e libera il posto in calendario.
+2. Scrive alla prima persona in lista d'attesa.
+3. Riceve il sì, conferma e aggiorna la prenotazione.
+
+Vale per un ristorante, ma anche per un parrucchiere, un centro estetico o uno studio: ovunque un appuntamento saltato sia un'ora persa.
+Il consiglio, anche senza AI: tieni una lista d'attesa. Bastano nome, numero e orari preferiti, e una disdetta diventa un'occasione per qualcun altro.
+
+A te quante disdette dell'ultimo minuto capitano in una settimana? 👇
+
+Vuoi un assistente così per la tua attività? Scrivi POSTO in DM: la prima call è gratuita.
+
+#automazioni #assistenteai #ristoranti #piccoleimprese #neuralisstudio

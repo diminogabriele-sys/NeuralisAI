@@ -1,0 +1,198 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 31 · La disdetta dell'ultimo minuto</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+/* Stile dell'agenzia (come reel-28): fondo #0F1110, testo #E2E8E4, lime #C5FF4D. Variante: luce calda da sera in un locale. Rosso solo per la disdetta. */
+:root{--bg:#0F1110;--fg:#E2E8E4;--acid:#C5FF4D;--line:#2D3230;--mute:#9BA49F;--card:#171A18;--red:#FF5A4D}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Inter Tight',sans-serif;color:var(--fg)}
+#room{position:absolute;inset:0}
+#st{position:absolute;inset:0;transform-origin:50% 45%}
+em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:var(--acid);padding-right:.08em}
+#hdr{position:absolute;left:80px;right:80px;top:250px;height:50px;display:flex;justify-content:space-between;align-items:center;z-index:13}
+.logo{display:inline-flex;align-items:baseline;gap:12px}
+.logo .dot{width:14px;height:14px;border-radius:50%;background:var(--acid);transform:translateY(-4px)}
+.logo .w{font-family:'Instrument Serif';font-style:italic;font-size:46px;line-height:1;color:var(--fg)}
+.logo .s{font-family:'JetBrains Mono';font-size:16px;letter-spacing:.2em;color:var(--mute)}
+#demo{font-family:'JetBrains Mono';font-size:26px;letter-spacing:.02em;color:#C9D0CC}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1.04;padding:.04em .16em .14em .04em;margin-left:-.04em;z-index:12}
+.kt>span{display:inline-block}
+.h{word-spacing:.1em;font-weight:800;letter-spacing:-.03em;color:var(--fg)}
+.r{font-weight:800;letter-spacing:-.03em;color:var(--red)}
+.sf{font-family:'Instrument Serif';font-weight:400;letter-spacing:-.01em;color:var(--fg)}
+#ov{position:absolute;inset:0;z-index:12}
+.sc{position:absolute;inset:0;opacity:0;z-index:6}
+/* telefono grande, esce dal bordo in basso */
+#ph{position:absolute;left:120px;top:690px;width:840px;height:1560px;border-radius:96px;background:#1D201E;border:3px solid #4A4339;box-shadow:0 40px 110px rgba(0,0,0,.65),inset 0 0 0 10px #121413;opacity:0;z-index:8;transform-origin:50% 25%}
+#ph .scr{position:absolute;left:18px;top:18px;right:18px;bottom:18px;border-radius:78px;background:#0B0C0B;overflow:hidden}
+#ph .notch{position:absolute;left:50%;top:18px;width:150px;height:30px;margin-left:-75px;border-radius:20px;background:#000;z-index:9}
+.pg{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;left:0;right:0;top:44px;height:112px;display:flex;align-items:center;gap:22px;padding:0 44px;border-bottom:2px solid #232825}
+.av{width:76px;height:76px;border-radius:50%;background:#2C322E;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif';font-style:italic;font-size:46px;color:var(--fg);flex:none}
+.ch .n{font-weight:700;font-size:38px;line-height:1.1}.ch .s{font-family:'JetBrains Mono';font-size:24px;color:var(--mute);margin-top:4px}.ch .s.ac{color:var(--acid)}
+.bub{position:absolute;max-width:690px;padding:22px 32px 28px;font-weight:600;line-height:1.16;opacity:0}
+.bub.c{left:34px;border-radius:40px 40px 40px 10px;background:#2A302C;color:var(--fg);transform-origin:0 100%}
+.bub.a{right:34px;border-radius:40px 40px 10px 40px;background:var(--acid);color:var(--bg);transform-origin:100% 100%}
+.bub .who{display:block;font-family:'JetBrains Mono';font-weight:500;font-size:22px;letter-spacing:.08em;margin-bottom:6px;opacity:.75}
+.bub .mk{border-radius:10px;padding:0 .1em;margin:0 -.1em}
+/* schede */
+.card{position:absolute;left:80px;right:80px;top:690px;height:640px;border-radius:44px;background:rgba(23,26,24,.97);border:2px solid #3B382F;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.hd{position:absolute;left:0;right:0;top:0;height:92px;display:flex;justify-content:space-between;align-items:center;padding:0 40px;border-bottom:2px solid #2A2E2B}
+.hd .t{font-family:'JetBrains Mono';font-weight:500;font-size:30px;letter-spacing:.08em;color:var(--fg)}
+.pill{padding:6px 20px 8px;border-radius:24px;border:2px solid var(--acid);color:var(--acid);font-family:'JetBrains Mono';font-size:26px}
+.slot{position:absolute;left:24px;right:24px;height:96px;border-radius:26px;display:flex;align-items:center;padding:0 26px;gap:26px;border:3px solid transparent;color:#8D9691}
+.slot .o{font-family:'JetBrains Mono';font-weight:500;font-size:40px;width:128px;flex:none}
+.slot .l{font-weight:600;font-size:36px;flex:1;white-space:nowrap}
+.slot .x{font-family:'JetBrains Mono';font-weight:500;font-size:26px;letter-spacing:.02em;white-space:nowrap}
+.slot.hot .x,.slot.red .x,.slot.free .x,.slot.done .x{font-size:32px}.slot.hot{color:var(--fg)}
+.slot.red{border-color:var(--red);background:rgba(255,90,77,.2);color:#fff}.slot.red .x{color:#FF8A80}.slot.red .l{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--red)}
+.slot.free{border-color:var(--acid);background:rgba(197,255,77,.1);color:var(--fg)}.slot.free .x{color:var(--acid)}
+.slot.done{border-color:var(--acid);background:var(--acid);color:var(--bg)}
+.wl{position:absolute;left:24px;right:24px;height:158px;border-radius:34px;display:flex;align-items:center;gap:30px;padding:0 34px;border:3px solid #2A2E2B;color:#9BA49F}
+.wl .p{font-family:'JetBrains Mono';font-weight:500;font-size:44px;width:56px;flex:none}
+.wl .n{font-weight:700;font-size:56px;letter-spacing:-.01em;flex:1}.wl .x{font-family:'JetBrains Mono';font-size:26px}
+.wl.on{background:var(--acid);border-color:var(--acid);color:var(--bg)}
+#sno{background:var(--acid);z-index:20}
+#no{position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:800;font-size:540px;line-height:1;letter-spacing:-.05em;color:var(--bg)}
+#sub{position:absolute;left:0;right:0;top:1356px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:rgba(15,17,16,.97);border:2px solid #4A4F4B;border-radius:26px;color:var(--fg);font-weight:700;font-size:56px;letter-spacing:-.01em;padding:8px 24px 14px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#sub span{display:inline-block;margin:0 .17em;padding:0 .1em;border-radius:10px}
+#sub span.on{background:var(--acid);color:var(--bg)}
+#wp{position:absolute;top:-100px;bottom:-100px;left:0;width:1500px;background:#191510;z-index:25;border-left:26px solid var(--acid);border-right:26px solid #FFB45A;transform:translateX(2400px)}
+#fl{position:absolute;inset:0;background:#FFE3B8;opacity:0;z-index:26}
+#fin{position:absolute;inset:0;background:var(--bg);z-index:40;opacity:0;overflow:hidden}
+#fin .glow{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 45%,rgba(197,255,77,.09),transparent 70%),radial-gradient(1000px 700px at 50% 0%,rgba(255,170,80,.28),transparent 70%)}
+#fin .h2{position:absolute;left:60px;right:60px;top:290px;text-align:center;font-family:'Instrument Serif';font-size:130px;line-height:1.02}
+#fin .h2 span{display:block;overflow:hidden;padding:0 .1em .08em}#fin .h2 i{display:inline-block;font-style:normal}
+#fin .dm{position:absolute;left:80px;right:80px;top:630px;border:3px solid var(--acid);border-radius:44px;padding:30px 40px 42px;background:rgba(197,255,77,.07);text-align:center}
+#fin .w1{font-size:80px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+#fin .nw{display:inline-block;margin:14px 0 12px;background:var(--acid);color:var(--bg);font-weight:800;font-size:200px;line-height:1;letter-spacing:.01em;padding:4px 44px 20px;border-radius:30px}
+#fin .lb{font-size:58px;font-weight:700;color:var(--acid);margin-top:20px;letter-spacing:-.01em}
+#fin .sig{position:absolute;left:0;right:0;top:1310px;text-align:center;font-size:50px;font-weight:500;color:#B4BCB7}#fin .sig b{color:var(--fg);font-weight:700}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.05;mix-blend-mode:screen;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="room" width="1080" height="1920"></canvas>
+<div id="st">
+  <div id="hdr"><span class="logo"><span class="dot"></span><span class="w">Neuralis</span><span class="s">/STUDIO</span></span><span id="demo">Esempio dimostrativo</span></div>
+  <!-- agenda della serata -->
+  <div class="sc" id="sag"><div class="card" id="ag"><div class="hd"><span class="t">AGENDA · STASERA</span><span class="pill" id="agp">ORE 19:30</span></div><div id="slots"></div></div></div>
+  <!-- lista d'attesa -->
+  <div class="sc" id="swl"><div class="card" id="wl"><div class="hd"><span class="t">LISTA D'ATTESA</span><span class="pill">20:30 · PER 4</span></div><div id="wls"></div></div></div>
+  <!-- telefono del titolare a faccia in giù sul tavolo -->
+  <div class="sc" id="sfd"><svg id="fd" style="position:absolute;left:0;top:640px" width="1080" height="720" viewBox="0 0 1080 720">
+    <defs><radialGradient id="tb" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8A5A32"/><stop offset=".6" stop-color="#5A3820"/><stop offset="1" stop-color="#2E1D12"/></radialGradient><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A403C"/><stop offset="1" stop-color="#191C1A"/></linearGradient></defs>
+    <rect x="80" y="30" width="920" height="650" rx="60" fill="url(#tb)"/>
+    <g stroke="#2E1D12" stroke-width="4" opacity=".45"><path d="M80 190H1000M80 355H1000M80 520H1000"/></g>
+    <g transform="translate(790 235)"><circle r="128" fill="#000" opacity=".28" cx="10" cy="16"/><circle r="124" fill="#E2E8E4"/><circle r="84" fill="#F6F3EC"/><circle r="68" fill="#4A2A16"/><circle r="50" fill="none" stroke="#7A4A28" stroke-width="7" opacity=".8"/><rect x="74" y="-15" width="58" height="30" rx="15" fill="#F6F3EC"/></g>
+    <g id="fdp" transform="translate(385 360) rotate(-14)"><rect x="-138" y="-262" width="300" height="556" rx="54" fill="#000" opacity=".35"/><rect x="-150" y="-278" width="300" height="556" rx="54" fill="url(#pb)" stroke="#5C635E" stroke-width="4"/><circle cx="-88" cy="-214" r="28" fill="#0B0C0B" stroke="#6B736E" stroke-width="5"/><circle cx="-14" cy="-214" r="28" fill="#0B0C0B" stroke="#6B736E" stroke-width="5"/><circle cx="44" cy="-214" r="9" fill="#FFE3B8"/></g>
+  </svg></div>
+  <div id="ph"><div class="scr">
+    <div class="pg" id="p0"><div class="ch"><div class="av">C</div><div><div class="n">Cliente</div><div class="s">Tavolo per 4 · ore 20:30</div></div></div><div class="bub c" id="b0" style="top:186px;font-size:70px;opacity:1">Ciao, stasera non riusciamo a venire</div></div>
+    <div class="pg" id="p1"><div class="ch"><div class="av">C</div><div><div class="n">Cliente</div><div class="s ac">Assistente AI attivo</div></div></div><div class="bub c" id="b1" style="top:182px;font-size:54px;opacity:1">Ciao, stasera <span class="mk" id="mk">non riusciamo a venire</span></div><div class="bub a" id="b2" style="top:390px;font-size:50px"><span class="who">ASSISTENTE AI</span>Nessun problema, grazie dell'avviso!</div></div>
+    <div class="pg" id="p2"><div class="ch"><div class="av">S</div><div><div class="n">Sara M.</div><div class="s ac">Prima in lista d'attesa</div></div></div><div class="bub a" id="b3" style="top:180px;font-size:54px"><span class="who">ASSISTENTE AI</span><span id="ws"></span></div><div class="bub c" id="b4" style="top:438px;font-size:110px;padding:14px 54px 26px">Sì!</div></div>
+  </div><div class="notch"></div></div>
+  <div class="sc" id="sno"><div id="no">NO.</div></div>
+</div>
+<div id="ov"></div><div id="wp"></div><div id="fl"></div><div id="sub"></div>
+<div id="fin"><div class="glow"></div>
+  <div class="h2"><span><i>Vuoi un</i></span><span><i>assistente <em>così?</em></i></span></div>
+  <div class="dm"><div class="w1">Scrivi</div><div class="nw" id="nw">POSTO</div><div class="w1">in DM</div><div class="lb">prima call gratuita</div></div>
+  <div class="sig"><b>NeuralisAI</b> · Neuralis Studio</div>
+</div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const OB = []; const ob = (a, anim) => OB.push({ a, anim });
+let T = {}, SC = [], CUTS = [], HOT, WL = [], RED = 1.42;
+function build() {
+  T = { tav: wt('Tavolo', 0, 0), perso: wt('perso'), no: wt('No'), legge: wt('legge'), disd: wt('disdetta'), libera: wt('libera'), posto: wt('posto', 0, 1), scrive: wt('scrive'), primo: wt('primo'), lista: wt('lista'), att: wt("d'attesa"),
+    si: wt('Si', 0, 2), lib: wt('liberato'), tav2: wt('tavolo', 0, 2), vuoi: wt('vuoi', 0, 2), yes: wt('Sì'), tav3: wt('Tavolo', 0, 3), rias: wt('riassegnato'), e: wt('E', 0, 3), tocc: wt('toccato'), scrivi: wt('scrivi'), dm: wt('POSTO', 0, 4) };
+  SC = [[0, 'p0'], [1.25, 'ag'], [T.no - .04, 'no'], [B[1], 'p1'], [T.libera - .12, 'ag'], [B[2], 'wl'], [T.si - .12, 'p2'], [T.tav3 - .08, 'ag'], [T.e - .1, 'fd'], [B[4], 'fin']];
+  CUTS = [1.25, T.libera - .12, T.si - .12, T.tav3 - .08, T.e - .1];
+  const L1 = 340, L2 = 462, Z = 126;
+  // 1 · scritta enorme già piena al fotogramma 0
+  tx(-1, 'DISDETTA.', 76, 312, 196, { cls: 'r', until: T.tav - .06 });
+  tx(-1, '1 ORA PRIMA.', 76, 512, 150, { cls: 'h', until: T.tav - .06 });
+  tx(T.tav - .06, 'Tavolo', 76, 314, 165, { cls: 'h', until: T.no - .04, dur: .2 });
+  tx(T.perso - .05, 'perso?', 76, 474, 165, { cls: 'r', until: T.no - .04, dur: .2 });
+  // 2
+  tx(B[1], "L'AI legge", 76, L1, Z, { cls: 'h', until: T.libera - .12 });
+  tx(T.disd - .15, '<em>la disdetta</em>', 76, L2, 140, { cls: 'sf', until: T.libera - .12 });
+  tx(T.libera - .12, 'Libera', 76, L1, Z, { cls: 'h', until: B[2] });
+  tx(T.libera + .12, '<em>il posto</em>', 76, L2, 140, { cls: 'sf', until: B[2] });
+  // 3
+  tx(B[2], 'Scrive al primo', 76, L1, Z, { cls: 'h', until: T.si - .12 });
+  tx(T.lista - .1, "<em>in lista d'attesa</em>", 76, L2, 140, { cls: 'sf', until: T.si - .12 });
+  tx(T.si - .12, 'Tavolo libero.', 76, L1, Z, { cls: 'h', until: B[3] });
+  tx(T.vuoi - .2, '<em>Lo vuoi?</em>', 76, L2, 140, { cls: 'sf', until: B[3] });
+  // 4
+  tx(B[3], 'Risposta:', 76, L1, Z, { cls: 'h', until: T.tav3 - .08 });
+  tx(B[3] + .1, '<em>«Sì!»</em>', 76, L2, 140, { cls: 'sf', until: T.tav3 - .08 });
+  tx(T.tav3 - .08, 'Tavolo', 76, L1, Z, { cls: 'h', until: T.e - .1 });
+  tx(T.rias - .08, '<em>riassegnato</em>', 76, L2, 150, { cls: 'sf', until: T.e - .1 });
+  tx(T.e - .1, 'Tu non hai', 76, L1, Z, { cls: 'h', until: B[4] - .1 });
+  tx(T.tocc - .12, '<em>toccato il telefono</em>', 76, L2, 136, { cls: 'sf', until: B[4] - .1 });
+  [['19:30', 2], ['20:00', 6], ['20:30', 4], ['21:00', 2], ['21:30', 5]].forEach(([o, n], i) => { const d = document.createElement('div'); d.className = 'slot'; d.style.top = (102 + i * 105) + 'px';
+    d.innerHTML = `<span class="o">${o}</span><span class="l">Tavolo per ${n}</span><span class="x">OCCUPATO</span>`; $('slots').appendChild(d); if (i === 2) HOT = d; });
+  ['Sara M.', 'Luca B.', 'Elena T.'].forEach((n, i) => { const d = document.createElement('div'); d.className = 'wl'; d.style.top = (114 + i * 172) + 'px'; d.innerHTML = `<span class="p">${i + 1}</span><span class="n">${n}</span><span class="x"></span>`; $('wls').appendChild(d); WL.push(d); });
+  // le parole del messaggio si accendono sul parlato
+  $('ws').innerHTML = [['Si è', T.si], ['liberato', T.lib], ['un tavolo', T.tav2 - .15], ['alle 20:30.', wt('alle')], ['Lo vuoi?', T.vuoi - .14]].map(([w, a]) => `<span data-t="${a}" style="white-space:nowrap">${w}</span>`).join(' ');
+  [RED, T.rias].forEach(a => ob(a, '')); ob(T.disd + .28, 'pop'); ob(T.primo - .05, 'pop'); ob(T.yes, 'pop');
+}
+const cur = t => { let k = SC[0]; for (const x of SC) if (t >= x[0]) k = x; return k; };
+const css = (id, o, tr) => { const e = typeof id === 'string' ? $(id) : id; e.style.opacity = o; if (tr) e.style.transform = tr; };
+function scenes(t) {
+  const [a, s] = cur(t), ls = t - a, inn = a === 0 ? 1 : e5(seg(ls, 0, .32));
+  css('sag', s === 'ag' ? 1 : 0); css('swl', s === 'wl' ? 1 : 0); css('sfd', s === 'fd' ? 1 : 0); css('sno', s === 'no' ? 1 : 0);
+  $('demo').style.opacity = s === 'no' ? 0 : 1;
+  if (s === 'ag') {
+    const st = t < RED ? 'hot' : t < T.libera + .02 ? 'red' : t < T.rias ? 'free' : 'done', at = { hot: -9, red: RED, free: T.libera + .02, done: T.rias }[st];
+    HOT.className = 'slot ' + st; HOT.children[1].textContent = st === 'done' ? 'Tavolo per 4 · Sara M.' : 'Tavolo per 4';
+    HOT.children[2].textContent = { hot: 'OCCUPATO', red: 'DISDETTO', free: 'LIBERO', done: 'RIASSEGNATO' }[st];
+    const k = 1 - e5(seg(t, at, at + .35)); HOT.style.transform = `translateX(${st === 'red' ? Math.sin(t * 80) * 14 * k : 0}px) scale(${1 + .08 * k})`;
+    $('ag').style.transform = `translateY(${(1 - inn) * 260}px) rotate(${(1 - inn) * -3}deg) scale(${1 + .012 * ls})`;
+  }
+  if (s === 'wl') { $('wl').style.transform = `translateY(${(1 - inn) * 260}px) scale(${1 + .012 * ls})`;
+    WL.forEach((d, i) => { const on = i === 0 && t >= T.primo - .05, p = e5(seg(ls, .08 + i * .1, .4 + i * .1)); d.className = 'wl' + (on ? ' on' : ''); d.style.opacity = p * (i && t >= T.primo - .05 ? .6 : 1);
+      d.children[2].textContent = on ? 'SCRIVO ORA' : 'IN ATTESA'; d.style.transform = `translateX(${(1 - p) * 120}px) scale(${on ? 1 + .06 * (1 - e5(seg(t, T.primo - .05, T.primo + .3))) : 1})`; }); }
+  if (s === 'fd') { $('fd').style.transform = `translateY(${(1 - inn) * 220}px) scale(${1 + .02 * ls})`; }
+  if (s === 'no') { $('no').style.transform = `scale(${lerp(1.7, 1, e5(seg(ls, 0, .16))) + .03 * ls}) rotate(${-4 + 1.5 * ls}deg)`; }
+  // telefono
+  const on = s[0] === 'p'; css('ph', on ? 1 : 0); if (!on) return;
+  let sh = s === 'p0' ? Math.sin(t * 95) * 9 * (1 - seg(t, .05, .5)) : 0, z = 1 + .02 * ls;
+  if (s === 'p2') z = 1 + .03 * e5(seg(t, T.yes, T.yes + .2));
+  $('ph').style.transform = `translate(${sh}px,${(1 - inn) * 400}px) perspective(2200px) rotateY(${Math.sin(t * 1.3) * 2.5}deg) scale(${z})`;
+  ['p0', 'p1', 'p2'].forEach(p => $(p).style.opacity = p === s ? 1 : 0);
+  if (s === 'p0') $('b0').style.transform = `scale(${1 + .05 * (1 - seg(t, 0, .3))})`;
+  if (s === 'p1') { const m = seg(t, T.legge, T.disd + .2); $('mk').style.background = `linear-gradient(90deg,var(--red) ${m * 100}%,transparent ${m * 100}%)`; bub('b2', t, T.disd + .28); }
+  if (s === 'p2') { bub('b3', t, a + .06); bub('b4', t, T.yes); [...$('ws').children].forEach(w => w.style.opacity = t >= +w.dataset.t - .05 ? 1 : .3); }
+}
+function bub(id, t, a) { const p = pop(t, a, .38); css(id, t >= a ? 1 : 0, `scale(${t >= a ? Math.max(.01, p) : 0})`); }
+// la sala: lampade calde, luci sfocate, tavolini con candela
+function room(t) {
+  const g = $('room').getContext('2d'); g.globalAlpha = 1; let q = g.createLinearGradient(0, 0, 0, 1920); q.addColorStop(0, '#3A2413'); q.addColorStop(.35, '#1E1710'); q.addColorStop(1, '#0F1110'); g.fillStyle = q; g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 26; i++) { const x = rnd(i) * 1080 + Math.sin(t * .5 + i) * 16, y = 330 + rnd(i + 40) * 1200, r = 22 + rnd(i + 80) * 60; g.globalAlpha = .05 + .07 * rnd(i + 9) * (1 + .5 * Math.sin(t * 1.5 + i * 2)); g.fillStyle = i % 6 === 0 ? '#C5FF4D' : i % 2 ? '#FFB45A' : '#FFD79A'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+  [[190, 120], [540, 170], [890, 105]].forEach(([x, y], i) => { const a = Math.sin(t * .9 + i * 1.7) * .035; g.save(); g.translate(x, -20); g.rotate(a);
+    const c = g.createRadialGradient(0, y + 60, 10, 0, y + 60, 430); c.addColorStop(0, 'rgba(255,190,100,.42)'); c.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = c; g.fillRect(-440, y - 380, 880, 900);
+    g.strokeStyle = '#0B0A08'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -40); g.lineTo(0, y); g.stroke(); g.fillStyle = '#FFE3B0'; g.beginPath(); g.arc(0, y + 52, 21, 0, 7); g.fill();
+    g.fillStyle = '#15120E'; g.beginPath(); g.moveTo(-18, y); g.lineTo(18, y); g.quadraticCurveTo(76, y + 18, 82, y + 56); g.lineTo(-82, y + 56); g.quadraticCurveTo(-76, y + 18, -18, y); g.fill(); g.restore(); });
+  [[210, 1640], [870, 1640], [540, 1760]].forEach(([x, y], i) => { const f = 1 + .12 * Math.sin(t * 11 + i * 2) * Math.sin(t * 7 + i); const c = g.createRadialGradient(x, y - 46, 4, x, y - 46, 230 * f); c.addColorStop(0, 'rgba(255,180,90,.45)'); c.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = c; g.fillRect(x - 260, y - 300, 520, 520);
+    g.fillStyle = '#0A0908'; g.beginPath(); g.ellipse(x, y, 170, 26, 0, 0, 7); g.fill(); g.fillRect(x - 9, y, 18, 330); g.fillStyle = '#E8D9BE'; g.fillRect(x - 9, y - 40, 18, 36); g.fillStyle = '#FFD27A'; g.beginPath(); g.ellipse(x, y - 56, 7, 15 * f, 0, 0, 7); g.fill(); });
+}
+function punch(t) { let last = -9; CUTS.forEach(c => { if (t >= c) last = c; }); $('fl').style.opacity = last > 0 ? .16 * (1 - seg(t, last, last + .12)) : 0; return last > 0 ? .05 * (1 - e5(seg(t, last, last + .3))) : 0; }
+function wipe(t) { let x = 2400; for (let k = 1; k <= 3; k++) { const p = seg(t, B[k] - .17, B[k] + .17); if (p > 0 && p < 1) x = lerp(1300, -1800, p); } $('wp').style.transform = `translateX(${x}px) skewX(-8deg)`; }
+function fin(t) {
+  const d = $('fin'), t0 = B[4], on = t >= t0 - .15; d.style.opacity = on ? 1 : 0; if (!on) return;
+  d.style.clipPath = `circle(${e5(seg(t, t0 - .15, t0 + .25)) * 130}% at 50% 50%)`;
+  [...d.querySelectorAll('.h2 span>i')].forEach((s, i) => { s.style.transform = `translateY(${(1 - e5(seg(t, t0 + i * .12, t0 + .35 + i * .12))) * 120}%)`; });
+  const p = pop(t, t0 + .35, .45), dm = d.querySelector('.dm'); css(dm, p > 0 ? 1 : 0, `scale(${p})`);
+  $('nw').style.transform = `scale(${1 + .1 * Math.max(0, Math.sin(seg(t, T.dm - .05, T.dm + .4) * Math.PI)) + .025 * Math.max(0, Math.sin((t - T.dm) * 6)) * seg(t, T.dm + .5, T.dm + .7)})`;
+  const sg = d.querySelector('.sig'); css(sg, seg(t, t0 + .6, t0 + .9), `translateY(${(1 - e5(seg(t, t0 + .6, t0 + 1))) * 30}px)`);
+}
+window.renderAt = function (t) { const k = scn(t);
+  $('st').style.transform = `scale(${1 + punch(t)})`;
+  room(t); scenes(t); txRender(t); wipe(t); subs(t, B[4] - .15); if (cur(t)[1] === 'no') $('sub').style.opacity = 0; fin(t); grain(Math.round(t * 30)); };
+Promise.all(['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"', '800 60px "Inter Tight"', '700 60px "Inter Tight"', '600 60px "Inter Tight"', '500 60px "Inter Tight"', '500 30px "JetBrains Mono"', '400 30px "JetBrains Mono"'].map(x => document.fonts.load(x))).then(() => {
+  build(); window.DURATION = END; });
+</script></body></html>

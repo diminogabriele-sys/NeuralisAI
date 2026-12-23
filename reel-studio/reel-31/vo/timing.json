@@ -1,0 +1,67 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   3.832
+  ],
+  [
+   2,
+   7.466
+  ],
+  [
+   3,
+   12.88
+  ],
+  [
+   4,
+   16.675
+  ],
+  [
+   5,
+   22.255
+  ]
+ ],
+ "duration": 22.255,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo\\clip_00.wav",
+   "dur": 3.38,
+   "text": "Un cliente disdice un'ora prima. Tavolo perso? No."
+  },
+  {
+   "t": 3.882,
+   "file": "vo\\clip_01.wav",
+   "dur": 3.48,
+   "text": "L'assistente AI legge la disdetta e libera il posto."
+  },
+  {
+   "t": 7.516,
+   "file": "vo\\clip_02.wav",
+   "dur": 5.26,
+   "text": "Poi scrive al primo in lista d'attesa: \u00abSi \u00e8 liberato un tavolo alle venti e trenta. Lo vuoi?\u00bb"
+  },
+  {
+   "t": 12.93,
+   "file": "vo\\clip_03.wav",
+   "dur": 3.64,
+   "text": "\u00abS\u00ec!\u00bb Tavolo riassegnato. E tu non hai toccato il telefono."
+  },
+  {
+   "t": 16.725,
+   "file": "vo\\clip_04.wav",
+   "dur": 4.98,
+   "text": "Vuoi un assistente cos\u00ec? Scrivi POSTO in DM: la prima call \u00e8 gratuita."
+  }
+ ],
+ "cues": [
+  3.83,
+  7.47,
+  12.88,
+  16.68
+ ]
+}
