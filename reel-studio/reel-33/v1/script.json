@@ -1,0 +1,9 @@
+{"voice": "echo", "tempo": 1.2, "lead": 0.05, "tail": 0.15, "segments": [
+ {"from": 0, "to": 1, "text": "Il 31 dicembre 1999, il mondo aveva paura di due cifre."},
+ {"from": 1, "to": 2, "text": "Per risparmiare memoria, i computer scrivevano l'anno con due cifre: novantanove."},
+ {"from": 2, "to": 3, "text": "Ma dopo il novantanove arriva zero zero. E per molti programmi era il 1900."},
+ {"from": 3, "to": 4, "text": "Così, per anni, migliaia di programmatori hanno corretto il codice di banche e aerei."},
+ {"from": 4, "to": 5, "text": "A mezzanotte? Quasi niente. Proprio perché l'avevano sistemato prima."},
+ {"from": 5, "to": 6, "text": "Tu te lo ricordi? Sì o no?"},
+ {"from": 6, "to": 7, "text": "Vuoi portare l'AI nella tua attività? Link in bio."}
+]}

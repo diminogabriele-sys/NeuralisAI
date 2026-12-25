@@ -1,4 +1,17 @@
 {
+ "whole": true,
+ "segments_text": [
+  "Il bug del 2000: perch\u00e9 a mezzanotte non \u00e8 crollato niente? Tre trucchi.",
+  "Il problema: l'anno salvato con due cifre. Zero zero meno novantanove? Meno novantanove anni.",
+  "Trucco uno: l'anno a quattro cifre. Sicuro, ma andava cambiato ogni programma.",
+  "Trucco due, il pi\u00f9 usato: la finestra. Da zero zero a quarantanove \u00e8 duemila, sopra \u00e8 millenovecento.",
+  "Trucco tre: i test. Orologi spostati a fine 1999, per vedere cosa si rompeva.",
+  "A mezzanotte? Solo errori buffi: un sito ufficiale americano mostr\u00f2 l'anno diciannovemilacento.",
+  "E il 2000 era bisestile? S\u00ec o no?",
+  "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+ ],
+ "lead": 0.1,
+ "tail": 0.5,
  "warp": [
   [
    0,
@@ -6,84 +19,53 @@
   ],
   [
    1,
-   5.285
+   6.08
   ],
   [
    2,
-   10.901
+   13.42
   ],
   [
    3,
-   16.257
+   19.44
   ],
   [
    4,
-   21.809
+   27.3
   ],
   [
    5,
-   26.567
+   34.08
   ],
   [
    6,
-   28.734
+   41.18
   ],
   [
    7,
-   32.431
+   44.14
+  ],
+  [
+   8,
+   47.776
   ]
  ],
- "duration": 32.431,
+ "duration": 47.776,
  "lines": [
   {
-   "t": 0.05,
+   "t": 0.1,
    "file": "vo/clip_00.wav",
-   "dur": 5.08,
-   "text": "Il 31 dicembre 1999, il mondo aveva paura di due cifre."
-  },
-  {
-   "t": 5.335,
-   "file": "vo/clip_01.wav",
-   "dur": 5.42,
-   "text": "Per risparmiare memoria, i computer scrivevano l'anno con due cifre: novantanove."
-  },
-  {
-   "t": 10.951,
-   "file": "vo/clip_02.wav",
-   "dur": 5.16,
-   "text": "Ma dopo il novantanove arriva zero zero. E per molti programmi era il 1900."
-  },
-  {
-   "t": 16.307,
-   "file": "vo/clip_03.wav",
-   "dur": 5.35,
-   "text": "Cos\u00ec, per anni, migliaia di programmatori hanno corretto il codice di banche e aerei."
-  },
-  {
-   "t": 21.859,
-   "file": "vo/clip_04.wav",
-   "dur": 4.56,
-   "text": "A mezzanotte? Quasi niente. Proprio perch\u00e9 l'avevano sistemato prima."
-  },
-  {
-   "t": 26.617,
-   "file": "vo/clip_05.wav",
-   "dur": 1.97,
-   "text": "Tu te lo ricordi? S\u00ec o no?"
-  },
-  {
-   "t": 28.784,
-   "file": "vo/clip_06.wav",
-   "dur": 3.5,
-   "text": "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+   "dur": 47.18,
+   "text": "Il bug del 2000: perch\u00e9 a mezzanotte non \u00e8 crollato niente? Tre trucchi.\n\nIl problema: l'anno salvato con due cifre. Zero zero meno novantanove? Meno novantanove anni.\n\nTrucco uno: l'anno a quattro cifre. Sicuro, ma andava cambiato ogni programma.\n\nTrucco due, il pi\u00f9 usato: la finestra. Da zero zero a quarantanove \u00e8 duemila, sopra \u00e8 millenovecento.\n\nTrucco tre: i test. Orologi spostati a fine 1999, per vedere cosa si rompeva.\n\nA mezzanotte? Solo errori buffi: un sito ufficiale americano mostr\u00f2 l'anno diciannovemilacento.\n\nE il 2000 era bisestile? S\u00ec o no?\n\nVuoi portare l'AI nella tua attivit\u00e0? Link in bio."
   }
  ],
  "cues": [
-  5.29,
-  10.9,
-  16.26,
-  21.81,
-  26.57,
-  28.73
+  6.08,
+  13.42,
+  19.44,
+  27.3,
+  34.08,
+  41.18,
+  44.14
  ]
 }

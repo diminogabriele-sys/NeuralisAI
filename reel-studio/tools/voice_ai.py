@@ -11,9 +11,10 @@
 # Needs OPENAI_API_KEY in the environment. TTS_MODEL (default gpt-4o-mini-tts) can be overridden.
 import json, os, subprocess, sys, urllib.request, urllib.error
 
-STYLE = ("Parla in italiano madrelingua, con tono discorsivo e naturale, come un creator che racconta una curiosità "
-         "a un amico su Instagram: coinvolto, sorridente, con un filo di stupore nei punti giusti. "
-         "Ritmo VELOCE e incalzante da reel, frasi legate, pause brevissime. Non sembrare uno spot né un lettore di notizie.")
+STYLE = ("Parla in italiano madrelingua con una voce naturale e umana, come una persona vera che racconta "
+         "a un amico una cosa interessante che ha appena scoperto. Ritmo normale, né lento né veloce. "
+         "Piccole pause e respiri naturali tra le frasi, intonazione varia, un leggero sorriso nella voce. "
+         "Niente tono da spot pubblicitario, da annunciatore o da lettura.")
 
 def dur(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode())
@@ -26,8 +27,29 @@ def kokoro_say(text, path, voice):
     if K is None: K = Kokoro(os.path.join(vd, 'kokoro-v1.0.onnx'), os.path.join(vd, 'voices-v1.0.bin'))
     smp, sr = K.create(text, voice=voice, speed=float(os.environ.get('KOKORO_SPEED', 1.12)), lang='it'); sf.write(path, smp, sr)
 
+def speak_whole(sc, wd):
+    """Una sola registrazione per tutto il copione (intonazione continua, cadenza umana).
+    I confini delle scene si ricavano dopo con words.py dai tempi delle parole."""
+    key = os.environ.get('OPENAI_API_KEY') or sys.exit('OPENAI_API_KEY non impostata')
+    model, voice = os.environ.get('TTS_MODEL', 'gpt-4o-mini-tts'), sc.get('voice', 'echo')
+    text = '\n\n'.join(s['text'] for s in sc['segments'])
+    p = os.path.join(wd, 'clip_00.wav'); raw = p + '.raw.wav'
+    body = json.dumps({'model': model, 'voice': voice, 'input': text, 'response_format': 'wav', 'instructions': sc.get('instructions', STYLE)}).encode()
+    req = urllib.request.Request('https://api.openai.com/v1/audio/speech', data=body, headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=300) as r, open(raw, 'wb') as f: f.write(r.read())
+    tempo = float(sc.get('tempo', 1.0)); trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05'
+    af = f'{trim},areverse,{trim},areverse' + (f',atempo={tempo}' if abs(tempo - 1) > 1e-3 else '')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', af, p], check=True); os.remove(raw)
+    d = dur(p); lead, tail = sc.get('lead', 0.1), sc.get('tail', 0.4)
+    tm = {'whole': True, 'segments_text': [s['text'] for s in sc['segments']], 'lead': lead, 'tail': tail,
+          'warp': [[0, 0], [len(sc['segments']), round(lead + d + tail, 3)]], 'duration': round(lead + d + tail, 3),
+          'lines': [{'t': lead, 'file': p, 'dur': round(d, 2), 'text': text}], 'cues': []}
+    json.dump(tm, open(os.path.join(wd, 'timing.json'), 'w'), indent=1)
+    print(f'voce unica {d:.2f}s -> lancia words.py per i confini delle scene')
+
 def speak(script_path, wd):
     sc = json.load(open(script_path)); os.makedirs(wd, exist_ok=True)
+    if sc.get('whole'): return speak_whole(sc, wd)
     engine = os.environ.get('TTS_ENGINE', sc.get('engine', 'openai'))  # 'kokoro' = free offline fallback
     key = os.environ.get('OPENAI_API_KEY') if engine == 'openai' else None
     if engine == 'openai' and not key: sys.exit('OPENAI_API_KEY non impostata (oppure TTS_ENGINE=kokoro per la voce gratuita)')
