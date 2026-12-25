@@ -11,10 +11,9 @@
 # Needs OPENAI_API_KEY in the environment. TTS_MODEL (default gpt-4o-mini-tts) can be overridden.
 import json, os, subprocess, sys, urllib.request, urllib.error
 
-STYLE = ("Parla in italiano madrelingua con una voce naturale e umana, come una persona vera che racconta "
-         "a un amico una cosa interessante che ha appena scoperto. Ritmo normale, né lento né veloce. "
-         "Piccole pause e respiri naturali tra le frasi, intonazione varia, un leggero sorriso nella voce. "
-         "Niente tono da spot pubblicitario, da annunciatore o da lettura.")
+STYLE = ("Parla in italiano madrelingua con una voce calda, piena e avvolgente, vicina al microfono, come una persona vera "
+         "che racconta a un amico una cosa interessante. Tono rilassato e sicuro, ritmo naturale, piccole pause e respiri "
+         "tra le frasi, un leggero sorriso nella voce. Niente tono da spot o da annunciatore.")
 
 def dur(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode())
@@ -31,7 +30,7 @@ def speak_whole(sc, wd):
     """Una sola registrazione per tutto il copione (intonazione continua, cadenza umana).
     I confini delle scene si ricavano dopo con words.py dai tempi delle parole."""
     key = os.environ.get('OPENAI_API_KEY') or sys.exit('OPENAI_API_KEY non impostata')
-    model, voice = os.environ.get('TTS_MODEL', 'gpt-4o-mini-tts'), sc.get('voice', 'echo')
+    model, voice = os.environ.get('TTS_MODEL', 'gpt-4o-mini-tts'), sc.get('voice', 'ash')
     text = '\n\n'.join(s['text'] for s in sc['segments'])
     p = os.path.join(wd, 'clip_00.wav'); raw = p + '.raw.wav'
     body = json.dumps({'model': model, 'voice': voice, 'input': text, 'response_format': 'wav', 'instructions': sc.get('instructions', STYLE)}).encode()

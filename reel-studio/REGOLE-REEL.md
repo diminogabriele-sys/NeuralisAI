@@ -29,7 +29,7 @@ Valgono per **tutti** i reel, compresi quelli della sessione sul PC. Prima di pr
 - **Primo fotogramma:** l'oggetto già in scena e il titolo grande con la promessa («3 ERRORI / CHE FANNO TUTTI»).
 - Una scena per passaggio, un cambio visivo ogni 2–4 secondi.
 - Durata **30–40 s** se il contenuto è denso; mai tempi morti.
-- **Voce umana**: OpenAI «echo» registrata **in un'unica traccia** (`"whole": true` nello `script.json`), **senza accelerazione** (`"tempo": 1.0`), con lo stile «persona vera che racconta a un amico» di `voice_ai.py`. Poi `words.py` allinea le parole e ricava da solo i confini delle scene. Mai voce generata frase per frase o velocizzata: suona robotica.
+- **Voce umana e calda**: OpenAI **«ash»** (scelta da Gabriele il 25 dicembre) registrata **in un'unica traccia** (`"whole": true` nello `script.json`), **senza accelerazione** (`"tempo": 1.0`), con lo stile «persona vera che racconta a un amico» di `voice_ai.py`. Poi `words.py` allinea le parole e ricava da solo i confini delle scene. Mai voce generata frase per frase o velocizzata: suona robotica.
 - Sottotitoli parola per parola.
 
 ## 4. Chiusura
