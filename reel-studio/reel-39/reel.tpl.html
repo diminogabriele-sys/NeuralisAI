@@ -1,0 +1,112 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 39 · 3 messaggi a cui risponde un assistente AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@700&family=Inter+Tight:wght@500;600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--y:#FFC531;--r:#FF4D4D;--g:#3DDC84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0f14;font-family:'Archivo Black',sans-serif}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10;pointer-events:none}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.04;padding-bottom:.06em;font-family:'Archivo Black';letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.kt span{display:inline-block}.kt.y span{color:var(--y)}
+.ban{z-index:11;position:absolute;left:70px;top:250px;font-family:'Archivo Black';font-size:64px;padding:.12em .45em .18em;border-radius:14px;opacity:0;transform-origin:0 50%}
+.ban small{display:block;font-family:'Space Mono';font-size:40px;letter-spacing:.02em;margin-top:.1em}
+.ban.g{background:var(--g);color:#0D0F12}.ban.y{background:var(--y);color:#0D0F12}
+#clock{z-index:11;position:absolute;right:70px;top:250px;background:#0d0f14;border:5px solid var(--y);border-radius:24px;padding:14px 26px;font-family:'Space Mono';font-size:72px;color:#fff;opacity:0}
+#clock small{display:block;font-size:30px;color:var(--y)}
+#q{position:absolute;inset:0;background:rgba(13,15,20,.9);opacity:0;z-index:12}
+#q .t{position:absolute;left:80px;right:80px;top:470px;font-family:'Archivo Black';font-size:116px;color:#fff;line-height:1.02}
+#q .t b{color:var(--y);font-weight:400}
+#q .bt{position:absolute;left:90px;right:90px;height:190px;border-radius:36px;font-family:'Archivo Black';font-size:96px;display:flex;align-items:center;justify-content:center;background:#1C2026;color:#fff;border:8px solid var(--y)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1460px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#0D0F12;font-family:'Archivo Black';font-size:58px;padding:12px 26px 16px;border-radius:18px}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{color:#1C7FD6}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div class="ban" id="ban"></div>
+<div id="clock">23:04<small>☾ LOCALE CHIUSO</small></div>
+<div id="q"><div class="t">Quanti ne ricevi <b>al giorno?</b></div><div class="bt" style="top:960px">MENO DI 10</div><div class="bt" style="top:1190px">PIÙ DI 10</div></div>
+<div id="flash"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+let R, scene, cam, env, phone, SG, ST; const SW = 720, SH = 1520;
+const MS = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(c), roughness: .55, envMap: env, envMapIntensity: .8 }, o));
+function envTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#2e3442'); gr.addColorStop(.5, '#12151b'); gr.addColorStop(1, '#07080a'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.fillRect(140, 70, 260, 90); g.fillStyle = '#ffcf8a'; g.fillRect(640, 90, 200, 120); const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
+function cnv(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function rshape(w, h, r) { const s = new THREE.Shape(); s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return s; }
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  env = new THREE.PMREMGenerator(R).fromEquirectangular(envTex()).texture;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x0d0f14);
+  cam = new THREE.PerspectiveCamera(30, 1080 / 1920, .02, 100);
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x101216, .35));
+  const lamp = new THREE.SpotLight(0xffd8a0, 2.2, 30, .6, .6); lamp.position.set(-3, 8, 3); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); scene.add(lamp); lamp.target.position.set(0, 0, 0); scene.add(lamp.target);
+  const rim = new THREE.DirectionalLight(0x7fa6ff, .6); rim.position.set(4, 3, -4); scene.add(rim);
+  const desk = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), MS(0x3b2a1e, { map: cnv(1024, 1024, (g) => { g.fillStyle = '#3b2a1e'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 600; i++) { g.strokeStyle = `rgba(0,0,0,${rnd(i) * .3})`; g.beginPath(); const y = rnd(i + 1) * 1024; g.moveTo(0, y); g.bezierCurveTo(300, y + 8, 700, y - 8, 1024, y + 3); g.stroke(); } }), roughness: .5 })); desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+  // tazza e taccuino per contesto
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(.45, .4, 1, 32), MS(0xe9e4da, { roughness: .4 })); mug.position.set(2.3, .5, -1.6); scene.add(mug);
+  const book = new THREE.Mesh(new THREE.BoxGeometry(2.2, .14, 3), MS(0x1f3b5a, { roughness: .7 })); book.position.set(-2.6, .07, -1.2); book.rotation.y = .3; scene.add(book);
+  // telefono
+  phone = new THREE.Group(); scene.add(phone);
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rshape(1.9, 3.95, .28), { depth: .16, bevelEnabled: true, bevelSize: .04, bevelThickness: .04, bevelSegments: 4, curveSegments: 16 }), MS(0x2b2f36, { metalness: .85, roughness: .25 })); body.rotation.x = -Math.PI / 2; body.position.y = .02; phone.add(body);
+  const SC = document.createElement('canvas'); SC.width = SW; SC.height = SH; SG = SC.getContext('2d'); ST = new THREE.CanvasTexture(SC); ST.encoding = THREE.sRGBEncoding; ST.anisotropy = 8;
+  const scr = new THREE.Mesh(new THREE.ShapeGeometry(rshape(1.8, 3.82, .24), 16), new THREE.MeshBasicMaterial({ map: ST })); const uv = scr.geometry.attributes.uv; const pos = scr.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 1.8 + .5, pos.getY(i) / 3.82 + .5);
+  scr.rotation.x = -Math.PI / 2; scr.position.y = .225; phone.add(scr);
+  const glass = new THREE.Mesh(new THREE.ShapeGeometry(rshape(1.86, 3.9, .27), 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .08, roughness: .02, envMap: env, envMapIntensity: 1.6, depthWrite: false })); glass.rotation.x = -Math.PI / 2; glass.position.y = .232; phone.add(glass);
+  scene.traverse(o => { if (o.isMesh && !(o.material && o.material.transparent) && !o.material.isMeshBasicMaterial) { o.castShadow = true; o.receiveShadow = true; } });
+}
+// conversazioni: per scena
+function convo(k) { const C = [];
+  if (k === 1) { C.push({ w: 'c', s: 'Ciao, siete aperti?', t: wt('siete') - .2 }); C.push({ w: 'a', s: 'Ciao! Stasera siamo aperti fino alle 23:30. Domani 12–15 e 19–23:30 🕖', t: wt('risponde') + .1 }); }
+  if (k === 2) { C.push({ w: 'c', s: 'Quanto costa?', t: wt('quanto') - .2 }); C.push({ w: 'a', s: 'Ecco il listino aggiornato 👇', t: wt('manda') - .1 }); C.push({ w: 'f', s: 'Listino.pdf', t: wt('listino') + .2 }); }
+  if (k === 3) { C.push({ w: 'c', s: 'Avete posto stasera per 4?', t: wt('avete') - .2 }); C.push({ w: 'g', t: wt('controlla') - .1 }); C.push({ w: 'a', s: 'Alle 20:30 c\'è un tavolo per 4. Lo prenoto?', t: wt('propone') + .1 }); }
+  if (k === 4) { C.push({ w: 'c', s: 'Posso portare il mio pappagallo? 🦜', t: wt('domanda') - .3 }); C.push({ w: 'a', s: 'Bella domanda! Ti passo subito a chi gestisce il locale.', t: wt('passa') - .2 }); C.push({ w: 's', s: 'Chat passata al titolare', t: wt('te') - .1 }); }
+  return C; }
+function wrap(g, s, maxW) { const words = s.split(' '), L = []; let cur = ''; words.forEach(w => { const tt = cur ? cur + ' ' + w : w; if (g.measureText(tt).width > maxW && cur) { L.push(cur); cur = w; } else cur = tt; }); if (cur) L.push(cur); return L; }
+function drawScreen(t, k) { const g = SG; g.fillStyle = '#ECE5DA'; g.fillRect(0, 0, SW, SH);
+  for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(0,0,0,.025)'; g.beginPath(); g.arc(rnd(i) * SW, rnd(i + 7) * SH, 18 + 30 * rnd(i + 2), 0, 7); g.fill(); }
+  g.fillStyle = '#0f1115'; g.fillRect(0, 0, SW, 60); g.fillStyle = '#fff'; g.font = '600 30px "Inter Tight"'; g.fillText(k === 1 ? '23:04' : '18:12', 40, 42); g.textAlign = 'right'; g.fillText('●●●  ▮', SW - 40, 42); g.textAlign = 'left';
+  g.fillStyle = '#16191f'; g.fillRect(0, 60, SW, 130); g.fillStyle = '#1C7FD6'; g.beginPath(); g.arc(90, 125, 42, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 34px "Inter Tight"'; g.textAlign = 'center'; g.fillText('AI', 90, 137); g.textAlign = 'left';
+  g.font = '800 36px "Inter Tight"'; g.fillText('Trattoria da Lia', 150, 118); g.font = '500 26px "Inter Tight"'; g.fillStyle = '#3DDC84'; g.fillText('assistente AI · online', 150, 156);
+  if (k === 0) { // notifiche impilate
+    const N = [['Siete aperti?', 'ogni'], ['Quanto costa?', 'giorno'], ['Avete posto stasera?', 'rispondere']]; N.forEach(([s, w], i) => { const p = e5(seg(t, wt(w) - .3, wt(w) + .1)); if (p <= 0) return; const y = 260 + i * 190 - (1 - p) * 80; g.globalAlpha = p; g.fillStyle = '#fff'; rr(g, 40, y, SW - 80, 160, 30); g.fill(); g.fillStyle = '#7a8594'; g.font = '600 26px "Inter Tight"'; g.fillText('Nuovo messaggio · adesso', 80, y + 52); g.fillStyle = '#111'; g.font = '800 40px "Inter Tight"'; g.fillText(s, 80, y + 112); g.globalAlpha = 1; });
+    const p = pop(t, wt('assistente') - .2, .4); if (p > 0) { g.save(); g.translate(SW / 2, 1020); g.scale(p, p); g.fillStyle = '#1C7FD6'; rr(g, -250, -60, 500, 120, 60); g.fill(); g.fillStyle = '#fff'; g.font = '800 44px "Inter Tight"'; g.textAlign = 'center'; g.fillText('Risponde l\'AI ✓', 0, 16); g.restore(); g.textAlign = 'left'; } }
+  else if (k >= 1 && k <= 4) { let y = 240; convo(k).forEach(m => { const typing = (m.w === 'a' || m.w === 'g') && t > m.t - 1 && t < m.t; if (t < m.t && !typing) return; if (typing) { g.fillStyle = '#fff'; rr(g, SW - 220, y, 180, 80, 36); g.fill(); for (let i = 0; i < 3; i++) { g.fillStyle = `rgba(28,127,214,${.35 + .65 * (Math.sin(t * 9 - i) * .5 + .5)})`; g.beginPath(); g.arc(SW - 175 + i * 45, y + 40, 11, 0, 7); g.fill(); } y += 110; return; }
+      const p = e5(seg(t, m.t, m.t + .25)); g.globalAlpha = p;
+      if (m.w === 'c' || m.w === 'a') { g.font = '500 38px "Inter Tight"'; const L = wrap(g, m.s, 440); const w = Math.max(...L.map(l => g.measureText(l).width)) + 56, h = L.length * 50 + 46; const x = m.w === 'c' ? 40 : SW - 40 - w; g.fillStyle = m.w === 'c' ? '#fff' : '#D4ECFF'; rr(g, x, y, w, h, 28); g.fill(); g.fillStyle = '#111'; L.forEach((l, i) => g.fillText(l, x + 28, y + 56 + i * 50)); if (m.w === 'a') { g.fillStyle = '#1C7FD6'; g.font = '800 22px "Inter Tight"'; g.fillText('AI ✓✓', x + w - 90, y + h - 12); } y += h + 26; }
+      else if (m.w === 'f') { const w = 470, x = SW - 40 - w; g.fillStyle = '#D4ECFF'; rr(g, x, y, w, 130, 28); g.fill(); g.fillStyle = '#E0302C'; rr(g, x + 24, y + 22, 70, 86, 10); g.fill(); g.fillStyle = '#fff'; g.font = '800 24px "Inter Tight"'; g.fillText('PDF', x + 34, y + 74); g.fillStyle = '#111'; g.font = '800 34px "Inter Tight"'; g.fillText(m.s, x + 116, y + 62); g.fillStyle = '#5b6b7e'; g.font = '500 24px "Inter Tight"'; g.fillText('2 pagine', x + 116, y + 98); y += 156; }
+      else if (m.w === 'g') { const w = SW - 120, x = 80; g.fillStyle = '#fff'; rr(g, x, y, w, 300, 28); g.fill(); g.fillStyle = '#111'; g.font = '800 32px "Inter Tight"'; g.fillText('Agenda · stasera', x + 30, y + 52); [['20:00', 'pieno', '#FF4D4D'], ['20:30', 'libero · 4 posti', '#2bb36a'], ['21:00', 'libero', '#2bb36a']].forEach(([h, s, c], i) => { const yy = y + 90 + i * 66; const hi = i === 1 && t > wt('propone'); g.fillStyle = hi ? '#e8f8ee' : '#f4f5f7'; rr(g, x + 24, yy, w - 48, 56, 14); g.fill(); g.fillStyle = '#111'; g.font = '800 30px "Space Mono"'; g.fillText(h, x + 44, yy + 38); g.fillStyle = c; g.font = '800 28px "Inter Tight"'; g.fillText(s, x + 190, yy + 38); }); y += 326; }
+      else if (m.w === 's') { g.font = '600 28px "Inter Tight"'; const w = g.measureText(m.s).width + 60; g.fillStyle = '#FFC531'; rr(g, (SW - w) / 2, y, w, 56, 28); g.fill(); g.fillStyle = '#111'; g.textAlign = 'center'; g.fillText(m.s, SW / 2, y + 38); g.textAlign = 'left'; y += 80; }
+      g.globalAlpha = 1; }); }
+  g.fillStyle = '#fff'; rr(g, 30, SH - 130, SW - 160, 90, 45); g.fill(); g.fillStyle = '#9aa3ad'; g.font = '500 32px "Inter Tight"'; g.fillText('Scrivi un messaggio', 70, SH - 74); g.fillStyle = '#1C7FD6'; g.beginPath(); g.arc(SW - 75, SH - 85, 45, 0, 7); g.fill();
+  ST.needsUpdate = true; }
+function shot(k, t) { const lt = t - B[k], L = (B[k + 1] || END) - B[k], p = eio(cl(lt / L));
+  if (k === 0) return [V(lerp(1.6, .9, p), lerp(8.6, 7.6, p), lerp(5.6, 4.6, p)), V(0, 0, .1)];
+  return [V(lerp(.35, .15, p) * (k % 2 ? 1 : -1), lerp(6.3, 5.9, p), lerp(2.0, 1.75, p)), V(0, 0, -.6)]; }
+function build() {
+  tx(-.4, '3 MESSAGGI', 70, 240, 150, { until: B[1] }); tx(wt('rispondere') - .1, "RISPONDE L'AI", 70, 410, 110, { until: B[1], cls: 'y' });
+}
+const BAN = [[1, '1 · ORARI', 'ANCHE A LOCALE CHIUSO'], [2, '2 · PREZZI', 'LISTINO IN CHAT'], [3, '3 · PRENOTAZIONI', "GUARDA L'AGENDA"], [4, 'E SE È STRANA?', 'LA PASSA A TE']];
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30);
+  drawScreen(t, k);
+  phone.rotation.y = Math.sin(t * .5) * .05; phone.position.y = 0;
+  let [P_, L_] = shot(Math.min(k, 4), t); const bl = e5(seg(t - B[k], 0, .5)); if (k === 1) { const [P0, L0] = shot(0, B[1] - .001); P_ = P0.lerp(P_, bl); L_ = L0.lerp(L_, bl); }
+  cam.position.copy(P_); cam.lookAt(L_); cam.updateProjectionMatrix(); R.render(scene, cam);
+  const b = $('ban'); b.style.opacity = 0; BAN.forEach(([kk, a, s]) => { if (k !== kk) return; b.className = 'ban ' + (kk === 4 ? 'y' : 'g'); b.innerHTML = `${a}<small>${s}</small>`; b.style.opacity = 1; b.style.transform = `scale(${pop(t, B[kk] + .05, .35)})`; });
+  if (k === 4 && t > wt('passa') - .2) { b.className = 'ban g'; b.innerHTML = '✓ PASSA A TE<small>NIENTE RISPOSTE INVENTATE</small>'; b.style.transform = `scale(${pop(t, wt('passa') - .2, .35)})`; }
+  const ck = $('clock'); ck.style.opacity = k === 1 && t > wt('undici') - .2 ? 1 : 0; ck.style.transform = `scale(${pop(t, wt('undici') - .2, .35)})`;
+  const q = $('q'); q.style.opacity = k === 5 ? e5(seg(t, B[5], B[5] + .25)) : 0; const bt = q.querySelectorAll('.bt'); bt[0].style.transform = `scale(${pop(t, wt('meno') - .1, .35)})`; bt[1].style.transform = `scale(${pop(t, wt('più', 0) - .1, .35)})`;
+  $('flash').style.opacity = B.slice(1, 5).some(x => t >= x && t < x + .06) ? .3 : 0;
+  txRender(t); subs(t, B[5]); cta(t, B[6], wt('link') - .6, wt('link') - .2); grain(f);
+};
+Promise.all(['100px "Archivo Black"', '700 40px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"', '500 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { init(); build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

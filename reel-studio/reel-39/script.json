@@ -1,0 +1,44 @@
+{
+ "voice": "ash",
+ "whole": true,
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Tre messaggi che ricevi ogni giorno, e a cui può rispondere un assistente AI al posto tuo."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Uno: siete aperti? Risponde subito con gli orari, anche alle undici di sera."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Due: quanto costa? Manda il listino, senza che tu prenda il telefono."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Tre: avete posto stasera? Controlla l'agenda e propone l'orario libero."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "E se la domanda è strana, passa la chat a te."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Tu quanti messaggi così ricevi al giorno? Meno di dieci o più di dieci?"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "Vuoi un assistente così per la tua attività? Link in bio."
+  }
+ ]
+}

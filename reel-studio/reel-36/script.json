@@ -1,0 +1,49 @@
+{
+ "voice": "ash",
+ "whole": true,
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Ti progetto la rete di un ristorante da sessanta coperti."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Si parte dal rack in ufficio: router, switch e gruppo di continuità."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Tre access point a soffitto: due in sala e uno in cucina."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Quattro telecamere, alimentate dallo stesso cavo di rete."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "E ora il trucco: reti separate. Staff, cassa, telecamere e ospiti."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Così il cliente sul Wi-Fi ospiti naviga, ma la cassa non la vede proprio."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "Nel tuo locale le reti sono separate? Sì o no?"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "text": "Commenta RETE e ti mando lo schema completo in PDF."
+  }
+ ]
+}

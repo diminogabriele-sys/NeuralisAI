@@ -1,0 +1,171 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 36 · La rete di un ristorante da 60 coperti</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--y:#FFC531;--r:#FF4D4D;--g:#3DDC84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101215;font-family:'Archivo Black',sans-serif}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10;pointer-events:none}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.04;padding-bottom:.06em;font-family:'Archivo Black';letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.kt span{display:inline-block}.kt.y span{color:var(--y)}
+.ban{z-index:11;position:absolute;left:70px;top:250px;font-family:'Archivo Black';font-size:64px;padding:.12em .45em .18em;border-radius:14px;opacity:0;transform-origin:0 50%}
+.ban small{display:block;font-family:'Space Mono';font-size:40px;letter-spacing:.02em;margin-top:.1em}
+.ban.r{background:var(--r);color:#fff}.ban.g{background:var(--g);color:#0D0F12}.ban.y{background:var(--y);color:#0D0F12}
+.lab{z-index:11;position:absolute;font-family:'Space Mono';font-size:34px;color:#0E1013;background:#fff;padding:.15em .5em .2em;border-radius:10px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%)}
+.lab.r{background:var(--r);color:#fff}.lab.g{background:var(--g)}.lab.b{background:#1C7FD6;color:#fff}.lab.p{background:#8B5CF6;color:#fff}.lab.o{background:#E0832B;color:#fff}
+#leg{z-index:11;position:absolute;left:60px;right:60px;top:1250px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+#leg div{font-family:'Archivo Black';font-size:40px;color:#fff;padding:.18em .55em .24em;border-radius:14px;opacity:0}
+#q{position:absolute;inset:0;background:rgba(16,18,21,.9);opacity:0;z-index:12}
+#q .t{position:absolute;left:80px;right:80px;top:500px;font-family:'Archivo Black';font-size:124px;color:#fff;line-height:1.02}
+#q .t b{color:var(--y);font-weight:400}
+#q .bt{position:absolute;top:1010px;width:400px;height:250px;border-radius:40px;font-family:'Archivo Black';font-size:160px;display:flex;align-items:center;justify-content:center}
+#q .yy{left:90px;background:var(--g);color:#0D0F12}#q .nn{right:90px;background:var(--r);color:#fff}
+#c3{position:absolute;inset:0;background:#F4F1EA;z-index:40;opacity:0;font-family:'Inter Tight',sans-serif}
+#c3 .k{position:absolute;left:80px;top:260px;color:#0D0F12;font-weight:800;font-size:110px;letter-spacing:-.035em;line-height:1}
+#c3 .w{position:absolute;left:70px;top:390px;background:#1C7FD6;color:#fff;font-family:'Archivo Black';font-size:230px;padding:0 .2em .06em;border-radius:30px;line-height:1.05}
+#c3 .s{position:absolute;left:80px;right:80px;top:700px;color:#0D0F12;font-weight:800;font-size:66px;letter-spacing:-.02em;line-height:1.08}
+#c3 img{position:absolute;left:110px;top:900px;width:860px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.28);transform-origin:50% 0}
+#c3 .br{position:absolute;left:0;right:0;top:1500px;text-align:center;color:#5B6B7E;font-weight:600;font-size:40px}#c3 .br b{color:#0D0F12;font-weight:800}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1460px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#0D0F12;font-family:'Archivo Black';font-size:58px;padding:12px 26px 16px;border-radius:18px}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{color:#1C7FD6}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div class="ban" id="ban"></div>
+<div id="leg"><div style="background:#2F9E62">STAFF</div><div style="background:#E0832B">CASSA</div><div style="background:#8B5CF6">TELECAMERE</div><div style="background:#1C7FD6">OSPITI</div></div>
+<div id="q"><div class="t">Nel tuo locale le reti sono <b>separate?</b></div><div class="bt yy">SÌ</div><div class="bt nn">NO</div></div>
+<div id="c3"><div class="k">Commenta</div><div class="w">RETE</div><div class="s">e ti mando lo schema completo in PDF</div><img src="schema-1.png"><div class="br">Progetto di esempio · <b>Planimetria</b> · Neuralis Studio</div></div>
+<div id="flash"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+let R, scene, cam, env, G; const O = { cables: [], dev: [] };
+const COL = { staff: 0x2F9E62, cassa: 0xE0832B, cam: 0x8B5CF6, wifi: 0x1C7FD6, neu: 0xD5DBE2 };
+const MS = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(c), roughness: .55, envMap: env, envMapIntensity: .7 }, o));
+function envTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#3a3e46'); gr.addColorStop(.5, '#16181c'); gr.addColorStop(1, '#090a0c'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.fillRect(140, 80, 280, 100); g.fillRect(640, 60, 240, 70); const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
+function cnv(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// coordinate di pianta (x lungo 20 m, z 12 m) -> gruppo ruotato di 90° per il verticale
+const W = (x, y, z) => G.localToWorld(V(x, y, z));
+function cable(pts, color, y = .05) { const cp = new THREE.CurvePath(); for (let i = 0; i < pts.length - 1; i++) cp.add(new THREE.LineCurve3(V(pts[i][0], y, pts[i][1]), V(pts[i + 1][0], y, pts[i + 1][1]))); const segs = 240, rad = 8;
+  const m = new THREE.Mesh(new THREE.TubeGeometry(cp, segs, .055, rad, false), new THREE.MeshStandardMaterial({ color: lin(COL.neu), emissive: lin(COL.neu), emissiveIntensity: .25, roughness: .4 })); G.add(m); const c = { m, segs, rad, color, a: 0, z: 0, tint: 0 }; O.cables.push(c); return c; }
+function ring(x, z, color, r = .9) { const m = new THREE.Mesh(new THREE.RingGeometry(r * .78, r, 48), new THREE.MeshBasicMaterial({ color: lin(color), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(x, .03, z); G.add(m); return m; }
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  env = new THREE.PMREMGenerator(R).fromEquirectangular(envTex()).texture;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x101215);
+  cam = new THREE.PerspectiveCamera(40, 1080 / 1920, .05, 300);
+  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x1a1c20, .6));
+  const key = new THREE.DirectionalLight(0xfff0dc, 1.35); key.position.set(-8, 18, 10); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 }); key.shadow.bias = -.0005; scene.add(key);
+  G = new THREE.Group(); G.rotation.y = Math.PI / 2; scene.add(G); G.updateMatrixWorld();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(21, .3, 13), MS(0x22252b, { roughness: .9 })); base.position.y = -.16; G.add(base);
+  const wood = cnv(1024, 1024, (g) => { g.fillStyle = '#9a7350'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 32; i++) { g.fillStyle = i % 2 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.04)'; g.fillRect(0, i * 32, 1024, 31); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, i * 32 + 31, 1024, 1); } }); wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(3, 2);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 12), MS(0x9a7350, { map: wood, roughness: .65 })); fl.rotation.x = -Math.PI / 2; fl.position.y = .001; G.add(fl);
+  const tile = cnv(256, 256, (g) => { g.fillStyle = '#d8dde2'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#b9c0c8'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 256); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(256, i * 64); g.stroke(); } }); tile.wrapS = tile.wrapT = THREE.RepeatWrapping; tile.repeat.set(4, 5);
+  const kf = new THREE.Mesh(new THREE.PlaneGeometry(6.11, 7.78), MS(0xd8dde2, { map: tile, roughness: .5 })); kf.rotation.x = -Math.PI / 2; kf.position.set(6.94, .004, -2.11); G.add(kf);
+  const wallM = MS(0xF2F0EC, { roughness: .85, envMapIntensity: .3 }); const H = 1.1;
+  const wall = (x1, z1, x2, z2) => { const L = Math.hypot(x2 - x1, z2 - z1); const m = new THREE.Mesh(new THREE.BoxGeometry(L + .15, H, .15), wallM); m.position.set((x1 + x2) / 2, H / 2, (z1 + z2) / 2); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); G.add(m); };
+  wall(-10, -6, 10, -6); wall(10, -6, 10, 6); wall(10, 6, -2, 6); wall(-5.5, 6, -10, 6); wall(-10, 6, -10, -6);
+  wall(3.89, -6, 3.89, -3.4); wall(3.89, -2.3, 3.89, 1.78); wall(3.89, 1.78, 4.9, 1.78); wall(6.1, 1.78, 7.7, 1.78); wall(8.9, 1.78, 10, 1.78); wall(6.94, 1.78, 6.94, 6); wall(.56, 2.89, 3.89, 2.89);
+  // tavoli 15 x 4 posti
+  const tw = MS(0xE9E2D6, { roughness: .6 }), ch = MS(0x3b3f46, { roughness: .6 });
+  const T = [[70, 90], [160, 90], [250, 90], [340, 90], [430, 90], [70, 180], [160, 180], [250, 180], [340, 180], [430, 180], [70, 270], [160, 270], [250, 270], [340, 270], [70, 360]].map(([sx, sy]) => [(sx - 380) / 36, (sy - 236) / 36]);
+  T.forEach(([x, z]) => { const t = new THREE.Mesh(new THREE.BoxGeometry(1.1, .08, 1.1), tw); t.position.set(x, .75, z); G.add(t); const lg = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .72, 8), ch); lg.position.set(x, .36, z); G.add(lg); [[0, .8], [0, -.8], [.8, 0], [-.8, 0]].forEach(([a, b]) => { const c = new THREE.Mesh(new THREE.BoxGeometry(.42, .45, .42), ch); c.position.set(x + a, .23, z + b); G.add(c); }); });
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.05, .6), MS(0x5b3b22, { roughness: .5 })); bar.position.set(2.0, .52, 4.4); G.add(bar);
+  const kit1 = new THREE.Mesh(new THREE.BoxGeometry(5, .95, .65), MS(0xC9CED4, { metalness: .8, roughness: .3 })); kit1.position.set(6.94, .47, -5.4); G.add(kit1); const kit2 = new THREE.Mesh(new THREE.BoxGeometry(.65, .95, 4.8), MS(0xC9CED4, { metalness: .8, roughness: .3 })); kit2.position.set(9.4, .47, -2.2); G.add(kit2);
+  // rack nell'ufficio
+  O.rackP = [6.3, 4.9]; const rack = new THREE.Group(); const rm = MS(0x15171b, { roughness: .4, metalness: .4 }); [[-.37, -.32], [.37, -.32], [-.37, .32], [.37, .32]].forEach(([a, b]) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.06, 1.9, .06), rm); p.position.set(a, .95, b); rack.add(p); }); [0.03, 1.87].forEach(y => { const p = new THREE.Mesh(new THREE.BoxGeometry(.8, .06, .7), rm); p.position.y = y; rack.add(p); });
+  const unit = (c, y, leds) => { const u = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.66, .2, .6), MS(c, { roughness: .35 })); u.add(b); for (let i = 0; i < leds; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(.03, .03, .01), new THREE.MeshBasicMaterial({ color: 0x3DDC84 })); l.position.set(-.27 + i * .045, .03, -.305); u.add(l); } u.position.set(0, y, 0); rack.add(u); return u; };
+  O.uRouter = unit(0xF2F3F5, 1.55, 4); O.uSwitch = unit(0x24272d, 1.25, 12); O.uUps = unit(0x5d636b, .45, 2); O.uUps.scale.y = 2.2;
+  rack.position.set(O.rackP[0], 0, O.rackP[1]); rack.rotation.y = Math.PI; G.add(rack); O.rack = rack;
+  // access point
+  O.ap = [[-2.78, -.3], [0, -2.67], [6.39, -1.28]].map(([x, z]) => { const g = new THREE.Group(); const d = new THREE.Mesh(new THREE.CylinderGeometry(.32, .36, .08, 32), MS(0xF4F5F7, { roughness: .3 })); g.add(d); const l = new THREE.Mesh(new THREE.TorusGeometry(.2, .02, 8, 32), new THREE.MeshBasicMaterial({ color: 0x5fb4ff })); l.rotation.x = Math.PI / 2; l.position.y = -.05; g.add(l); const pole = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 2.2, 6), MS(0x9aa3ad)); pole.position.y = -1.1; g.add(pole);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: lin(COL.wifi), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); dome.position.set(x, 0, z); G.add(dome);
+    g.position.set(x, 2.25, z); G.add(g); return { g, dome, x, z }; });
+  // telecamere
+  O.cams = [[-9.75, 5.6, -.7], [-9.75, -5.7, .7], [3.6, -5.7, 2.3], [9.75, -5.7, 2.3]].map(([x, z, r]) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.42, .2, .2), MS(0xF4F5F7, { roughness: .3 })); g.add(b); const lens = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .04, 16), MS(0x111111, { roughness: .1 })); lens.rotation.z = Math.PI / 2; lens.position.x = .22; g.add(lens);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: lin(COL.cam), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); cone.rotation.z = Math.PI / 2; cone.position.x = 2.7; g.add(cone);
+    g.position.set(x, 1.35, z); g.rotation.y = r; g.rotation.z = -.25; G.add(g); return { g, cone, x, z }; });
+  // cassa e PC
+  const cassa = new THREE.Group(); const cs = new THREE.Mesh(new THREE.BoxGeometry(.5, .32, .38), MS(0x2a2d33, { roughness: .4 })); cassa.add(cs); const scr = new THREE.Mesh(new THREE.BoxGeometry(.4, .28, .03), new THREE.MeshBasicMaterial({ color: 0xffb36b })); scr.position.set(0, .3, -.05); scr.rotation.x = -.3; cassa.add(scr); cassa.position.set(2.58, 1.2, 4.3); G.add(cassa); O.cassa = cassa;
+  const pc = new THREE.Group(); const mon = new THREE.Mesh(new THREE.BoxGeometry(.6, .4, .04), MS(0x1b1e23)); mon.position.y = .3; pc.add(mon); const desk = new THREE.Mesh(new THREE.BoxGeometry(1.2, .06, .6), MS(0xd9d2c6)); pc.add(desk); pc.position.set(4.94, .75, 5.2); G.add(pc); O.pc = pc;
+  // ospite con il telefono
+  O.guest = [-3.6, .94]; const ph = new THREE.Mesh(new THREE.BoxGeometry(.22, .44, .03), new THREE.MeshBasicMaterial({ color: 0x8fd0ff })); ph.position.set(O.guest[0], 1.6, O.guest[1]); G.add(ph); O.phone = ph;
+  // anelli colorati sotto ai dispositivi (VLAN)
+  O.rings = { staff: [ring(4.94, 5.2, COL.staff, 1)], cassa: [ring(2.58, 4.3, COL.cassa, .9)], cam: O.cams.map(c => ring(c.x + (c.x < 0 ? .6 : -.6), c.z + (c.z < 0 ? .6 : -.6), COL.cam, .7)), wifi: O.ap.map(a => ring(a.x, a.z, COL.wifi, .8)) };
+  // cavi dal rack
+  const [rx, rz] = O.rackP;
+  O.cAP = [cable([[rx, rz], [5.2, rz], [5.2, .4], [-2.78, .4], [-2.78, -.3]], COL.wifi), cable([[rx, rz], [5.35, rz], [5.35, .25], [3.6, .25], [3.6, -2.67], [0, -2.67]], COL.wifi), cable([[rx, rz], [5.5, rz], [5.5, -1.28], [6.39, -1.28]], COL.wifi)];
+  O.cCam = [cable([[rx, rz], [rx, 5.75], [-9.75, 5.75], [-9.75, 5.6]], COL.cam, .07), cable([[rx, rz], [rx, 5.85], [-9.85, 5.85], [-9.85, -5.7]], COL.cam, .08), cable([[rx, rz], [4.1, rz], [4.1, -5.75], [3.6, -5.75]], COL.cam), cable([[rx, rz], [7.2, rz], [7.2, 1.6], [9.75, 1.6], [9.75, -5.7]], COL.cam)];
+  O.cCassa = cable([[rx, rz], [4.0, rz], [4.0, 4.3], [2.58, 4.3]], COL.cassa, .09); O.cPC = cable([[rx, 5.2], [4.94, 5.2]], COL.staff, .09);
+  // prova: arco verso internet e arco bloccato verso la cassa
+  const [gx, gz] = O.guest; const arc = (a, b, h) => new THREE.QuadraticBezierCurve3(V(a[0], 1.8, a[1]), V((a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2), V(b[0], b[2], b[1]));
+  O.arcNet = new THREE.Mesh(new THREE.TubeGeometry(arc([gx, gz], [gx - 1, gz, 4.5], 4), 120, .07, 8, false), new THREE.MeshBasicMaterial({ color: 0x3DDC84 })); G.add(O.arcNet);
+  O.arcCas = new THREE.Mesh(new THREE.TubeGeometry(arc([gx, gz], [2.58, 4.3, 1.6], 3.6), 120, .07, 8, false), new THREE.MeshBasicMaterial({ color: 0xFF4D4D })); G.add(O.arcCas);
+  O.block = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.6, 1.6), new THREE.MeshBasicMaterial({ color: 0xFF4D4D, transparent: true, opacity: .55 })); const bp = arc([gx, gz], [2.58, 4.3, 1.6], 3.6).getPoint(.55); O.block.position.copy(bp); O.block.lookAt(G.localToWorld(V(2.58, 1.6, 4.3))); G.add(O.block); O.blockP = bp;
+  scene.traverse(o => { if (o.isMesh && !(o.material && o.material.transparent) && !(o.material && o.material.isMeshBasicMaterial)) { o.castShadow = true; o.receiveShadow = true; } });
+}
+function grow(c, p) { const n = Math.floor(cl(p) * c.segs) * c.rad * 6; c.m.geometry.setDrawRange(0, n); c.m.visible = n > 0; }
+function tint(c, k) { const col = lin(COL.neu).lerp(lin(c.color), k); c.m.material.color.copy(col); c.m.material.emissive.copy(col); c.m.material.emissiveIntensity = .25 + .35 * k; }
+function shot(k, t) { const lt = t - B[k], L = (B[k + 1] || END) - B[k], p = eio(cl(lt / L));
+  if (k === 0) return [V(lerp(2, 0, p), lerp(25, 23, p), lerp(17, 15.5, p)), V(0, 0, .3)];
+  if (k === 1) return [V(lerp(9.6, 8.6, p), lerp(4.2, 3.6, p), lerp(-2.4, -3.0, p)), V(4.9, 1.0, -6.3)];
+  if (k === 2) return [V(lerp(2, 1, p), lerp(21, 20, p), lerp(14, 13, p)), V(0, 0, -1)];
+  if (k === 3) return [V(lerp(-1, 0, p), lerp(25, 24, p), lerp(15, 14, p)), V(0, 0, 0)];
+  if (k === 4) return [V(0, lerp(27, 26, p), lerp(9, 8, p)), V(0, 0, -.3)];
+  return [V(lerp(2.4, 2.0, p), lerp(17, 16, p), lerp(11.5, 10.8, p)), V(2.4, .8, .6)]; }
+const LAB = []; function lab(a, z, text, fn, cls = '') { const d = document.createElement('div'); d.className = 'lab ' + cls; d.textContent = text; $('ov').appendChild(d); LAB.push({ d, a, z, fn }); }
+function labRender(t) { LAB.forEach(L => { const on = t >= L.a && t < L.z; L.d.style.opacity = on ? 1 : 0; if (!on) return; const v = L.fn().project(cam); L.d.style.left = ((v.x + 1) / 2 * 1080) + 'px'; L.d.style.top = ((1 - v.y) / 2 * 1920 - 14) + 'px'; L.d.style.transform = `translate(-50%,-100%) scale(${pop(t, L.a, .35)})`; }); }
+function build() {
+  tx(-.4, 'LA RETE DI UN', 70, 240, 120, { until: B[1] }); tx(-.4, 'RISTORANTE', 70, 380, 150, { until: B[1], cls: 'y' }); tx(wt('sessanta') - .1, 'DA 60 COPERTI', 70, 560, 96, { until: B[1] });
+  tx(B[1] - .05, 'IL RACK', 70, 240, 150, { until: B[2] });
+  lab(wt('router') - .1, B[2], 'ROUTER', () => W(6.3, 1.55, 4.55)); lab(wt('switch') - .1, B[2], 'SWITCH', () => W(6.3, 1.25, 4.55)); lab(wt('gruppo') - .1, B[2], 'UPS', () => W(6.3, .45, 4.55));
+  tx(B[2] - .05, '3 ACCESS POINT', 70, 240, 120, { until: B[3] }); tx(wt('soffitto') - .1, 'A SOFFITTO', 70, 390, 96, { until: B[3], cls: 'y' });
+  tx(B[3] - .05, '4 TELECAMERE', 70, 240, 130, { until: B[4] }); tx(wt('stesso') - .1, 'DATI + CORRENTE', 70, 400, 96, { until: B[4], cls: 'y' }); tx(wt('cavo') - .1, 'POE', 70, 520, 96, { until: B[4] });
+  tx(B[4] - .05, 'IL TRUCCO', 70, 240, 150, { until: B[5] }); tx(wt('reti') - .1, 'RETI SEPARATE', 70, 420, 110, { until: B[5], cls: 'y' });
+  lab(wt('cliente') - .1, B[6], 'WI-FI OSPITI', () => W(O.guest[0], 2.1, O.guest[1]), 'b'); lab(wt('naviga') - .1, B[6], 'INTERNET ✓', () => W(O.guest[0] - 2.2, 2.6, O.guest[1] + 1.2), 'g');
+  lab(wt('cassa', 1) - .2, B[6], 'CASSA', () => W(2.58, 2.0, 4.3), 'o'); lab(wt('non', 0) - .1, B[6], '✗ BLOCCATO', () => O.blockP.clone().applyMatrix4(G.matrixWorld).add(V(0, 1.1, 0)), 'r');
+}
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30);
+  // rack e apparati
+  const rk = pop(t, wt('rack') - .2, .5); O.rack.scale.setScalar(Math.max(.001, rk)); O.rack.visible = rk > .001;
+  [[O.uRouter, 'router'], [O.uSwitch, 'switch'], [O.uUps, 'gruppo']].forEach(([u, w]) => { const p = e5(seg(t, wt(w) - .15, wt(w) + .35)); u.position.z = (1 - p) * 1.6; u.visible = p > 0; });
+  // access point: sala, sala, cucina
+  const apT = [wt('due') - .3, wt('sala') - .2, wt('cucina') - .3];
+  O.ap.forEach((a, i) => { const p = pop(t, apT[i], .45); a.g.scale.setScalar(Math.max(.001, p)); a.g.visible = p > .001; const d = e5(seg(t, apT[i] + .2, apT[i] + 1.2)); a.dome.scale.set(3.6 * d + .001, 2.2 * d + .001, 3.6 * d + .001); a.dome.material.opacity = d * (k >= 5 ? .05 : .12); grow(O.cAP[i], seg(t, apT[i] - .4, apT[i] + .4)); });
+  const camT = [wt('quattro') - .1, wt('quattro') + .35, wt('quattro') + .8, wt('telecamere') + .7];
+  O.cams.forEach((c, i) => { const p = pop(t, camT[i], .45); c.g.scale.setScalar(Math.max(.001, p)); c.g.visible = p > .001; c.cone.material.opacity = e5(seg(t, camT[i] + .2, camT[i] + .8)) * (k === 3 ? .16 : .06); grow(O.cCam[i], seg(t, wt('alimentate') - .2 + i * .25, wt('cavo') + i * .2)); });
+  // VLAN: cassa e PC compaiono con le parole, i cavi si colorano
+  const sT = wt('staff'), cT = wt('cassa'), tT = wt('telecamere', 1), oT = wt('ospiti');
+  const pcp = pop(t, sT - .2, .4); O.pc.scale.setScalar(Math.max(.001, pcp)); O.pc.visible = pcp > .001; grow(O.cPC, seg(t, sT - .2, sT + .3));
+  const csp = pop(t, cT - .2, .4); O.cassa.scale.setScalar(Math.max(.001, csp)); O.cassa.visible = csp > .001; grow(O.cCassa, seg(t, cT - .2, cT + .4));
+  const kS = e5(seg(t, sT, sT + .4)), kC = e5(seg(t, cT, cT + .4)), kT = e5(seg(t, tT, tT + .4)), kO = e5(seg(t, oT, oT + .4));
+  tint(O.cPC, kS); tint(O.cCassa, kC); O.cCam.forEach(c => tint(c, kT)); O.cAP.forEach(c => tint(c, kO));
+  O.rings.staff.forEach(r => r.material.opacity = kS * .9); O.rings.cassa.forEach(r => r.material.opacity = kC * .9); O.rings.cam.forEach(r => r.material.opacity = kT * .9); O.rings.wifi.forEach(r => r.material.opacity = kO * .9);
+  O.ap.forEach(a => a.dome.material.color.copy(lin(COL.wifi)));
+  // la prova
+  const ph = k === 5 ? pop(t, wt('cliente') - .2, .4) : 0; O.phone.visible = ph > .01; O.phone.scale.setScalar(Math.max(.001, ph)); O.phone.rotation.y = t * 1.5;
+  const an = k === 5 ? e5(seg(t, wt('naviga') - .4, wt('naviga') + .3)) : 0; O.arcNet.geometry.setDrawRange(0, Math.floor(an * 120) * 8 * 6); O.arcNet.visible = an > 0;
+  const ac = k === 5 ? e5(seg(t, wt('ma') - .1, wt('non') + .1)) * .55 : 0; O.arcCas.geometry.setDrawRange(0, Math.floor(ac * 120) * 8 * 6); O.arcCas.visible = ac > 0;
+  const bl = k === 5 ? pop(t, wt('non') - .05, .35) : 0; O.block.visible = bl > .01; O.block.scale.setScalar(Math.max(.001, bl));
+  // camera
+  let [P_, L_] = shot(Math.min(k, 5), t); const bl2 = e5(seg(t - B[k], 0, .5)); if (k >= 2 && k <= 5) { const [P0, L0] = shot(k - 1, B[k] - .001); P_ = P0.lerp(P_, bl2); L_ = L0.lerp(L_, bl2); }
+  cam.position.copy(P_); cam.lookAt(L_); cam.updateProjectionMatrix(); R.render(scene, cam);
+  // legenda reti
+  const lg = [...$('leg').children]; [sT, cT, tT, oT].forEach((w, i) => { const p = pop(t, w - .1, .35); lg[i].style.opacity = (k === 4 && p > 0) ? 1 : 0; lg[i].style.transform = `scale(${p})`; });
+  // banner della prova
+  const b = $('ban'); b.style.opacity = 0; if (k === 5) { const t1 = wt('naviga') + .1, t2 = wt('vede') + .1; let cls = 'y', h = 'LA PROVA<small>CLIENTE SUL WI-FI OSPITI</small>', a = B[5] + .05; if (t >= t2) { cls = 'g'; h = '✓ CASSA PROTETTA<small>NON LA VEDE PROPRIO</small>'; a = t2; } else if (t >= t1) { cls = 'g'; h = '✓ NAVIGA<small>INTERNET OK</small>'; a = t1; } b.className = 'ban ' + cls; b.innerHTML = h; b.style.opacity = 1; b.style.transform = `scale(${pop(t, a, .35)})`; }
+  const q = $('q'); q.style.opacity = k === 6 ? e5(seg(t, B[6], B[6] + .25)) : 0; q.querySelector('.yy').style.transform = `scale(${pop(t, wt('sì') - .1, .35)})`; q.querySelector('.nn').style.transform = `scale(${pop(t, wt('no') - .1, .35)})`;
+  const c = $('c3'), on = t >= B[7]; c.style.opacity = on ? 1 : 0; if (on) { const l = t - B[7]; c.style.clipPath = `circle(${e5(seg(l, 0, .4)) * 150}% at 50% 50%)`; c.querySelector('.k').style.transform = `translateY(${(1 - e5(seg(l, .05, .4))) * 60}px)`; c.querySelector('.k').style.opacity = seg(l, .05, .3); const w = pop(t, wt('rete', 2) - .1, .45); c.querySelector('.w').style.transform = `scale(${w}) rotate(${(1 - w) * -6}deg)`; c.querySelector('.s').style.opacity = seg(t, wt('mando') - .1, wt('mando') + .2); const im = c.querySelector('img'), pi = e5(seg(t, wt('schema') - .2, wt('schema') + .5)); im.style.opacity = pi; im.style.transform = `translateY(${(1 - pi) * 200}px) rotate(${(1 - pi) * 6 - 1.5}deg)`; c.querySelector('.br').style.opacity = seg(t, wt('pdf') - .1, wt('pdf') + .3); }
+  $('flash').style.opacity = B.slice(1, 6).some(x => t >= x && t < x + .06) ? .3 : 0;
+  txRender(t); labRender(t); subs(t, B[6]); grain(f);
+};
+Promise.all(['100px "Archivo Black"', '700 40px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { init(); build(); window.DURATION = END; });
+</script></body></html>

@@ -1,0 +1,121 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 38 · Perché l'IP di casa inizia con 192.168</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--y:#FFC531;--r:#FF4D4D;--g:#3DDC84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101317;font-family:'Archivo Black',sans-serif}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10;pointer-events:none}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.04;padding-bottom:.06em;font-family:'Archivo Black';letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.kt span{display:inline-block}.kt.y span{color:var(--y)}
+.ban{z-index:11;position:absolute;left:70px;top:250px;font-family:'Archivo Black';font-size:64px;padding:.12em .45em .18em;border-radius:14px;opacity:0;transform-origin:0 50%}
+.ban small{display:block;font-family:'Space Mono';font-size:40px;letter-spacing:.02em;margin-top:.1em}
+.ban.r{background:var(--r);color:#fff}.ban.g{background:var(--g);color:#0D0F12}
+.lab{z-index:11;position:absolute;font-family:'Space Mono';font-size:36px;color:#0E1013;background:#fff;padding:.15em .5em .2em;border-radius:10px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%)}
+.lab.b{background:#1C7FD6;color:#fff}.lab.y{background:var(--y)}.lab.g{background:var(--g)}
+#dim{position:absolute;inset:0;background:rgba(16,19,23,.78);z-index:9;opacity:0}
+#big{position:absolute;left:0;right:0;top:640px;text-align:center;z-index:11;opacity:0}
+#big .n{font-family:'Archivo Black';font-size:128px;color:#fff;line-height:1}#big .s{font-family:'Space Mono';font-size:44px;color:#c9d2dc;margin-top:20px}
+#cards{position:absolute;left:90px;right:90px;top:640px;z-index:11}
+#cards div{height:180px;margin-bottom:34px;border-radius:30px;background:#1C2026;border:5px solid #3a4250;display:flex;align-items:center;justify-content:center;font-family:'Space Mono';font-size:76px;color:#fff;opacity:0}
+#cards div.hi{background:var(--y);border-color:var(--y);color:#0D0F12}
+#q{position:absolute;inset:0;background:rgba(16,19,23,.9);opacity:0;z-index:12}
+#q .t{position:absolute;left:80px;right:80px;top:500px;font-family:'Archivo Black';font-size:130px;color:#fff;line-height:1.02}
+#q .t b{color:var(--y);font-weight:400}
+#q .bt{position:absolute;top:1010px;width:400px;height:250px;border-radius:40px;font-family:'Archivo Black';font-size:150px;display:flex;align-items:center;justify-content:center;background:#1C2026;color:#fff;border:8px solid var(--y)}
+#q .a{left:90px}#q .b{right:90px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1460px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#0D0F12;font-family:'Archivo Black';font-size:58px;padding:12px 26px 16px;border-radius:18px}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{color:#1C7FD6}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="dim"></div>
+<div id="ov"></div>
+<div class="ban" id="ban"></div>
+<div id="big"><div class="n">4,3 MILIARDI</div><div class="s">indirizzi IPv4 in tutto il mondo</div></div>
+<div id="cards"><div>10.x.x.x</div><div>172.16–31.x.x</div><div>192.168.x.x</div></div>
+<div id="q"><div class="t">Il tuo IP inizia <b>con…</b></div><div class="bt a">192</div><div class="bt b">10</div></div>
+<div id="flash"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+let R, scene, cam, env; const O = { pk: [] };
+const MS = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(c), roughness: .55, envMap: env, envMapIntensity: .7 }, o));
+function envTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#3a3e46'); gr.addColorStop(.5, '#16181c'); gr.addColorStop(1, '#090a0c'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.fillRect(140, 80, 280, 100); g.fillRect(640, 60, 240, 70); const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
+function cnv(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const woodT = () => { const t = cnv(512, 512, (g) => { g.fillStyle = '#8a6440'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.03)'; g.fillRect(0, i * 32, 512, 31); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, i * 32 + 31, 512, 1); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); return t; };
+function screen(fn) { return new THREE.MeshBasicMaterial({ map: cnv(512, 320, fn) }); }
+function house(x0, z0) { const g = new THREE.Group(); g.position.set(x0, 0, z0); scene.add(g);
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(7, .2, 6), MS(0x8a6440, { map: woodT(), roughness: .6 })); fl.position.y = -.1; g.add(fl);
+  const wm = MS(0xEDEAE4, { roughness: .9, envMapIntensity: .3 }); const wb = new THREE.Mesh(new THREE.BoxGeometry(7, 3.2, .2), wm); wb.position.set(0, 1.6, -3); g.add(wb); const wl = new THREE.Mesh(new THREE.BoxGeometry(.2, 3.2, 6), wm); wl.position.set(-3.5, 1.6, 0); g.add(wl);
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(.01, 5.2, 1.8, 4, 1, true), MS(0x7d3b2a, { roughness: .8, side: THREE.DoubleSide })); roof.rotation.y = Math.PI / 4; roof.position.set(0, 4.1, 0); roof.scale.set(1, 1, .85); 
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, .08, .5), MS(0xd9d4cb)); shelf.position.set(0, 1.4, -2.7); g.add(shelf);
+  const r = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.7, .14, .46), MS(0xF2F3F5, { roughness: .35 })); b.position.y = .07; r.add(b);
+  for (let i = 0; i < 2; i++) { const a = new THREE.Mesh(new THREE.CylinderGeometry(.018, .022, .36, 12), MS(0x2a2d33)); a.position.set(-.22 + i * .44, .3, -.2); r.add(a); }
+  for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(.03, .012, .006), new THREE.MeshBasicMaterial({ color: 0x3DDC84 })); l.position.set(-.18 + i * .12, .08, .232); r.add(l); }
+  const st = new THREE.Mesh(new THREE.PlaneGeometry(.42, .2), new THREE.MeshStandardMaterial({ map: cnv(512, 240, (g) => { g.fillStyle = '#fbfbf7'; g.fillRect(0, 0, 512, 240); g.fillStyle = '#222'; g.font = '700 40px "Space Mono"'; g.fillText('Wi-Fi  Casa_5G', 24, 60); g.font = '700 34px "Space Mono"'; g.fillStyle = '#555'; g.fillText('Accesso router:', 24, 120); g.fillStyle = '#111'; g.font = '700 54px "Space Mono"'; g.fillText('192.168.1.1', 24, 190); g.strokeStyle = '#999'; g.lineWidth = 4; g.strokeRect(4, 4, 504, 232); }), roughness: .5 })); st.rotation.x = -Math.PI / 2; st.position.set(0, .142, .02); r.add(st);
+  r.position.set(0, 1.44, -2.6); g.add(r);
+  const table = new THREE.Mesh(new THREE.BoxGeometry(3, .1, 1.4), MS(0x5b3b22, { roughness: .5 })); table.position.set(.2, .8, .8); g.add(table); [[-1.3, .3], [1.7, .3], [-1.3, 1.3], [1.7, 1.3]].forEach(([a, c]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.08, .8, .08), MS(0x3a2715)); l.position.set(a, .4, c); g.add(l); });
+  const phone = new THREE.Group(); const pb = new THREE.Mesh(new THREE.BoxGeometry(.36, .03, .72), MS(0x1b1e23, { metalness: .6, roughness: .3 })); phone.add(pb); const ps = new THREE.Mesh(new THREE.PlaneGeometry(.32, .66), screen((g) => { g.fillStyle = '#0f1a2a'; g.fillRect(0, 0, 512, 320); g.fillStyle = '#5fb4ff'; g.fillRect(40, 120, 432, 80); })); ps.rotation.x = -Math.PI / 2; ps.position.y = .016; phone.add(ps); phone.position.set(-.8, .87, .9); phone.rotation.y = .3; g.add(phone);
+  const lap = new THREE.Group(); const lb = new THREE.Mesh(new THREE.BoxGeometry(1.1, .04, .75), MS(0xb8bcc2, { metalness: .9, roughness: .35 })); lap.add(lb); const lid = new THREE.Mesh(new THREE.BoxGeometry(1.1, .7, .03), MS(0xb8bcc2, { metalness: .9, roughness: .35 })); lid.position.set(0, .35, -.37); lid.rotation.x = -.2; lap.add(lid); const ls = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .6), screen((g) => { g.fillStyle = '#eaf2fb'; g.fillRect(0, 0, 512, 320); g.fillStyle = '#1C7FD6'; g.fillRect(0, 0, 512, 50); g.fillStyle = '#c9d6e3'; for (let i = 0; i < 4; i++) g.fillRect(40, 90 + i * 50, 300 + 80 * rnd(i), 24); })); ls.position.set(0, .35, -.35); ls.rotation.x = -.2; lap.add(ls); lap.position.set(1.0, .87, .7); g.add(lap);
+  const tv = new THREE.Group(); const tb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.4, .08), MS(0x111214, { roughness: .3 })); tv.add(tb); const ts = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.3), screen((g) => { const gr = g.createLinearGradient(0, 0, 512, 320); gr.addColorStop(0, '#1f3b6e'); gr.addColorStop(1, '#c2512e'); g.fillStyle = gr; g.fillRect(0, 0, 512, 320); })); ts.position.z = .045; tv.add(ts); tv.position.set(-3.35, 1.9, -.3); tv.rotation.y = Math.PI / 2; g.add(tv);
+  return { g, x0, router: V(x0, 1.6, z0 - 2.6), dev: [V(x0 - .8, 1.0, z0 + .9), V(x0 + 1.0, 1.5, z0 + .5), V(x0 - 2.2, 2.8, z0 - .3)] }; }
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  env = new THREE.PMREMGenerator(R).fromEquirectangular(envTex()).texture;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x101317);
+  cam = new THREE.PerspectiveCamera(36, 1080 / 1920, .02, 200);
+  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x1a1c20, .55));
+  const key = new THREE.DirectionalLight(0xfff0dc, 1.35); key.position.set(-6, 12, 9); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 }); key.shadow.bias = -.0005; scene.add(key);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), MS(0x2a2e33, { roughness: .95 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -.21; scene.add(ground);
+  O.h1 = house(0, 0); O.h2 = house(0, -8.5);
+  // nuvola internet
+  O.cloud = new THREE.Group(); [[0, 0, 0, 1], [1, .2, 0, .8], [-1, .1, .1, .75], [.4, .6, -.1, .8], [-.5, .5, 0, .7]].forEach(([x, y, z, r]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), MS(0xf4f7fb, { roughness: .9 })); s.position.set(x, y, z); O.cloud.add(s); }); O.cloud.position.set(2.2, 6.0, -1.5); scene.add(O.cloud);
+  for (let i = 0; i < 9; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), new THREE.MeshBasicMaterial({ color: 0x5fb4ff })); scene.add(p); O.pk.push(p); }
+  scene.traverse(o => { if (o.isMesh && !(o.material && o.material.isMeshBasicMaterial)) { o.castShadow = true; o.receiveShadow = true; } });
+}
+function shot(k, t) { const lt = t - B[k], L = (B[k + 1] || END) - B[k], p = eio(cl(lt / L));
+  if (k === 0) return [V(lerp(.9, .5, p), lerp(2.6, 2.3, p), lerp(-1.1, -1.4, p)), V(0, 1.5, -2.6)];
+  if (k === 1) return [V(lerp(2.6, 2.0, p), lerp(5.6, 5.2, p), lerp(11.4, 10.6, p)), V(-1.0, 1.4, -.4)];
+  if (k === 2 || k === 3) return [V(0, lerp(14, 17, cl((t - B[2]) / (B[4] - B[2]))), lerp(13, 16, cl((t - B[2]) / (B[4] - B[2])))), V(0, .5, -4.5)];
+  if (k === 4) return [V(lerp(1.4, .8, p), lerp(6.6, 6.2, p), lerp(12, 11, p)), V(0, 3.4, -1)];
+  return [V(lerp(1, 0, p), lerp(18, 17, p), lerp(14, 13, p)), V(0, .5, -4.6)]; }
+const LAB = []; function lab(a, z, text, fn, cls = '') { const d = document.createElement('div'); d.className = 'lab ' + cls; d.textContent = text; $('ov').appendChild(d); LAB.push({ d, a, z, fn }); }
+function labRender(t) { LAB.forEach(L => { const on = t >= L.a && t < L.z; L.d.style.opacity = on ? 1 : 0; if (!on) return; const v = L.fn().project(cam); L.d.style.left = ((v.x + 1) / 2 * 1080) + 'px'; L.d.style.top = ((1 - v.y) / 2 * 1920 - 16) + 'px'; L.d.style.transform = `translate(-50%,-100%) scale(${pop(t, L.a, .35)})`; }); }
+function build() {
+  tx(-.4, "PERCHÉ L'IP", 70, 240, 140, { until: B[1] }); tx(-.4, 'DI CASA È', 70, 400, 140, { until: B[1] }); tx(wt('192.168') - 1.2, '192.168?', 70, 560, 170, { until: B[1], cls: 'y' });
+  tx(B[1] - .05, '1 IP =', 70, 240, 150, { until: B[2] }); tx(wt('numero') - .1, '1 NUMERO CIVICO', 70, 410, 100, { until: B[2], cls: 'y' });
+  const D = [['192.168.1.23', 0, 'ogni'], ['192.168.1.24', 1, 'dispositivo'], ['192.168.1.25', 2, 'uno']];
+  D.forEach(([s, i, w]) => lab(wt(w) - .1, B[2], s, () => O.h1.dev[i].clone().add(V(0, .3, 0)), 'b'));
+  tx(B[4] - .05, 'IL ROUTER =', 70, 240, 130, { until: B[5] }); tx(wt('portinaio') - .1, 'IL PORTINAIO', 70, 390, 120, { until: B[5], cls: 'y' });
+  lab(wt('fuori') - .1, B[5], 'FUORI: 1 SOLO IP', () => O.h1.router.clone().add(V(0, 2.4, 0)), 'y');
+  D.forEach(([s, i], j) => lab(wt('dentro', 1) - .1 + j * .2, B[5], s, () => O.h1.dev[i].clone().add(V(0, .3, 0)), 'b'));
+  tx(B[5] - .05, 'ANCHE IL VICINO', 70, 240, 110, { until: wt('192.168', 2) - .35 });
+  lab(wt('vicino') - .1, B[6], 'TU · 192.168.1.23', () => O.h1.dev[0].clone().add(V(0, .4, 0)), 'b'); lab(wt('vicino') + .3, B[6], 'VICINO · 192.168.1.23', () => O.h2.dev[0].clone().add(V(0, .4, 0)), 'b');
+}
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30);
+  // pacchetti: internet -> router -> dispositivi (scena 4)
+  O.pk.forEach((p, i) => { const on = k === 4 && t > wt('smista') - .6; p.visible = on; if (!on) return; const u = ((t * .5 + i / 9) % 1), d = O.h1.dev[i % 3], r = O.h1.router, c = O.cloud.position; let pos; if (u < .5) pos = c.clone().lerp(r, eio(u / .5)); else pos = r.clone().lerp(d, eio((u - .5) / .5)); p.position.copy(pos); p.material.color.setHex(u < .5 ? 0xFFC531 : 0x5fb4ff); });
+  O.cloud.visible = k === 4; O.cloud.position.y = 6.0 + Math.sin(t) * .1;
+  let [P_, L_] = shot(Math.min(k, 5), t); const bl = e5(seg(t - B[k], 0, .5)); if (k === 1 || k === 2 || k === 5) { const [P0, L0] = shot(k - 1, B[k] - .001); P_ = P0.lerp(P_, bl); L_ = L0.lerp(L_, bl); }
+  cam.position.copy(P_); cam.lookAt(L_); cam.updateProjectionMatrix(); R.render(scene, cam);
+  // numeri e indirizzi privati
+  $('dim').style.opacity = (k === 2 || k === 3) ? e5(seg(t, B[2], B[2] + .3)) : 0;
+  const bg = $('big'), bOn = k === 2 && t < wt('riservano') - .2; bg.style.opacity = bOn ? 1 : 0; bg.style.transform = `scale(${pop(t, B[2] + .05, .4)})`; bg.querySelector('.n').style.color = t > wt('bastano') - .1 ? '#FF4D4D' : '#fff';
+  const cards = [...$('cards').children]; cards.forEach((c, i) => { const a = wt('privati') - .4 + i * .3; const on = (k === 2 || k === 3) && t >= wt('riservano') - .2; c.style.opacity = on ? (k === 3 && i < 2 ? .35 : 1) : 0; c.style.transform = `scale(${pop(t, a, .35) * (k === 3 && i === 2 ? 1 + .06 * pop(t, B[3], .4) : 1)})`; c.className = (k === 3 && i === 2) ? 'hi' : ''; });
+  const b = $('ban'); b.style.opacity = 0; if (k === 2) { if (t > wt('bastano') - .1 && t < wt('riservano') - .2) { b.className = 'ban r'; b.innerHTML = '✗ NON BASTANO<small>PER TUTTI I DISPOSITIVI</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, wt('bastano') - .1, .35)})`; } else if (t >= wt('riservano') - .2) { b.className = 'ban g'; b.innerHTML = '1996<small>INDIRIZZI PRIVATI</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, wt('riservano') - .2, .35)})`; } }
+  if (k === 3) { b.className = 'ban g'; b.innerHTML = '192.168<small>QUELLO DEI ROUTER DI CASA</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, B[3] + .05, .35)})`; }
+  if (k === 5 && t > wt('192.168', 2) - .3) { b.className = 'ban g'; b.innerHTML = '✓ NESSUN CONFLITTO<small>OGNI CASA HA LA SUA RETE</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, wt('192.168', 2) - .3, .35)})`; }
+  const q = $('q'); q.style.opacity = k === 6 ? e5(seg(t, B[6], B[6] + .25)) : 0; q.querySelector('.a').style.transform = `scale(${pop(t, wt('192', 0) - .1, .35)})`; q.querySelector('.b').style.transform = `scale(${pop(t, wt('10') - .1, .35)})`;
+  $('flash').style.opacity = B.slice(1, 6).some(x => t >= x && t < x + .06) ? .3 : 0;
+  txRender(t); labRender(t); subs(t, B[6]); cta(t, B[7], wt('link') - .3, wt('link') + .1); grain(f);
+};
+Promise.all(['100px "Archivo Black"', '700 40px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { init(); build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

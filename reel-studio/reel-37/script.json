@@ -1,0 +1,49 @@
+{
+ "voice": "ash",
+ "whole": true,
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Perché la tastiera non è in ordine alfabetico?"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Anni settanta dell'Ottocento: Christopher Sholes lavora alla sua macchina da scrivere."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Ogni tasto muove una leva. Premi due lettere vicine troppo in fretta, e le leve si incastrano."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "La spiegazione più famosa: allontana le coppie più usate, e nasce la QWERTY."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "La Remington la mette in produzione, e diventa lo standard."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Le leve non ci sono più. La tastiera è rimasta."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "E tu scrivi con quante dita? Due o dieci?"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "text": "Vuoi portare l'AI nella tua attività? Link in bio."
+  }
+ ]
+}

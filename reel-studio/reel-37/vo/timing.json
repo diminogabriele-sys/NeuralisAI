@@ -1,0 +1,71 @@
+{
+ "whole": true,
+ "segments_text": [
+  "Perch\u00e9 la tastiera non \u00e8 in ordine alfabetico?",
+  "Anni settanta dell'Ottocento: Christopher Sholes lavora alla sua macchina da scrivere.",
+  "Ogni tasto muove una leva. Premi due lettere vicine troppo in fretta, e le leve si incastrano.",
+  "La spiegazione pi\u00f9 famosa: allontana le coppie pi\u00f9 usate, e nasce la QWERTY.",
+  "La Remington la mette in produzione, e diventa lo standard.",
+  "Le leve non ci sono pi\u00f9. La tastiera \u00e8 rimasta.",
+  "E tu scrivi con quante dita? Due o dieci?",
+  "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+ ],
+ "lead": 0.1,
+ "tail": 0.5,
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   3.88
+  ],
+  [
+   2,
+   10.1
+  ],
+  [
+   3,
+   17.24
+  ],
+  [
+   4,
+   23.24
+  ],
+  [
+   5,
+   27.44
+  ],
+  [
+   6,
+   31.32
+  ],
+  [
+   7,
+   35.22
+  ],
+  [
+   8,
+   38.987
+  ]
+ ],
+ "duration": 38.987,
+ "lines": [
+  {
+   "t": 0.1,
+   "file": "vo/clip_00.wav",
+   "dur": 38.39,
+   "text": "Perch\u00e9 la tastiera non \u00e8 in ordine alfabetico?\n\nAnni settanta dell'Ottocento: Christopher Sholes lavora alla sua macchina da scrivere.\n\nOgni tasto muove una leva. Premi due lettere vicine troppo in fretta, e le leve si incastrano.\n\nLa spiegazione pi\u00f9 famosa: allontana le coppie pi\u00f9 usate, e nasce la QWERTY.\n\nLa Remington la mette in produzione, e diventa lo standard.\n\nLe leve non ci sono pi\u00f9. La tastiera \u00e8 rimasta.\n\nE tu scrivi con quante dita? Due o dieci?\n\nVuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  3.88,
+  10.1,
+  17.24,
+  23.24,
+  27.44,
+  31.32,
+  35.22
+ ]
+}

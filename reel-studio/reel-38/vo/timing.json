@@ -1,0 +1,71 @@
+{
+ "whole": true,
+ "segments_text": [
+  "Perch\u00e9 l'IP di casa inizia quasi sempre con 192.168?",
+  "Un IP \u00e8 come un numero civico: ogni dispositivo ne ha uno.",
+  "Ma non bastano per tutti. Cos\u00ec nel 1996 si riservano degli indirizzi privati, da usare solo dentro casa.",
+  "192.168 \u00e8 uno di questi, e quasi tutti i router lo usano.",
+  "Il router fa da portinaio: fuori mostra un solo indirizzo, dentro smista tutto.",
+  "Per questo anche il tuo vicino ha un 192.168.",
+  "Il tuo inizia con 192 o con 10?",
+  "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+ ],
+ "lead": 0.1,
+ "tail": 0.5,
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   7.56
+  ],
+  [
+   2,
+   12.24
+  ],
+  [
+   3,
+   22.64
+  ],
+  [
+   4,
+   28.41
+  ],
+  [
+   5,
+   34.74
+  ],
+  [
+   6,
+   39.28
+  ],
+  [
+   7,
+   43.16
+  ],
+  [
+   8,
+   45.644
+  ]
+ ],
+ "duration": 45.644,
+ "lines": [
+  {
+   "t": 0.1,
+   "file": "vo/clip_00.wav",
+   "dur": 45.04,
+   "text": "Perch\u00e9 l'IP di casa inizia quasi sempre con 192.168?\n\nUn IP \u00e8 come un numero civico: ogni dispositivo ne ha uno.\n\nMa non bastano per tutti. Cos\u00ec nel 1996 si riservano degli indirizzi privati, da usare solo dentro casa.\n\n192.168 \u00e8 uno di questi, e quasi tutti i router lo usano.\n\nIl router fa da portinaio: fuori mostra un solo indirizzo, dentro smista tutto.\n\nPer questo anche il tuo vicino ha un 192.168.\n\nIl tuo inizia con 192 o con 10?\n\nVuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  7.56,
+  12.24,
+  22.64,
+  28.41,
+  34.74,
+  39.28,
+  43.16
+ ]
+}

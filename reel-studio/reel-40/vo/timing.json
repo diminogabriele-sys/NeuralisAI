@@ -1,0 +1,71 @@
+{
+ "whole": true,
+ "segments_text": [
+  "Perch\u00e9 l'icona per salvare \u00e8 ancora un floppy disk?",
+  "Il floppy era un disco magnetico dentro un guscio di plastica. Nasce da IBM all'inizio degli anni settanta.",
+  "Il pi\u00f9 famoso, quello da tre pollici e mezzo, conteneva un virgola quarantaquattro megabyte.",
+  "Oggi una sola foto del telefono pu\u00f2 pesare di pi\u00f9.",
+  "Negli anni novanta salvare voleva dire proprio scrivere sul floppy. E l'icona \u00e8 rimasta.",
+  "Oggi tanti lo conoscono solo come simbolo: il dischetto vero non l'hanno mai visto.",
+  "Tu un floppy l'hai mai usato? S\u00ec o no?",
+  "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+ ],
+ "lead": 0.1,
+ "tail": 0.5,
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.88
+  ],
+  [
+   2,
+   13.76
+  ],
+  [
+   3,
+   21.2
+  ],
+  [
+   4,
+   25.1
+  ],
+  [
+   5,
+   32.58
+  ],
+  [
+   6,
+   38.92
+  ],
+  [
+   7,
+   42.6
+  ],
+  [
+   8,
+   45.688
+  ]
+ ],
+ "duration": 45.688,
+ "lines": [
+  {
+   "t": 0.1,
+   "file": "vo/clip_00.wav",
+   "dur": 45.09,
+   "text": "Perch\u00e9 l'icona per salvare \u00e8 ancora un floppy disk?\n\nIl floppy era un disco magnetico dentro un guscio di plastica. Nasce da IBM all'inizio degli anni settanta.\n\nIl pi\u00f9 famoso, quello da tre pollici e mezzo, conteneva un virgola quarantaquattro megabyte.\n\nOggi una sola foto del telefono pu\u00f2 pesare di pi\u00f9.\n\nNegli anni novanta salvare voleva dire proprio scrivere sul floppy. E l'icona \u00e8 rimasta.\n\nOggi tanti lo conoscono solo come simbolo: il dischetto vero non l'hanno mai visto.\n\nTu un floppy l'hai mai usato? S\u00ec o no?\n\nVuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  4.88,
+  13.76,
+  21.2,
+  25.1,
+  32.58,
+  38.92,
+  42.6
+ ]
+}

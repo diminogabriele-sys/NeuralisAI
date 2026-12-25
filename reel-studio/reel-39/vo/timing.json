@@ -1,0 +1,65 @@
+{
+ "whole": true,
+ "segments_text": [
+  "Tre messaggi che ricevi ogni giorno, e a cui pu\u00f2 rispondere un assistente AI al posto tuo.",
+  "Uno: siete aperti? Risponde subito con gli orari, anche alle undici di sera.",
+  "Due: quanto costa? Manda il listino, senza che tu prenda il telefono.",
+  "Tre: avete posto stasera? Controlla l'agenda e propone l'orario libero.",
+  "E se la domanda \u00e8 strana, passa la chat a te.",
+  "Tu quanti messaggi cos\u00ec ricevi al giorno? Meno di dieci o pi\u00f9 di dieci?",
+  "Vuoi un assistente cos\u00ec per la tua attivit\u00e0? Link in bio."
+ ],
+ "lead": 0.1,
+ "tail": 0.5,
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   7.64
+  ],
+  [
+   2,
+   14.12
+  ],
+  [
+   3,
+   20.18
+  ],
+  [
+   4,
+   25.98
+  ],
+  [
+   5,
+   29.36
+  ],
+  [
+   6,
+   35.76
+  ],
+  [
+   7,
+   38.549
+  ]
+ ],
+ "duration": 38.549,
+ "lines": [
+  {
+   "t": 0.1,
+   "file": "vo/clip_00.wav",
+   "dur": 37.95,
+   "text": "Tre messaggi che ricevi ogni giorno, e a cui pu\u00f2 rispondere un assistente AI al posto tuo.\n\nUno: siete aperti? Risponde subito con gli orari, anche alle undici di sera.\n\nDue: quanto costa? Manda il listino, senza che tu prenda il telefono.\n\nTre: avete posto stasera? Controlla l'agenda e propone l'orario libero.\n\nE se la domanda \u00e8 strana, passa la chat a te.\n\nTu quanti messaggi cos\u00ec ricevi al giorno? Meno di dieci o pi\u00f9 di dieci?\n\nVuoi un assistente cos\u00ec per la tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  7.64,
+  14.12,
+  20.18,
+  25.98,
+  29.36,
+  35.76
+ ]
+}

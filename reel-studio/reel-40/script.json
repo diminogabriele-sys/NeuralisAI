@@ -1,0 +1,49 @@
+{
+ "voice": "ash",
+ "whole": true,
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Perché l'icona per salvare è ancora un floppy disk?"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Il floppy era un disco magnetico dentro un guscio di plastica. Nasce da IBM all'inizio degli anni settanta."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Il più famoso, quello da tre pollici e mezzo, conteneva un virgola quarantaquattro megabyte."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Oggi una sola foto del telefono può pesare di più."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Negli anni novanta salvare voleva dire proprio scrivere sul floppy. E l'icona è rimasta."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Oggi tanti lo conoscono solo come simbolo: il dischetto vero non l'hanno mai visto."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "Tu un floppy l'hai mai usato? Sì o no?"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "text": "Vuoi portare l'AI nella tua attività? Link in bio."
+  }
+ ]
+}

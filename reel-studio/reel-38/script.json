@@ -1,0 +1,49 @@
+{
+ "voice": "ash",
+ "whole": true,
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Perché l'IP di casa inizia quasi sempre con 192.168?"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Un IP è come un numero civico: ogni dispositivo ne ha uno."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Ma non bastano per tutti. Così nel 1996 si riservano degli indirizzi privati, da usare solo dentro casa."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "192.168 è uno di questi, e quasi tutti i router lo usano."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Il router fa da portinaio: fuori mostra un solo indirizzo, dentro smista tutto."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Per questo anche il tuo vicino ha un 192.168."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "Il tuo inizia con 192 o con 10?"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "text": "Vuoi portare l'AI nella tua attività? Link in bio."
+  }
+ ]
+}

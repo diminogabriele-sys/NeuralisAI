@@ -1,0 +1,71 @@
+{
+ "whole": true,
+ "segments_text": [
+  "Ti progetto la rete di un ristorante da sessanta coperti.",
+  "Si parte dal rack in ufficio: router, switch e gruppo di continuit\u00e0.",
+  "Tre access point a soffitto: due in sala e uno in cucina.",
+  "Quattro telecamere, alimentate dallo stesso cavo di rete.",
+  "E ora il trucco: reti separate. Staff, cassa, telecamere e ospiti.",
+  "Cos\u00ec il cliente sul Wi-Fi ospiti naviga, ma la cassa non la vede proprio.",
+  "Nel tuo locale le reti sono separate? S\u00ec o no?",
+  "Commenta RETE e ti mando lo schema completo in PDF."
+ ],
+ "lead": 0.1,
+ "tail": 0.5,
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.12
+  ],
+  [
+   2,
+   10.82
+  ],
+  [
+   3,
+   15.92
+  ],
+  [
+   4,
+   20.26
+  ],
+  [
+   5,
+   27.24
+  ],
+  [
+   6,
+   33.64
+  ],
+  [
+   7,
+   38.12
+  ],
+  [
+   8,
+   42.28
+  ]
+ ],
+ "duration": 42.28,
+ "lines": [
+  {
+   "t": 0.1,
+   "file": "vo/clip_00.wav",
+   "dur": 41.68,
+   "text": "Ti progetto la rete di un ristorante da sessanta coperti.\n\nSi parte dal rack in ufficio: router, switch e gruppo di continuit\u00e0.\n\nTre access point a soffitto: due in sala e uno in cucina.\n\nQuattro telecamere, alimentate dallo stesso cavo di rete.\n\nE ora il trucco: reti separate. Staff, cassa, telecamere e ospiti.\n\nCos\u00ec il cliente sul Wi-Fi ospiti naviga, ma la cassa non la vede proprio.\n\nNel tuo locale le reti sono separate? S\u00ec o no?\n\nCommenta RETE e ti mando lo schema completo in PDF."
+  }
+ ],
+ "cues": [
+  5.12,
+  10.82,
+  15.92,
+  20.26,
+  27.24,
+  33.64,
+  38.12
+ ]
+}
