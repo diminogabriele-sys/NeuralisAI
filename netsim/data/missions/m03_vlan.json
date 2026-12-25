@@ -1,0 +1,42 @@
+{
+  "id": "m03_vlan",
+  "act": 1,
+  "title": "mission.m03.title",
+  "ticket": "mission.m03.ticket",
+  "topology": "office_single_switch",
+  "requires": ["m02_ip_conflict"],
+  "setup": [],
+  "goals": [
+    { "id": "accounting_ok", "type": "reachable", "from": "PC-CONT-1", "to": "PC-CONT-2" },
+    { "id": "guest_blocked", "type": "unreachable", "from": "PC-OSPITI-1", "to": "PC-CONT-1" },
+    { "id": "guest_port", "type": "port_state", "device": "SW1", "port": "Gi0/3", "property": "access_vlan", "equals": 20 }
+  ],
+  "hints": [
+    "mission.m03.hint.where",
+    "mission.m03.hint.concept",
+    "mission.m03.hint.command"
+  ],
+  "debrief": "mission.m03.debrief",
+  "reference_solution": [
+    { "device": "SW1", "commands": [
+      "enable",
+      "configure terminal",
+      "vlan 10",
+      "name CONTABILITA",
+      "exit",
+      "vlan 20",
+      "name OSPITI",
+      "exit",
+      "interface Gi0/1",
+      "switchport mode access",
+      "switchport access vlan 10",
+      "interface Gi0/2",
+      "switchport mode access",
+      "switchport access vlan 10",
+      "interface Gi0/3",
+      "switchport mode access",
+      "switchport access vlan 20",
+      "end"
+    ] }
+  ]
+}
