@@ -1,0 +1,89 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.285
+  ],
+  [
+   2,
+   10.901
+  ],
+  [
+   3,
+   16.257
+  ],
+  [
+   4,
+   21.809
+  ],
+  [
+   5,
+   26.567
+  ],
+  [
+   6,
+   28.734
+  ],
+  [
+   7,
+   32.431
+  ]
+ ],
+ "duration": 32.431,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo/clip_00.wav",
+   "dur": 5.08,
+   "text": "Il 31 dicembre 1999, il mondo aveva paura di due cifre."
+  },
+  {
+   "t": 5.335,
+   "file": "vo/clip_01.wav",
+   "dur": 5.42,
+   "text": "Per risparmiare memoria, i computer scrivevano l'anno con due cifre: novantanove."
+  },
+  {
+   "t": 10.951,
+   "file": "vo/clip_02.wav",
+   "dur": 5.16,
+   "text": "Ma dopo il novantanove arriva zero zero. E per molti programmi era il 1900."
+  },
+  {
+   "t": 16.307,
+   "file": "vo/clip_03.wav",
+   "dur": 5.35,
+   "text": "Cos\u00ec, per anni, migliaia di programmatori hanno corretto il codice di banche e aerei."
+  },
+  {
+   "t": 21.859,
+   "file": "vo/clip_04.wav",
+   "dur": 4.56,
+   "text": "A mezzanotte? Quasi niente. Proprio perch\u00e9 l'avevano sistemato prima."
+  },
+  {
+   "t": 26.617,
+   "file": "vo/clip_05.wav",
+   "dur": 1.97,
+   "text": "Tu te lo ricordi? S\u00ec o no?"
+  },
+  {
+   "t": 28.784,
+   "file": "vo/clip_06.wav",
+   "dur": 3.5,
+   "text": "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  5.29,
+  10.9,
+  16.26,
+  21.81,
+  26.57,
+  28.73
+ ]
+}

@@ -25,6 +25,10 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | mar 22 | Planimetria 2 | Rete e CLI | Reel fornito da Gabriele | 🗓️ |
 | dom 27 | 31 | La disdetta dell'ultimo minuto (assistente AI) | Stile dell'agenzia (demo chat) | 🗓️ |
 | lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
+| mar 29 | 32 | 🔧 Cosa c'è dentro un cavo di rete | Formato pratico: 3D tecnico blu | ✅ `consegne/reel-32-ig.mp4` |
+| mer 30 | 33 | Il bug del 2000 | Terminale a fosfori verdi | ✅ `consegne/reel-33-ig.mp4` |
+| sab 2 gen | 34 | 🔧 Come arriva internet in casa tua | Formato pratico: isometrico chiaro | ✅ `consegne/reel-34-ig.mp4` |
+| dom 3 gen | 35 | Il bug del 2038 | Tabellone a palette (Solari) | ✅ `consegne/reel-35-ig.mp4` |
 
 ## Revisione settimana 3–9 dicembre (fatta il 10)
 - Visione media ferma a 7–8 secondi su reel di 33–37: la gente scorre via prima di metà.
@@ -227,3 +231,65 @@ A te quante disdette dell'ultimo minuto capitano in una settimana? 👇
 Vuoi un assistente così per la tua attività? Scrivi POSTO in DM: la prima call è gratuita.
 
 #automazioni #assistenteai #ristoranti #piccoleimprese #neuralisstudio
+
+
+---
+
+## Reel 32 · Cosa c'è dentro un cavo di rete (mar 29 dicembre) · formato pratico
+Dentro un cavo di rete ci sono 8 fili. E non sono messi a caso. 🔌
+
+Sono 4 coppie intrecciate. L'intreccio serve a ridurre i disturbi, e ogni coppia ha un passo diverso, così non si disturbano a vicenda.
+Nel connettore RJ45 i fili vanno in un ordine preciso: il più usato è il T568B (bianco-arancio, arancio, bianco-verde, blu, bianco-blu, verde, bianco-marrone, marrone).
+Per il gigabit lavorano tutte e 4 le coppie, e la tratta non deve superare i 100 metri.
+
+Tu lo sai crimpare un cavo? Rispondi SÌ o NO 👇
+
+Progetti reti o impianti? Scrivi PROGETTO in DM e prova Planimetria gratis.
+
+#cavodirete #reti #ethernet #installatori #neuralisstudio
+
+## Reel 33 · Il bug del 2000 (mer 30 dicembre)
+Il 31 dicembre 1999 il mondo aveva paura di due cifre. 💾
+
+Per risparmiare memoria, per decenni i computer hanno scritto l'anno con due cifre: 99 invece di 1999. Ma dopo il 99 arriva 00, e per molti programmi quello era il 1900. Interessi, scadenze, date: tutto rischiava di andare in tilt.
+Così, per anni, migliaia di programmatori hanno corretto il codice di banche, compagnie aeree e aziende.
+
+A mezzanotte? Quasi niente. Non perché il problema non esistesse, ma perché l'avevano sistemato prima.
+La lezione per chi ha un'attività: i problemi più costosi sono quelli che si potevano prevenire.
+
+Tu te lo ricordi il bug del 2000? SÌ o NO 👇
+
+Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
+
+#bugdel2000 #y2k #storiadiinternet #tecnologia #neuralisstudio
+
+## Reel 34 · Come arriva internet in casa tua (sab 2 gennaio) · formato pratico
+Questo è il viaggio di internet fino al tuo telefono. Pezzo per pezzo. 🌐
+
+1️⃣ Dalla centrale parte la fibra: dentro viaggia luce.
+2️⃣ Passa per l'armadio in strada ed entra nel palazzo.
+3️⃣ Arriva alla presa ottica di casa.
+4️⃣ L'ONT trasforma la luce in dati (spesso è dentro il modem).
+5️⃣ Il router smista i dati e il Wi-Fi li porta fino a te.
+
+Il consiglio: se il Wi-Fi va lento, il problema spesso non è la fibra ma dove hai messo il router.
+
+Tu sai dov'è la presa ottica di casa tua? SÌ o NO 👇
+
+Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
+
+#fibraottica #internet #wifi #reti #neuralisstudio
+
+## Reel 35 · Il bug del 2038 (dom 3 gennaio)
+Il bug del 2000 è passato. Ma ce n'è un altro: il 19 gennaio 2038. ⏳
+
+Molti sistemi contano il tempo in secondi a partire dal 1° gennaio 1970. Se il contatore è a 32 bit, il numero più grande che può tenere è 2.147.483.647 (lo stesso limite che Gangnam Style ha superato su YouTube).
+Quel numero si raggiunge alle 03:14:07 del 19 gennaio 2038, ora di Greenwich. Un secondo dopo il conto ricomincia da capo, e il calendario torna al 13 dicembre 1901.
+
+La soluzione esiste già: contatori a 64 bit, che bastano per circa 292 miliardi di anni. Ma i sistemi vecchi, soprattutto quelli dentro macchinari e dispositivi, vanno aggiornati.
+
+Lo sapevi? SÌ o NO 👇
+
+Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
+
+#bug2038 #tecnologia #informatica #curiosità #neuralisstudio

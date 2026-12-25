@@ -1,0 +1,89 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.082
+  ],
+  [
+   2,
+   8.673
+  ],
+  [
+   3,
+   14.233
+  ],
+  [
+   4,
+   20.104
+  ],
+  [
+   5,
+   24.033
+  ],
+  [
+   6,
+   27.396
+  ],
+  [
+   7,
+   30.884
+  ]
+ ],
+ "duration": 30.884,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo/clip_00.wav",
+   "dur": 4.88,
+   "text": "Questo \u00e8 il viaggio di internet fino al tuo telefono. Pezzo per pezzo."
+  },
+  {
+   "t": 5.132,
+   "file": "vo/clip_01.wav",
+   "dur": 3.39,
+   "text": "Dalla centrale parte la fibra: dentro viaggia luce."
+  },
+  {
+   "t": 8.723,
+   "file": "vo/clip_02.wav",
+   "dur": 5.36,
+   "text": "Passa per l'armadio in strada, entra nel palazzo e arriva alla presa ottica di casa."
+  },
+  {
+   "t": 14.283,
+   "file": "vo/clip_03.wav",
+   "dur": 5.67,
+   "text": "L\u00ec un apparecchio, l'ONT, trasforma la luce in dati. Spesso \u00e8 dentro il modem."
+  },
+  {
+   "t": 20.154,
+   "file": "vo/clip_04.wav",
+   "dur": 3.73,
+   "text": "Il router smista i dati e il Wi-Fi li porta fino a te."
+  },
+  {
+   "t": 24.083,
+   "file": "vo/clip_05.wav",
+   "dur": 3.16,
+   "text": "Tu sai dov'\u00e8 la presa ottica di casa tua? S\u00ec o no?"
+  },
+  {
+   "t": 27.446,
+   "file": "vo/clip_06.wav",
+   "dur": 3.29,
+   "text": "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  5.08,
+  8.67,
+  14.23,
+  20.1,
+  24.03,
+  27.4
+ ]
+}

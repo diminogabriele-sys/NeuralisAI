@@ -1,0 +1,78 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   4.568
+  ],
+  [
+   2,
+   8.372
+  ],
+  [
+   3,
+   13.647
+  ],
+  [
+   4,
+   17.898
+  ],
+  [
+   5,
+   20.13
+  ],
+  [
+   6,
+   23.522
+  ]
+ ],
+ "duration": 23.522,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo/clip_00.wav",
+   "dur": 4.37,
+   "text": "Dentro un cavo di rete ci sono otto fili. E non a caso."
+  },
+  {
+   "t": 4.618,
+   "file": "vo/clip_01.wav",
+   "dur": 3.6,
+   "text": "Quattro coppie intrecciate: l'intreccio annulla i disturbi."
+  },
+  {
+   "t": 8.422,
+   "file": "vo/clip_02.wav",
+   "dur": 5.08,
+   "text": "Nel connettore vanno in un ordine preciso: il pi\u00f9 usato \u00e8 il T cinque sei otto B."
+  },
+  {
+   "t": 13.697,
+   "file": "vo/clip_03.wav",
+   "dur": 4.05,
+   "text": "Per il gigabit servono tutte e quattro le coppie. Massimo cento metri."
+  },
+  {
+   "t": 17.948,
+   "file": "vo/clip_04.wav",
+   "dur": 2.03,
+   "text": "Tu lo sai crimpare? S\u00ec o no?"
+  },
+  {
+   "t": 20.18,
+   "file": "vo/clip_05.wav",
+   "dur": 3.19,
+   "text": "Progetti reti o impianti? Scrivi PROGETTO in DM."
+  }
+ ],
+ "cues": [
+  4.57,
+  8.37,
+  13.65,
+  17.9,
+  20.13
+ ]
+}

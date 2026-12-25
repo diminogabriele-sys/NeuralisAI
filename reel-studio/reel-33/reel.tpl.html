@@ -1,0 +1,100 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 33 · Il bug del 2000</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@600;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--g:#39FF7A;--gd:#127A3A;--r:#FF4B4B;--bk:#030805}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#crt{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0B2414 0%,#030805 72%);color:var(--g);font-family:'VT323',monospace;text-shadow:0 0 14px rgba(57,255,122,.55),0 0 2px #9fffc0}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 3px,transparent 3px 6px);pointer-events:none;z-index:20}
+#vig{position:absolute;inset:0;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.85);z-index:21;pointer-events:none}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;line-height:1;padding-bottom:.06em;font-family:'VT323';color:var(--g)}
+.kt span{display:inline-block}.kt.r span{color:var(--r);text-shadow:0 0 16px rgba(255,75,75,.6)}.kt.w span{color:#E9FFF0}
+.scr{position:absolute;opacity:0}
+#clock{left:0;right:0;top:600px;text-align:center;font-size:150px;letter-spacing:.04em}
+#clock .d{display:block;font-size:110px;opacity:.85}
+#yr{left:0;right:0;top:640px;text-align:center;font-size:330px;letter-spacing:.06em}
+#yr .a{opacity:1}#yr .b{display:inline-block;border:10px solid var(--g);padding:0 .08em;margin-left:.06em;box-shadow:0 0 30px rgba(57,255,122,.5)}
+#odo{left:0;right:0;top:600px;text-align:center}
+#odo .win{display:inline-flex;gap:30px}
+#odo .dg{width:230px;height:330px;overflow:hidden;border:8px solid var(--g);border-radius:18px;position:relative;box-shadow:0 0 30px rgba(57,255,122,.4)}
+#odo .col{position:absolute;left:0;right:0;top:0;font-size:300px;line-height:330px;text-align:center}
+#err{left:60px;right:60px;top:1030px;text-align:center;font-size:120px;color:var(--r);text-shadow:0 0 20px rgba(255,75,75,.7)}
+#code{left:60px;right:60px;top:560px;height:740px;overflow:hidden;font-family:'IBM Plex Mono';font-weight:600;font-size:34px;line-height:1.45;color:var(--g)}
+#code .ln{white-space:pre}#code .m{color:var(--r);text-shadow:0 0 10px rgba(255,75,75,.5)}#code .p{color:#9CFFC0}
+.tagbox{position:absolute;opacity:0;font-family:'VT323';font-size:96px;border:6px solid var(--g);padding:.05em .4em;background:rgba(3,8,5,.85);box-shadow:0 0 24px rgba(57,255,122,.4)}
+#cd{left:0;right:0;top:560px;text-align:center;font-size:150px}
+#cd .big{display:block;font-size:420px;line-height:1}
+#ok{left:60px;right:60px;top:1100px;text-align:center;font-size:110px}
+#qq{left:60px;right:60px;top:560px;font-size:170px;line-height:1}
+.btn{position:absolute;top:1000px;width:400px;height:220px;border:8px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:170px;opacity:0;background:rgba(3,8,5,.9)}
+#by{left:90px}#bn{right:90px;border-color:var(--r);color:var(--r);text-shadow:0 0 16px rgba(255,75,75,.6)}
+#cur{display:inline-block;width:.5em;height:.9em;background:var(--g);vertical-align:-.1em;margin-left:.1em}
+#flash{position:absolute;inset:0;background:#B6FFD0;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:30}
+#sub .box2,#sub .box{display:inline-block;background:var(--g);color:var(--bk);font-family:'IBM Plex Mono';font-weight:700;font-size:54px;padding:10px 24px 14px;border-radius:6px;text-shadow:none}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{background:var(--bk);color:var(--g)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.08;mix-blend-mode:screen;pointer-events:none;z-index:22}
+</style></head><body>
+<div id="crt">
+ <div id="ov"></div>
+ <div class="scr" id="clock"><span class="d">31.12.1999</span><span id="ct">23:59:50</span></div>
+ <div class="scr" id="yr"><span class="a">19</span><span class="b">99</span></div>
+ <div class="scr" id="odo"><div class="win"><div class="dg"><div class="col" id="c1"></div></div><div class="dg"><div class="col" id="c2"></div></div></div></div>
+ <div class="scr" id="err">ANNO = 1900 ?!</div>
+ <div class="scr" id="code"></div>
+ <div class="scr" id="cd"><span id="cdt">23:59:57</span><span class="big" id="cdb">3</span></div>
+ <div class="scr" id="ok"></div>
+ <div class="scr" id="qq">TE LO<br>RICORDI?<span id="cur"></span></div>
+ <div class="btn" id="by">SÌ</div><div class="btn" id="bn">NO</div>
+</div>
+<div id="flash"></div>
+<div id="scan"></div><div id="vig"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const S = id => $(id);
+function show(id, on, tr = '') { const e = S(id); e.style.opacity = on ? 1 : 0; if (tr) e.style.transform = tr; }
+const BOX = [];
+function box(a, z, text, x, y, o = {}) { const d = document.createElement('div'); d.className = 'tagbox'; d.textContent = text; d.style.left = x + 'px'; d.style.top = y + 'px'; if (o.r) { d.style.borderColor = '#FF4B4B'; d.style.color = '#FF4B4B'; } $('ov').appendChild(d); BOX.push({ d, a, z, rot: o.rot || 0 }); }
+const CODE = ['IF YY > 50 THEN', '   CENTURY = 19', 'DATE = "12/31/99"', 'INTEREST = (YY2 - YY1) * RATE'];
+function build() {
+  tx(-.4, '31.12.1999', 60, 260, 202, { until: B[1], cls: 'w' }); tx(wt('paura') - .1, 'PAURA DI 2 CIFRE', 60, 450, 140, { until: B[1], cls: 'r' });
+  tx(B[1] - .05, 'MEMORIA = SOLDI', 60, 260, 162, { until: B[2] }); tx(wt('cifre', 1) - .1, 'L\'ANNO? 2 CIFRE', 60, 430, 140, { until: B[2], cls: 'w' });
+  tx(B[2] - .05, '99 + 1 = ?', 60, 260, 202, { until: B[3] });
+  tx(B[3] - .05, 'ANNI DI LAVORO', 60, 260, 162, { until: B[4] }); tx(wt('codice') - .1, 'CODICE CORRETTO', 60, 430, 140, { until: B[4], cls: 'w' });
+  tx(B[4] - .05, '01.01.2000', 60, 260, 202, { until: B[5], cls: 'w' });
+  box(wt('banche') - .1, B[4], '[ BANCHE ]', 90, 1180, { rot: -2 }); box(wt('aerei') - .1, B[4], '[ AEREI ]', 560, 1180, { rot: 2 });
+  // odometro: cifre in colonna
+  const col = n => Array.from({ length: 12 }, (_, i) => (n + i) % 10).join('<br>');
+  S('c1').innerHTML = '9<br>0'; S('c2').innerHTML = '9<br>0';
+  // codice: righe con correzioni "-" e "+"
+  const L = []; for (let r = 0; r < 26; r++) { const c = CODE[r % 4]; if (r % 3 === 1) { L.push(`<div class="ln m">- ${c}</div>`); L.push(`<div class="ln p">+ ${c.replace('YY', 'YYYY').replace('/99', '/1999').replace('CENTURY = 19', 'YEAR = YYYY')}</div>`); } else L.push(`<div class="ln">  ${c}</div>`); }
+  S('code').innerHTML = L.join('');
+}
+window.renderAt = function (t) {
+  const k = scn(t), lt = t - B[k], f = Math.round(t * 30);
+  // flicker leggero del monitor
+  $('crt').style.filter = `brightness(${1 + (rnd(f) - .5) * .06})`;
+  // S0: orologio che corre verso mezzanotte
+  show('clock', k === 0); { const s = 50 + Math.min(9, Math.floor(t * 1.7)); S('ct').textContent = '23:59:' + s; }
+  // S1: l'anno a 4 cifre perde il "19"
+  { const on = k === 1; show('yr', on); const fade = seg(t, wt('cifre', 1) - .2, wt('novantanove') + .1); S('yr').querySelector('.a').style.opacity = 1 - fade * .85; S('yr').querySelector('.a').style.textDecoration = fade > .5 ? 'line-through' : 'none'; S('yr').querySelector('.b').style.transform = `scale(${1 + .12 * Math.sin(Math.PI * seg(t, wt('novantanove') - .1, wt('novantanove') + .4))})`; }
+  // S2: contachilometri 99 -> 00 e errore 1900
+  { const on = k === 2; show('odo', on); const r = e5(seg(t, wt('arriva') - .1, wt('zero') + .25)); [S('c1'), S('c2')].forEach((c, i) => c.style.transform = `translateY(${-330 * e5(seg(t, wt('arriva') - .1 + i * .12, wt('zero') + .25 + i * .12))}px)`);
+    const ep = seg(t, wt('1900') - .1, wt('1900') + .2); show('err', on && ep > 0, `scale(${pop(t, wt('1900') - .1, .35)})`); S('odo').style.transform = t > wt('1900') && t < wt('1900') + .4 ? `translateX(${(rnd(f) - .5) * 30}px)` : ''; }
+  // S3: codice che scorre con le correzioni
+  { const on = k === 3; show('code', on); S('code').scrollTop = 0; S('code').firstChild && (S('code').style.transform = ''); [...S('code').children].forEach((l, i) => { l.style.transform = `translateY(${-lt * 120}px)`; l.style.opacity = t > B[3] + i * .06 ? 1 : 0; }); }
+  // S4: conto alla rovescia, poi tutto ok
+  { const on = k === 4; show('cd', on); const n = 3 - Math.floor(seg(t, B[4], wt('quasi') - .1) * 3.0); S('cdb').textContent = n > 0 ? n : '00:00'; S('cdb').style.fontSize = n > 0 ? '420px' : '230px'; S('cdt').textContent = n > 0 ? '23:59:5' + (10 - n) : '01.01.2000'; S('cdb').style.transform = `scale(${n > 0 ? 1 + .1 * (1 - (seg(t, B[4], wt('quasi') - .1) * 3 % 1)) : pop(t, wt('quasi') - .1, .4)})`;
+    const op = t > wt('quasi') - .1; S('ok').innerHTML = t > wt('sistemato') - .1 ? 'SISTEMATO PRIMA ✓' : 'QUASI NIENTE.'; show('ok', on && op, `scale(${pop(t, t > wt('sistemato') - .1 ? wt('sistemato') - .1 : wt('quasi') - .1, .35)})`); S('cd').style.opacity = on ? (op ? .5 : 1) : 0; }
+  // S5: domanda con SÌ / NO
+  { const on = k === 5; show('qq', on, `translateY(${(1 - e5(seg(t, B[5], B[5] + .3))) * 60}px)`); S('cur').style.opacity = Math.floor(t * 3) % 2; const y = pop(t, wt('sì') - .1, .35), n = pop(t, wt('no') - .1, .35); S('by').style.opacity = on && y > 0 ? 1 : 0; S('bn').style.opacity = on && n > 0 ? 1 : 0; S('by').style.transform = `scale(${y})`; S('bn').style.transform = `scale(${n})`; }
+  BOX.forEach(b => { const on = t >= b.a && t < b.z; b.d.style.opacity = on ? 1 : 0; b.d.style.transform = `rotate(${b.rot}deg) scale(${pop(t, b.a, .35)})`; });
+  $('flash').style.opacity = B.slice(1, 6).some(b => t >= b && t < b + .07) ? .35 : (t > wt('quasi') - .12 && t < wt('quasi') + .05 ? .6 : 0);
+  txRender(t); subs(t, B[6]); cta(t, B[6], wt('link') - .2, wt('link') + .2); grain(f);
+};
+Promise.all(['100px VT323', '600 34px "IBM Plex Mono"', '700 54px "IBM Plex Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

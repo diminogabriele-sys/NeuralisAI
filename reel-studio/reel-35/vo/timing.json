@@ -1,0 +1,89 @@
+{
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   5.753
+  ],
+  [
+   2,
+   10.51
+  ],
+  [
+   3,
+   15.745
+  ],
+  [
+   4,
+   21.994
+  ],
+  [
+   5,
+   27.61
+  ],
+  [
+   6,
+   29.966
+  ],
+  [
+   7,
+   33.695
+  ]
+ ],
+ "duration": 33.695,
+ "lines": [
+  {
+   "t": 0.05,
+   "file": "vo/clip_00.wav",
+   "dur": 5.55,
+   "text": "Il bug del 2000 \u00e8 passato. Ma ce n'\u00e8 un altro: il 19 gennaio 2038."
+  },
+  {
+   "t": 5.803,
+   "file": "vo/clip_01.wav",
+   "dur": 4.56,
+   "text": "Molti sistemi contano i secondi dal primo gennaio 1970."
+  },
+  {
+   "t": 10.56,
+   "file": "vo/clip_02.wav",
+   "dur": 5.03,
+   "text": "Ma un contatore a 32 bit arriva solo a poco pi\u00f9 di due miliardi."
+  },
+  {
+   "t": 15.795,
+   "file": "vo/clip_03.wav",
+   "dur": 6.05,
+   "text": "Il 19 gennaio 2038 il conto finisce. E il calendario torna al 1901."
+  },
+  {
+   "t": 22.044,
+   "file": "vo/clip_04.wav",
+   "dur": 5.42,
+   "text": "La soluzione c'\u00e8 gi\u00e0: contatori a 64 bit. Ma i sistemi vecchi vanno aggiornati."
+  },
+  {
+   "t": 27.66,
+   "file": "vo/clip_05.wav",
+   "dur": 2.16,
+   "text": "Lo sapevi? S\u00ec o no?"
+  },
+  {
+   "t": 30.016,
+   "file": "vo/clip_06.wav",
+   "dur": 3.53,
+   "text": "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  }
+ ],
+ "cues": [
+  5.75,
+  10.51,
+  15.74,
+  21.99,
+  27.61,
+  29.97
+ ]
+}

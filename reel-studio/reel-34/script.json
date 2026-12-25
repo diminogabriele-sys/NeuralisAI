@@ -1,0 +1,9 @@
+{"voice": "echo", "tempo": 1.2, "lead": 0.05, "tail": 0.15, "segments": [
+ {"from": 0, "to": 1, "text": "Questo è il viaggio di internet fino al tuo telefono. Pezzo per pezzo."},
+ {"from": 1, "to": 2, "text": "Dalla centrale parte la fibra: dentro viaggia luce."},
+ {"from": 2, "to": 3, "text": "Passa per l'armadio in strada, entra nel palazzo e arriva alla presa ottica di casa."},
+ {"from": 3, "to": 4, "text": "Lì un apparecchio, l'ONT, trasforma la luce in dati. Spesso è dentro il modem."},
+ {"from": 4, "to": 5, "text": "Il router smista i dati e il Wi-Fi li porta fino a te."},
+ {"from": 5, "to": 6, "text": "Tu sai dov'è la presa ottica di casa tua? Sì o no?"},
+ {"from": 6, "to": 7, "text": "Vuoi portare l'AI nella tua attività? Link in bio."}
+]}
