@@ -6,73 +6,106 @@
   ],
   [
    1,
-   4.568
+   4.575
   ],
   [
    2,
-   8.372
+   11.274
   ],
   [
    3,
-   13.647
+   15.048
   ],
   [
    4,
-   17.898
+   20.059
   ],
   [
    5,
-   20.13
+   24.74
   ],
   [
    6,
-   23.522
+   29.932
+  ],
+  [
+   7,
+   33.559
+  ],
+  [
+   8,
+   36.511
+  ],
+  [
+   9,
+   40.544
   ]
  ],
- "duration": 23.522,
+ "duration": 40.544,
  "lines": [
   {
    "t": 0.05,
    "file": "vo/clip_00.wav",
    "dur": 4.37,
-   "text": "Dentro un cavo di rete ci sono otto fili. E non a caso."
+   "text": "Crimpare un cavo di rete sembra facile. Ma tre errori lo rovinano."
   },
   {
-   "t": 4.618,
+   "t": 4.625,
    "file": "vo/clip_01.wav",
-   "dur": 3.6,
-   "text": "Quattro coppie intrecciate: l'intreccio annulla i disturbi."
+   "dur": 6.5,
+   "text": "Togli tre centimetri di guaina. Nel Cat6 spesso c'\u00e8 un separatore a croce: taglialo."
   },
   {
-   "t": 8.422,
+   "t": 11.324,
    "file": "vo/clip_02.wav",
-   "dur": 5.08,
-   "text": "Nel connettore vanno in un ordine preciso: il pi\u00f9 usato \u00e8 il T cinque sei otto B."
+   "dur": 3.57,
+   "text": "Districa le coppie e mettile in ordine T cinque sei otto B."
   },
   {
-   "t": 13.697,
+   "t": 15.098,
    "file": "vo/clip_03.wav",
-   "dur": 4.05,
-   "text": "Per il gigabit servono tutte e quattro le coppie. Massimo cento metri."
+   "dur": 4.81,
+   "text": "Errore uno: fili troppo lunghi. Tagliali dritti, a circa tredici millimetri."
   },
   {
-   "t": 17.948,
+   "t": 20.109,
    "file": "vo/clip_04.wav",
-   "dur": 2.03,
-   "text": "Tu lo sai crimpare? S\u00ec o no?"
+   "dur": 4.48,
+   "text": "Errore due: i fili devono arrivare in fondo. Dal davanti li vedi tutti e otto."
   },
   {
-   "t": 20.18,
+   "t": 24.79,
    "file": "vo/clip_05.wav",
-   "dur": 3.19,
+   "dur": 4.99,
+   "text": "Errore tre: la guaina deve entrare nel connettore, senn\u00f2 si strappa."
+  },
+  {
+   "t": 29.982,
+   "file": "vo/clip_06.wav",
+   "dur": 3.43,
+   "text": "Crimpi. E il tester accende tutti e otto i fili."
+  },
+  {
+   "t": 33.609,
+   "file": "vo/clip_07.wav",
+   "dur": 2.75,
+   "text": "Tu quale errore hai fatto? Uno, due o tre?"
+  },
+  {
+   "t": 36.561,
+   "file": "vo/clip_08.wav",
+   "dur": 3.83,
    "text": "Progetti reti o impianti? Scrivi PROGETTO in DM."
   }
  ],
  "cues": [
   4.57,
-  8.37,
-  13.65,
-  17.9,
-  20.13
+  11.27,
+  15.05,
+  20.06,
+  24.74,
+  29.93,
+  33.56,
+  36.51
  ]
 }

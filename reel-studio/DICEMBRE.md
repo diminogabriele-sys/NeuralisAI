@@ -25,7 +25,7 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | mar 22 | Planimetria 2 | Rete e CLI | Reel fornito da Gabriele | 🗓️ |
 | dom 27 | 31 | La disdetta dell'ultimo minuto (assistente AI) | Stile dell'agenzia (demo chat) | 🗓️ |
 | lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
-| mar 29 | 32 | 🔧 Cosa c'è dentro un cavo di rete | Formato pratico: 3D tecnico blu | ✅ `consegne/reel-32-ig.mp4` |
+| mar 29 | 32 | 🔧 Come si crimpa un cavo di rete (3 errori) | Formato pratico: 3D realistico in macro | ✅ `consegne/reel-32-ig.mp4` |
 | mer 30 | 33 | Il bug del 2000 | Terminale a fosfori verdi | ✅ `consegne/reel-33-ig.mp4` |
 | sab 2 gen | 34 | 🔧 Come arriva internet in casa tua | Formato pratico: isometrico chiaro | ✅ `consegne/reel-34-ig.mp4` |
 | dom 3 gen | 35 | Il bug del 2038 | Tabellone a palette (Solari) | ✅ `consegne/reel-35-ig.mp4` |
@@ -235,18 +235,24 @@ Vuoi un assistente così per la tua attività? Scrivi POSTO in DM: la prima call
 
 ---
 
-## Reel 32 · Cosa c'è dentro un cavo di rete (mar 29 dicembre) · formato pratico
-Dentro un cavo di rete ci sono 8 fili. E non sono messi a caso. 🔌
+## Reel 32 · Come si crimpa un cavo di rete (mar 29 dicembre) · formato pratico
+Crimpare un cavo di rete sembra facile. Ma 3 errori lo rovinano. 🔌
 
-Sono 4 coppie intrecciate. L'intreccio serve a ridurre i disturbi, e ogni coppia ha un passo diverso, così non si disturbano a vicenda.
-Nel connettore RJ45 i fili vanno in un ordine preciso: il più usato è il T568B (bianco-arancio, arancio, bianco-verde, blu, bianco-blu, verde, bianco-marrone, marrone).
-Per il gigabit lavorano tutte e 4 le coppie, e la tratta non deve superare i 100 metri.
+Come si fa, passo per passo:
+1️⃣ Togli circa 3 cm di guaina. Nel Cat6 spesso c'è un separatore a croce in plastica: taglialo.
+2️⃣ Districa le coppie e mettile in ordine T568B: bianco-arancio, arancio, bianco-verde, blu, bianco-blu, verde, bianco-marrone, marrone.
 
-Tu lo sai crimpare un cavo? Rispondi SÌ o NO 👇
+❌ Errore 1: fili troppo lunghi. Tagliali dritti a circa 13 mm: più parte districata lasci, più disturbi entrano.
+❌ Errore 2: fili che non arrivano in fondo. Guarda il connettore dal davanti: devi vedere tutti e 8 i fili toccare la parete.
+❌ Errore 3: guaina fuori dal connettore. Deve entrare sotto il fermo, sennò al primo strappo i fili si staccano.
+
+Poi crimpi e controlli con il tester: le 8 spie devono accendersi tutte, in ordine.
+
+Tu quale errore hai fatto almeno una volta? Scrivi 1, 2 o 3 👇
 
 Progetti reti o impianti? Scrivi PROGETTO in DM e prova Planimetria gratis.
 
-#cavodirete #reti #ethernet #installatori #neuralisstudio
+#cavodirete #rj45 #reti #installatori #neuralisstudio
 
 ## Reel 33 · Il bug del 2000 (mer 30 dicembre)
 Il 31 dicembre 1999 il mondo aveva paura di due cifre. 💾

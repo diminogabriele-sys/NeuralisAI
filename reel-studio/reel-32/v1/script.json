@@ -1,0 +1,8 @@
+{"voice": "echo", "tempo": 1.2, "lead": 0.05, "tail": 0.15, "segments": [
+ {"from": 0, "to": 1, "text": "Dentro un cavo di rete ci sono otto fili. E non a caso."},
+ {"from": 1, "to": 2, "text": "Quattro coppie intrecciate: l'intreccio annulla i disturbi."},
+ {"from": 2, "to": 3, "text": "Nel connettore vanno in un ordine preciso: il più usato è il T cinque sei otto B."},
+ {"from": 3, "to": 4, "text": "Per il gigabit servono tutte e quattro le coppie. Massimo cento metri."},
+ {"from": 4, "to": 5, "text": "Tu lo sai crimpare? Sì o no?"},
+ {"from": 5, "to": 6, "text": "Progetti reti o impianti? Scrivi PROGETTO in DM."}
+]}
