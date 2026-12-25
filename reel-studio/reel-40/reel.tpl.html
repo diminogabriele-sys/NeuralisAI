@@ -115,8 +115,8 @@ window.renderAt = function (t) {
   cam.position.copy(P_); cam.lookAt(L_); cam.updateProjectionMatrix(); R.render(scene, cam);
   // misuratore: la foto non entra nel floppy
   const me = $('meter'); me.style.opacity = k === 3 ? e5(seg(t, B[3] + .2, B[3] + .5)) : 0; const fill = me.querySelector('.fill'); const fp = k === 3 ? e5(seg(t, wt('foto') - .1, wt('più', 1) + .1)) : 0; fill.style.width = Math.min(100, fp * 140) + '%'; fill.style.background = fp * 140 > 100 ? '#FF4D4D' : '#3DDC84';
-  const b = $('ban'); b.style.opacity = 0; if (k === 3 && t > wt('più', 1) - .2) { b.className = 'ban r'; b.innerHTML = '✗ NON CI STA<small>UNA FOTO PUÒ PESARE DI PIÙ</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, wt('più', 1) - .2, .35)})`; }
-  if (k === 4 && t > wt('rimasta') - .4) { b.className = 'ban g'; b.innerHTML = '💾 = SALVA<small>E L\'ICONA È RIMASTA</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, wt('rimasta') - .4, .35)})`; }
+  const b = $('ban'); b.style.opacity = 0; b.style.top = '250px'; if (k === 3 && t > wt('più', 1) - .2) { b.className = 'ban r'; b.innerHTML = '✗ NON CI STA<small>UNA FOTO PUÒ PESARE DI PIÙ</small>'; b.style.opacity = 1; b.style.transform = `scale(${pop(t, wt('più', 1) - .2, .35)})`; }
+  if (k === 4 && t > wt('rimasta') - .4) { b.className = 'ban g'; b.innerHTML = '💾 = SALVA<small>E L\'ICONA È RIMASTA</small>'; b.style.opacity = 1; b.style.top = '560px'; b.style.transform = `scale(${pop(t, wt('rimasta') - .4, .35)})`; }
   const q = $('q'); q.style.opacity = k === 6 ? e5(seg(t, B[6], B[6] + .25)) : 0; q.querySelector('.yy').style.transform = `scale(${pop(t, wt('sì') - .1, .35)})`; q.querySelector('.nn').style.transform = `scale(${pop(t, wt('no') - .1, .35)})`;
   $('flash').style.opacity = B.slice(1, 6).some(x => t >= x && t < x + .06) ? .3 : 0;
   txRender(t); labRender(t); subs(t, B[6]); cta(t, B[7], wt('link') - .5, wt('link') - .1); grain(f);
