@@ -183,7 +183,7 @@ window.renderAt = function (t) {
   else if (k === 3 && t < wt('tagliali')) dim(d1, V(s.jx, 0, .62), V(s.xe, 0, .62), 'TROPPO LUNGHI', true);
   else d1.style.opacity = 0;
   $('pins').style.opacity = k === 2 && t > wt('t') - .1 ? 1 : 0; [...$('pins').children].forEach((c, i) => c.style.transform = `translateY(${(1 - e5(seg(t, wt('t') - .1 + i * .06, wt('t') + .2 + i * .06))) * 160}px)`);
-  $('eight').style.opacity = k === 4 && t > wt('otto') - .2 ? 1 : 0; $('eight').style.transform = `scale(${pop(t, wt('otto') - .2, .4)})`;
+  $('eight').style.opacity = k === 4 && t > wt('otto', 1) - .2 ? 1 : 0; $('eight').style.transform = `scale(${pop(t, wt('otto', 1) - .2, .4)})`;
   const q = $('q'); q.style.opacity = k === 7 ? e5(seg(t, B[7], B[7] + .25)) : 0; [...q.querySelectorAll('.bt')].forEach((b, i) => b.style.transform = `scale(${pop(t, [wt('uno', 1), wt('due', 1), wt('tre', 3)][i] - .1, .35)})`);
   const c = $('cta2'), on = t >= B[8]; c.style.opacity = on ? 1 : 0; if (on) { const l = t - B[8]; c.style.clipPath = `circle(${e5(seg(l, 0, .4)) * 150}% at 50% 50%)`; ['l1', 'l2'].forEach((n, i) => { c.querySelector('.' + n + ' i').style.transform = `translateY(${(1 - e5(seg(l, .1 + i * .15, .45 + i * .15))) * 110}%)`; }); const pl = c.querySelector('.pill'), pq = pop(t, wt('scrivi') - .2, .45); pl.style.opacity = pq > 0 ? 1 : 0; pl.style.transform = `scale(${pq})`; c.querySelector('.brand').style.opacity = seg(t, wt('dm'), wt('dm') + .3); }
   $('flash').style.opacity = (t >= B[1] && t < B[1] + .08) ? .8 : (t > wt('crimpi') && t < wt('crimpi') + .07 ? .55 : (t > wt('taglialo') && t < wt('taglialo') + .05 ? .3 : 0));
