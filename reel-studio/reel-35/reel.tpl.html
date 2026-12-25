@@ -1,78 +1,136 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 35 · Il bug del 2038</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 35 · Il QR code: perché si legge anche rovinato</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-:root{--y:#FFD23F;--bg:#141414;--cell:#222;--r:#FF4B4B}
+:root{--y:#FFC531;--r:#FF4D4D;--g:#3DDC84}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Oswald',sans-serif}
-#wall{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#262626 0%,#101010 75%)}
-#ov{position:absolute;inset:0;z-index:10}
-.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.02;padding-bottom:.06em;font-family:'Oswald';font-weight:700;letter-spacing:.01em;text-transform:uppercase}
-.kt span{display:inline-block}.kt.y span{color:var(--y)}.kt.r span{color:var(--r)}
-.row{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:8px;opacity:0}
-.c{width:var(--w);height:calc(var(--w)*1.45);background:linear-gradient(#2a2a2a 0 49%,#111 49% 51%,#1f1f1f 51%);border-radius:8px;color:#F2F2F2;font-family:'Oswald';font-weight:700;font-size:calc(var(--w)*1.12);line-height:calc(var(--w)*1.45);text-align:center;box-shadow:0 6px 0 #000,inset 0 2px 0 rgba(255,255,255,.06);transform-origin:50% 50%}
-.c.e{color:transparent}
-.row.y .c{color:var(--y)}.row.r .c{color:var(--r)}
-.cap{position:absolute;left:0;right:0;text-align:center;font-family:'Oswald';font-weight:500;font-size:44px;letter-spacing:.18em;color:#9A9A9A;opacity:0}
-.btn{position:absolute;top:1040px;width:400px;height:240px;display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:700;font-size:170px;border-radius:24px;opacity:0;background:#222;box-shadow:0 10px 0 #000}
-#by{left:90px;color:var(--y)}#bn{right:90px;color:var(--r)}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111316;font-family:'Archivo Black',sans-serif}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10;pointer-events:none}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.04;padding-bottom:.06em;font-family:'Archivo Black';letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.kt span{display:inline-block}.kt.y span{color:var(--y)}
+.ban{z-index:11;position:absolute;left:70px;top:250px;font-family:'Archivo Black';font-size:64px;padding:.12em .45em .18em;border-radius:14px;opacity:0;transform-origin:0 50%}
+.ban small{display:block;font-family:'Space Mono';font-size:40px;letter-spacing:.02em;margin-top:.1em}
+.ban.r{background:var(--r);color:#fff;box-shadow:0 10px 30px rgba(255,77,77,.35)}.ban.g{background:var(--g);color:#0D0F12}.ban.y{background:var(--y);color:#0D0F12}
+#scan{z-index:11;position:absolute;left:0;right:0;top:1350px;text-align:center;opacity:0}
+#scan span{display:inline-block;font-family:'Space Mono';font-size:46px;padding:.2em .7em .25em;border-radius:14px;color:#0D0F12;background:var(--g)}
+#scan span.no{background:var(--r);color:#fff}
+#vf{z-index:11;position:absolute;opacity:0}#vf i{position:absolute;width:90px;height:90px;border:12px solid #fff;border-radius:6px}
+#vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}#vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}#vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+#q{position:absolute;inset:0;background:rgba(17,19,22,.88);opacity:0;z-index:12}
+#q .t{position:absolute;left:80px;right:80px;top:500px;font-family:'Archivo Black';font-size:130px;color:#fff;line-height:1.02}
+#q .t b{color:var(--y);font-weight:400}
+#q .bt{position:absolute;top:1010px;width:400px;height:250px;border-radius:40px;font-family:'Archivo Black';font-size:160px;display:flex;align-items:center;justify-content:center}
+#q .yy{left:90px;background:var(--g);color:#0D0F12}#q .nn{right:90px;background:var(--r);color:#fff}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
-#sub{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:30}
-#sub .box{display:inline-block;background:var(--y);color:#141414;font-family:'Oswald';font-weight:700;font-size:62px;padding:6px 26px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.02em}
-#sub span{display:inline-block;margin:0 .16em}#sub span.on{background:#141414;color:var(--y);padding:0 .12em;border-radius:6px}
-#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+#sub{position:absolute;left:0;right:0;top:1460px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#0D0F12;font-family:'Archivo Black';font-size:58px;padding:12px 26px 16px;border-radius:18px}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{color:#1C7FD6}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:50}
 </style></head><body>
-<div id="wall"></div>
+<canvas id="gl" width="1080" height="1920"></canvas>
 <div id="ov"></div>
-<div class="btn" id="by">SÌ</div><div class="btn" id="bn">NO</div>
+<div class="ban" id="ban"></div>
+<div id="scan"><span></span></div><div id="vf"><i></i><i></i><i></i><i></i></div>
+<div id="q"><div class="t">Lo usi sui tuoi<br><b>volantini?</b></div><div class="bt yy">SÌ</div><div class="bt nn">NO</div></div>
 <div id="flash"></div>
 <div id="sub"></div>
 <canvas id="grain" width="360" height="640"></canvas>
 <script>
 const B = __B__, WORDS = __W__, BPM = __BPM__;
 __KIT__
-const MAX = 2147483647;
-// righe del tabellone: {y, n celle, w larghezza cella, fn(t) -> testo, on(t), cls(t)}
-const ROWS = [], CAPS = [];
-function row(y, n, w, fn, on, cls) { const d = document.createElement('div'); d.className = 'row'; d.style.top = y + 'px'; d.style.setProperty('--w', w + 'px'); d.innerHTML = '<div class="c"></div>'.repeat(n); $('ov').appendChild(d); ROWS.push({ d, n, fn, on, cls, cells: [...d.children] }); }
-function cap(y, text, on) { const d = document.createElement('div'); d.className = 'cap'; d.style.top = y + 'px'; d.textContent = text; $('ov').appendChild(d); CAPS.push({ d, on }); }
-const pad = (s, n) => { s = String(s); const l = Math.max(0, Math.floor((n - s.length) / 2)); return (' '.repeat(l) + s + ' '.repeat(n)).slice(0, n); };
-const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-function counter(t) { // secondi dal 1970 mostrati dal contatore
-  if (t < wt('molti')) return 0;
-  if (t < B[2]) return Math.floor(1e9 * Math.pow(seg(t, wt('molti'), B[2]), 2.2) * .8);
-  if (t < wt('finisce')) return Math.floor(lerp(8e8, MAX - 3, eio(seg(t, B[2], wt('finisce') - .25))));
-  return MAX; }
-function build() {
-  tx(-.4, 'DOPO IL 2000…', 70, 240, 150, { until: B[1] }); tx(-.4, 'ARRIVA IL 2038', 70, 400, 150, { until: B[1], cls: 'y' });
-  tx(B[1] - .05, 'SECONDI', 70, 240, 170, { until: B[2] }); tx(wt('dal') - .1, 'DAL 1970', 70, 420, 150, { until: B[2], cls: 'y' });
-  tx(B[2] - .05, '32 BIT', 70, 240, 190, { until: B[3] }); tx(wt('arriva') - .1, '= UN LIMITE', 70, 450, 130, { until: B[3], cls: 'y' });
-  tx(B[3] - .05, 'IL CONTO', 70, 240, 170, { until: B[4] }); tx(wt('finisce') - .1, 'FINISCE', 70, 420, 170, { until: B[4], cls: 'r' });
-  tx(B[4] - .05, '64 BIT', 70, 240, 190, { until: B[5], cls: 'y' }); tx(wt('vecchi') - .2, 'AGGIORNARE I VECCHI', 70, 460, 96, { until: B[5] });
-  tx(B[5] - .05, 'LO SAPEVI?', 70, 400, 200, { until: B[6], cls: 'y' });
-  // S0: data del bug
-  row(760, 10, 88, () => '19.01.2038', t => t < B[1], () => 'y'); cap(920, 'DATA DEL PROSSIMO BUG', t => t < B[1] && t > 1.2);
-  row(1010, 8, 88, t => t < 3 ? '        ' : '03:14:07', t => t < B[1] && t > 2.5); cap(1160, 'ORA DI GREENWICH', t => t > 3 && t < B[1]);
-  // S1-S3: contatore
-  row(760, 10, 88, t => t < wt('primo') - .1 ? '          ' : '01.01.1970', t => t >= B[1] && t < B[2]); cap(920, 'IL GIORNO ZERO', t => t >= wt('primo') && t < B[2]);
-  row(1010, 13, 72, t => pad(fmt(counter(t)), 13), t => t >= wt('molti') - .1 && t < B[4], t => t >= wt('finisce') + .25 ? 'r' : '');
-  cap(1150, 'SECONDI CONTATI', t => t >= wt('molti') && t < B[3]);
-  row(760, 13, 72, () => pad(fmt(MAX), 13), t => t >= wt('miliardi') - .3 && t < B[3], () => 'y'); cap(890, 'IL MASSIMO A 32 BIT', t => t >= wt('miliardi') && t < B[3]);
-  // S3: fine del conto, il calendario torna al 1901
-  row(760, 10, 88, t => t < wt('torna') ? '19.01.2038' : '13.12.1901', t => t >= B[3] && t < B[4], t => t >= wt('torna') ? 'r' : 'y');
-  cap(920, 'E IL CALENDARIO TORNA INDIETRO', t => t >= wt('torna') + .1 && t < B[4]);
-  // S4: 64 bit
-  row(760, 12, 76, () => '292 MILIARDI', t => t >= wt('contatori') - .2 && t < B[5], () => 'y'); cap(910, 'DI ANNI: TANTO DURA UN CONTO A 64 BIT', t => t >= wt('contatori') && t < B[5]);
+let R, scene, cam, env, Q, N, mods = [], inst, paper, border, bgPlane, logo, phone, scr, SG, scrTex, part, finders = [], stain;
+const MOD = .1, HALF = () => N * MOD / 2;
+const MS = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(c), roughness: .55, envMap: env, envMapIntensity: .7 }, o));
+function envTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#3a3e46'); gr.addColorStop(.5, '#15171b'); gr.addColorStop(1, '#090a0c'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.fillRect(140, 80, 280, 100); g.fillRect(640, 60, 240, 70); const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
+function cnv(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  env = new THREE.PMREMGenerator(R).fromEquirectangular(envTex()).texture;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x111316);
+  cam = new THREE.PerspectiveCamera(32, 1080 / 1920, .02, 100);
+  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x1a1c20, .55));
+  const key = new THREE.DirectionalLight(0xfff0dc, 1.5); key.position.set(-4, 9, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); key.shadow.bias = -.0004; scene.add(key);
+  const rim = new THREE.DirectionalLight(0x8fb6ff, .6); rim.position.set(6, 3, -6); scene.add(rim);
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), MS(0x2a2522, { map: cnv(512, 512, (g) => { g.fillStyle = '#2a2522'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(255,255,255,${rnd(i) * .03})`; g.fillRect(rnd(i + 1) * 512, rnd(i + 2) * 512, 2, 2); } }), roughness: .8 })); table.rotation.x = -Math.PI / 2; table.position.y = -.01; table.receiveShadow = true; scene.add(table);
+  // QR vero: neuralisai.net, correzione d'errore H
+  Q = qrcode(0, 'H'); Q.addData('https://neuralisai.net'); Q.make(); N = Q.getModuleCount();
+  bgPlane = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ map: cnv(512, 512, (g) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = (x + y) % 2 ? '#1a1a1a' : '#3a3a3a'; if (rnd(x * 31 + y) > .6) g.fillStyle = '#0d0d0d'; g.fillRect(x * 32, y * 32, 32, 32); } }), roughness: .6 })); bgPlane.rotation.x = -Math.PI / 2; bgPlane.position.y = .001; scene.add(bgPlane);
+  paper = new THREE.Mesh(new THREE.BoxGeometry(1, .012, 1), MS(0xF6F4EE, { roughness: .7, envMapIntensity: .3 })); paper.position.y = .006; scene.add(paper);
+  const bg = new THREE.BoxGeometry(MOD * .96, .03, MOD * .96); inst = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ roughness: .4, envMap: env, envMapIntensity: .5 }), N * N);
+  let n = 0; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (Q.isDark(r, c)) { const fin = (r < 7 && c < 7) || (r < 7 && c >= N - 7) || (r >= N - 7 && c < 7); mods.push({ r, c, i: n++, fin, cut: !fin && Math.hypot(r - N * .62, c - N * .66) < N * .26 }); }
+  inst.count = mods.length; inst.castShadow = true; inst.receiveShadow = true; scene.add(inst);
+  [[0, 0], [0, N - 7], [N - 7, 0]].forEach(([r, c]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(7 * MOD + .06, .005, 7 * MOD + .06), new THREE.MeshBasicMaterial({ color: 0xFFC531, transparent: true, opacity: 0, depthWrite: false })); f.position.set((c + 3.5) * MOD - N * MOD / 2, .05, (r + 3.5) * MOD - N * MOD / 2); scene.add(f); finders.push(f); });
+  logo = new THREE.Mesh(new THREE.BoxGeometry(1, .05, 1), [MS(0xD9480F), MS(0xD9480F), new THREE.MeshStandardMaterial({ map: cnv(256, 256, (g) => { g.fillStyle = '#D9480F'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#fff'; g.font = '900 190px "Archivo Black"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', 128, 140); }), roughness: .5 }), MS(0xD9480F), MS(0xD9480F), MS(0xD9480F)]); logo.position.y = .05; scene.add(logo);
+  stain = new THREE.Mesh(new THREE.RingGeometry(.55, .68, 64), new THREE.MeshBasicMaterial({ color: 0x6b4423, transparent: true, opacity: .45, depthWrite: false })); stain.rotation.x = -Math.PI / 2; stain.position.set(.5, .045, -.4); scene.add(stain);
+  // telefono che inquadra
+  phone = new THREE.Group(); const body = new THREE.Mesh(new THREE.BoxGeometry(1.4, .09, 2.8), MS(0x1b1e23, { metalness: .6, roughness: .3 })); phone.add(body);
+  const SC = document.createElement('canvas'); SC.width = 512; SC.height = 1024; SG = SC.getContext('2d'); scrTex = new THREE.CanvasTexture(SC); scrTex.encoding = THREE.sRGBEncoding;
+  scr = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 2.66), new THREE.MeshBasicMaterial({ map: scrTex, transparent: true })); scr.rotation.x = -Math.PI / 2; scr.position.y = .05; phone.add(scr); scene.add(phone);
+  // pezzo d'auto del 1994 con etichetta QR
+  part = new THREE.Group(); const steel = MS(0xA7AFB8, { metalness: 1, roughness: .28, envMapIntensity: 1.3 }); const cyl = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 1.4, 48), steel); cyl.position.y = .7; part.add(cyl);
+  for (let i = 0; i < 3; i++) { const rg = new THREE.Mesh(new THREE.TorusGeometry(.905, .03, 8, 48), MS(0x5f666e, { metalness: 1, roughness: .4 })); rg.rotation.x = Math.PI / 2; rg.position.y = 1.15 + i * .1; part.add(rg); }
+  const qrT = cnv(256, 256, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); const s = 256 / (N + 8); g.fillStyle = '#111'; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (Q.isDark(r, c)) g.fillRect((c + 4) * s, (r + 4) * s, s + .5, s + .5); });
+  const stick = new THREE.Mesh(new THREE.PlaneGeometry(.7, .7), new THREE.MeshStandardMaterial({ map: qrT, roughness: .6 })); stick.position.set(0, .75, .905); part.add(stick); part.position.set(20, 0, 0); scene.add(part);
+  scene.traverse(o => { if (o.isMesh && !(o.material && o.material.transparent)) { o.castShadow = true; o.receiveShadow = true; } });
 }
-const LAST = new Map();
+// stato del QR nel tempo
+function qs(t, k) {
+  const s = { margin: 4, cut: 0, logo: 0, invert: 0, low: 0, stain: 0, finder: 0, busy: 0, read: null };
+  if (k === 0) { s.stain = 1; s.cut = .5; s.logo = 0; s.read = t > 2.4 ? 'ok' : 'scan'; }
+  if (k === 2) s.finder = 1;
+  if (k === 3) { s.cut = e5(seg(t, wt('correzione') - .1, wt('danni') + .2)); s.read = t > wt('danni') - .2 ? 'ok' : 'scan'; }
+  if (k === 4) { const fx = e5(seg(t, wt('serve') - .1, wt('sfondo') + .2)); s.busy = 1; s.margin = lerp(0, 4, fx); s.read = fx > .9 ? 'ok' : 'no'; }
+  if (k === 5) { const fx = e5(seg(t, wt('centro') + .3, wt('centro') + 1)); s.logo = lerp(.42, .16, fx); s.read = fx > .9 ? 'ok' : 'no'; }
+  if (k === 6) { const fx = e5(seg(t, wt('scuro') - .2, wt('chiaro') + .2)); const st = t < wt('poco') ? 1 : 0; s.invert = (1 - fx) * st; s.low = (1 - fx) * (1 - st); s.read = fx > .9 ? 'ok' : 'no'; }
+  if (k >= 7) { s.logo = .16; }
+  return s; }
+const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), S3 = new THREE.Vector3(), P3 = new THREE.Vector3(), CA = new THREE.Color(), CB = new THREE.Color();
+function applyQR(t, s) {
+  const h = N * MOD / 2, total = (N + 2 * s.margin) * MOD;
+  paper.scale.set(total, 1, total); bgPlane.visible = s.busy > 0;
+  const dark = new THREE.Color(0x111111).lerp(new THREE.Color(0xEDEDED), s.invert).lerp(new THREE.Color(0x8a8a8a), s.low);
+  paper.material.color.copy(lin(0xF6F4EE)).lerp(lin(0x161616), s.invert).lerp(lin(0x9e9e9e), s.low);
+  mods.forEach(m => { const out = m.cut ? s.cut : 0; const fly = e5(out); const x = (m.c + .5) * MOD - h, z = (m.r + .5) * MOD - h;
+    P3.set(x + fly * (rnd(m.i) - .5) * 1.2, .027 + fly * (1.2 + rnd(m.i + 3)), z + fly * (rnd(m.i + 5) - .5) * 1.2); S3.setScalar(1 - fly * .95);
+    Q4.setFromAxisAngle(new THREE.Vector3(1, 0, 0), fly * 3 * rnd(m.i + 1)); M4.compose(P3, Q4, S3); inst.setMatrixAt(m.i, M4);
+    CB.copy(lin(dark.getHex())); if (m.fin && s.finder) CB.lerp(lin(0x1C7FD6), .35 + .25 * Math.sin(t * 8)); inst.setColorAt(m.i, CB); });
+  inst.instanceMatrix.needsUpdate = true; if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+  finders.forEach(f => f.material.opacity = s.finder * (.35 + .25 * Math.sin(t * 8)));
+  logo.visible = s.logo > .01; logo.scale.set(N * MOD * s.logo, 1, N * MOD * s.logo);
+  stain.material.opacity = .45 * s.stain;
+}
+function drawPhone(read) { SG.clearRect(0, 0, 512, 1024); SG.fillStyle = 'rgba(0,0,0,.08)'; SG.fillRect(0, 0, 512, 1024);
+  SG.strokeStyle = read === 'ok' ? '#3DDC84' : read === 'no' ? '#FF4D4D' : '#ffffff'; SG.lineWidth = 14; const a = 120, b = 392, L = 60;
+  [[a, 300, 1, 1], [b, 300, -1, 1], [a, 724, 1, -1], [b, 724, -1, -1]].forEach(([x, y, dx, dy]) => { SG.beginPath(); SG.moveTo(x, y + L * dy); SG.lineTo(x, y); SG.lineTo(x + L * dx, y); SG.stroke(); });
+  scrTex.needsUpdate = true; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function shot(k, t) { const lt = t - B[k], L = (B[k + 1] || END) - B[k], p = eio(cl(lt / L));
+  if (k === 1) return [V(20 + lerp(1.8, 1.0, p), lerp(1.6, 1.3, p), lerp(4.6, 3.8, p)), V(20, .8, 0)];
+  if (k === 0) return [V(lerp(1.4, .8, p), lerp(9.6, 9.0, p), lerp(5.2, 4.6, p)), V(0, 0, .1)];
+  if (k === 2) return [V(lerp(.4, 0, p), lerp(9.8, 9.4, p), lerp(4.2, 3.8, p)), V(0, 0, .1)];
+  if (k === 3) return [V(lerp(-1.2, -.6, p), lerp(9.4, 9.0, p), lerp(4.8, 4.2, p)), V(0, .3, .1)];
+  return [V(lerp(.4, 0, p), lerp(12.4, 12, p), lerp(4.6, 4.2, p)), V(0, 0, .2)]; }
+function build() {
+  tx(-.4, 'SI LEGGE', 70, 240, 170, { until: B[1] }); tx(-.4, 'ANCHE ROVINATO', 70, 420, 110, { until: B[1], cls: 'y' });
+  tx(B[1] - .05, '1994', 70, 240, 200, { until: B[2] }); tx(wt('giappone') - .1, 'GIAPPONE · AUTO', 70, 460, 96, { until: B[2], cls: 'y' });
+  tx(B[2] - .05, '3 QUADRATI', 70, 240, 150, { until: B[3] }); tx(wt('dicono') - .1, 'DOVE E COME È GIRATO', 70, 420, 78, { until: B[3], cls: 'y' });
+  tx(B[3] - .05, 'FINO AL 30%', 70, 240, 150, { until: B[4] }); tx(wt('danni') - .2, 'DI DANNI ✓', 70, 420, 110, { until: B[4], cls: 'y' });
+}
+const BAN = [[4, 'ERRORE 1', 'NIENTE BORDO BIANCO', 'sfondo', .3, 'BORDO BIANCO'], [5, 'ERRORE 2', 'LOGO TROPPO GRANDE', 'centro', 1.1, 'LOGO PICCOLO'], [6, 'ERRORE 3', 'COLORI INVERTITI', 'chiaro', .3, 'SCURO SU CHIARO']];
 window.renderAt = function (t) {
-  const k = scn(t), f = Math.round(t * 30);
-  ROWS.forEach(R_ => { const on = R_.on(t); R_.d.style.opacity = on ? 1 : 0; if (!on) return; const txt = R_.fn(t), prev = R_.fn(Math.max(0, t - .1)); R_.d.className = 'row ' + (R_.cls ? R_.cls(t) : '');
-    R_.cells.forEach((c, i) => { const ch = txt[i] || ' '; c.textContent = ch === ' ' ? '' : ch; c.className = 'c' + (ch === ' ' ? ' e' : ''); const flipping = (prev[i] || ' ') !== ch; c.style.transform = flipping ? `scaleY(${.35 + .3 * rnd(f + i)})` : ''; c.style.filter = flipping ? 'brightness(.7)' : ''; }); });
-  CAPS.forEach(C => { const on = C.on(t); C.d.style.opacity = on ? 1 : 0; });
-  const y = pop(t, wt('sì') - .1, .35), n = pop(t, wt('no') - .1, .35); $('by').style.opacity = k === 5 && y > 0 ? 1 : 0; $('bn').style.opacity = k === 5 && n > 0 ? 1 : 0; $('by').style.transform = `scale(${y})`; $('bn').style.transform = `scale(${n})`;
-  $('flash').style.opacity = t > wt('torna') - .05 && t < wt('torna') + .08 ? .6 : (B.slice(1, 6).some(b => t >= b && t < b + .06) ? .25 : 0);
-  $('ov').style.transform = t > wt('torna') && t < wt('torna') + .35 ? `translate(${(rnd(f) - .5) * 26}px,${(rnd(f + 3) - .5) * 14}px)` : '';
-  txRender(t); subs(t, B[6]); cta(t, B[6], wt('link') - .2, wt('link') + .2); grain(f);
+  const k = scn(t), f = Math.round(t * 30), s = qs(t, k);
+  applyQR(t, s);
+  const showPhone = [0, 3, 4, 5, 6].includes(k); phone.visible = false; const bob = Math.sin(t * 1.6) * .05; phone.position.set(.05, 2.2 + bob, .15); phone.rotation.set(-.08, .08, 0); drawPhone(s.read); scr.material.opacity = .9;
+  let [P_, L_] = shot(Math.min(k, 6), t); const bl = e5(seg(t - B[k], 0, .45)); if (k > 0 && k <= 6 && k !== 1 && k !== 2) { const [P0, L0] = shot(k - 1, B[k] - .001); P_ = P0.lerp(P_, bl); L_ = L0.lerp(L_, bl); }
+  cam.position.copy(P_); cam.lookAt(L_); cam.updateProjectionMatrix(); R.render(scene, cam);
+  const vf = $('vf'); if (showPhone && k <= 6) { const h = N * MOD / 2 + .12, a = V(-h, 0, -h).project(cam), c = V(h, 0, h).project(cam); const x0 = (a.x + 1) / 2 * 1080, y0 = (1 - a.y) / 2 * 1920, x1 = (c.x + 1) / 2 * 1080, y1 = (1 - c.y) / 2 * 1920; vf.style.left = Math.min(x0, x1) + 'px'; vf.style.top = Math.min(y0, y1) + 'px'; vf.style.width = Math.abs(x1 - x0) + 'px'; vf.style.height = Math.abs(y1 - y0) + 'px'; vf.style.opacity = 1; const col = s.read === 'ok' ? '#3DDC84' : s.read === 'no' ? '#FF4D4D' : '#ffffff'; [...vf.children].forEach(e => e.style.borderColor = col); } else vf.style.opacity = 0;
+  const sc = $('scan'), sp = sc.querySelector('span'); sc.style.opacity = s.read && s.read !== 'scan' && k <= 6 ? 1 : 0; sp.className = s.read === 'no' ? 'no' : ''; sp.textContent = s.read === 'ok' ? '✓ neuralisai.net' : '✗ NON LEGGIBILE';
+  const b = $('ban'); b.style.opacity = 0; BAN.forEach(([kk, a, st, fw, d, okt]) => { if (k !== kk) return; const fixT = wt(fw) + d; const ok = t >= fixT; b.className = 'ban ' + (ok ? 'g' : 'r'); b.innerHTML = ok ? `✓ OK<small>${okt}</small>` : `${a}<small>${st}</small>`; b.style.opacity = 1; b.style.transform = `scale(${pop(t, ok ? fixT : B[kk] + .05, .35)})`; });
+  const q = $('q'); q.style.opacity = k === 7 ? e5(seg(t, B[7], B[7] + .25)) : 0; q.querySelector('.yy').style.transform = `scale(${pop(t, wt('sì') - .1, .35)})`; q.querySelector('.nn').style.transform = `scale(${pop(t, wt('no') - .1, .35)})`;
+  $('flash').style.opacity = B.slice(1, 7).some(x => t >= x && t < x + .06) ? .3 : 0;
+  txRender(t); subs(t, B[7]); cta(t, B[8], wt('link') - .3, wt('link') + .1); grain(f);
 };
-Promise.all(['700 100px Oswald', '500 44px Oswald', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { build(); ctaBuild(); window.DURATION = END; });
+Promise.all(['100px "Archivo Black"', '700 40px "Space Mono"', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { init(); build(); ctaBuild(); window.DURATION = END; });
 </script></body></html>

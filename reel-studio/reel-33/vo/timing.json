@@ -1,14 +1,14 @@
 {
  "whole": true,
  "segments_text": [
-  "Il bug del 2000: perch\u00e9 a mezzanotte non \u00e8 crollato niente? Tre trucchi.",
-  "Il problema: l'anno salvato con due cifre. Zero zero meno novantanove? Meno novantanove anni.",
-  "Trucco uno: l'anno a quattro cifre. Sicuro, ma andava cambiato ogni programma.",
-  "Trucco due, il pi\u00f9 usato: la finestra. Da zero zero a quarantanove \u00e8 duemila, sopra \u00e8 millenovecento.",
-  "Trucco tre: i test. Orologi spostati a fine 1999, per vedere cosa si rompeva.",
-  "A mezzanotte? Solo errori buffi: un sito ufficiale americano mostr\u00f2 l'anno diciannovemilacento.",
+  "Il bug del 2000: perch\u00e9 a mezzanotte non croll\u00f2 niente? Tre trucchi.",
+  "Il problema: l'anno con due cifre. Zero zero meno novantanove? Meno novantanove anni.",
+  "Trucco uno: quattro cifre. Sicuro, ma lunghissimo da fare.",
+  "Trucco due, il pi\u00f9 usato: la finestra. Fino a quarantanove \u00e8 duemila, sopra \u00e8 millenovecento.",
+  "Trucco tre: i test, con gli orologi spostati a fine 1999.",
+  "A mezzanotte? Solo errori buffi: un sito americano mostr\u00f2 l'anno diciannovemilacento.",
   "E il 2000 era bisestile? S\u00ec o no?",
-  "Vuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+  "Vuoi l'AI nella tua attivit\u00e0? Link in bio."
  ],
  "lead": 0.1,
  "tail": 0.5,
@@ -19,53 +19,53 @@
   ],
   [
    1,
-   6.08
+   6.66
   ],
   [
    2,
-   13.42
+   13.54
   ],
   [
    3,
-   19.44
+   18.76
   ],
   [
    4,
-   27.3
+   26.6
   ],
   [
    5,
-   34.08
+   31.98
   ],
   [
    6,
-   41.18
+   39.32
   ],
   [
    7,
-   44.14
+   43.44
   ],
   [
    8,
-   47.776
+   45.702
   ]
  ],
- "duration": 47.776,
+ "duration": 45.702,
  "lines": [
   {
    "t": 0.1,
    "file": "vo/clip_00.wav",
-   "dur": 47.18,
-   "text": "Il bug del 2000: perch\u00e9 a mezzanotte non \u00e8 crollato niente? Tre trucchi.\n\nIl problema: l'anno salvato con due cifre. Zero zero meno novantanove? Meno novantanove anni.\n\nTrucco uno: l'anno a quattro cifre. Sicuro, ma andava cambiato ogni programma.\n\nTrucco due, il pi\u00f9 usato: la finestra. Da zero zero a quarantanove \u00e8 duemila, sopra \u00e8 millenovecento.\n\nTrucco tre: i test. Orologi spostati a fine 1999, per vedere cosa si rompeva.\n\nA mezzanotte? Solo errori buffi: un sito ufficiale americano mostr\u00f2 l'anno diciannovemilacento.\n\nE il 2000 era bisestile? S\u00ec o no?\n\nVuoi portare l'AI nella tua attivit\u00e0? Link in bio."
+   "dur": 45.1,
+   "text": "Il bug del 2000: perch\u00e9 a mezzanotte non croll\u00f2 niente? Tre trucchi.\n\nIl problema: l'anno con due cifre. Zero zero meno novantanove? Meno novantanove anni.\n\nTrucco uno: quattro cifre. Sicuro, ma lunghissimo da fare.\n\nTrucco due, il pi\u00f9 usato: la finestra. Fino a quarantanove \u00e8 duemila, sopra \u00e8 millenovecento.\n\nTrucco tre: i test, con gli orologi spostati a fine 1999.\n\nA mezzanotte? Solo errori buffi: un sito americano mostr\u00f2 l'anno diciannovemilacento.\n\nE il 2000 era bisestile? S\u00ec o no?\n\nVuoi l'AI nella tua attivit\u00e0? Link in bio."
   }
  ],
  "cues": [
-  6.08,
-  13.42,
-  19.44,
-  27.3,
-  34.08,
-  41.18,
-  44.14
+  6.66,
+  13.54,
+  18.76,
+  26.6,
+  31.98,
+  39.32,
+  43.44
  ]
 }

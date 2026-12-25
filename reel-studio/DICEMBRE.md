@@ -26,9 +26,9 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | dom 27 | 31 | La disdetta dell'ultimo minuto (assistente AI) | Stile dell'agenzia (demo chat) | 🗓️ |
 | lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
 | mar 29 | 32 | 🔧 Come si crimpa un cavo di rete (3 errori) | Formato pratico: 3D realistico in macro | ✅ `consegne/reel-32-ig.mp4` |
-| mer 30 | 33 | Il bug del 2000 | Terminale a fosfori verdi | ✅ `consegne/reel-33-ig.mp4` |
-| sab 2 gen | 34 | 🔧 Come arriva internet in casa tua | Formato pratico: isometrico chiaro | ✅ `consegne/reel-34-ig.mp4` |
-| dom 3 gen | 35 | Il bug del 2038 | Tabellone a palette (Solari) | ✅ `consegne/reel-35-ig.mp4` |
+| mer 30 | 33 | Il bug del 2000: i 3 trucchi che l'hanno fermato | 3D realistico: PC del 1999 | ✅ `consegne/reel-33-ig.mp4` |
+| sab 2 gen | 34 | 🔧 Wi-Fi lento: il percorso di internet e i 3 errori | 3D realistico: stanza, presa ottica, ONT | ✅ `consegne/reel-34-ig.mp4` |
+| dom 3 gen | 35 | 🔧 QR code: perché si legge anche rovinato (e 3 errori) | 3D realistico: QR vero a moduli | ✅ `consegne/reel-35-ig.mp4` |
 
 ## Revisione settimana 3–9 dicembre (fatta il 10)
 - Visione media ferma a 7–8 secondi su reel di 33–37: la gente scorre via prima di metà.
@@ -254,48 +254,51 @@ Progetti reti o impianti? Scrivi PROGETTO in DM e prova Planimetria gratis.
 
 #cavodirete #rj45 #reti #installatori #neuralisstudio
 
-## Reel 33 · Il bug del 2000 (mer 30 dicembre)
-Il 31 dicembre 1999 il mondo aveva paura di due cifre. 💾
+## Reel 33 · Il bug del 2000: i 3 trucchi (mer 30 dicembre)
+Il bug del 2000: perché a mezzanotte non crollò niente? 💾
 
-Per risparmiare memoria, per decenni i computer hanno scritto l'anno con due cifre: 99 invece di 1999. Ma dopo il 99 arriva 00, e per molti programmi quello era il 1900. Interessi, scadenze, date: tutto rischiava di andare in tilt.
-Così, per anni, migliaia di programmatori hanno corretto il codice di banche, compagnie aeree e aziende.
+Il problema: molti programmi salvavano l'anno con due cifre. Così «00 − 99» faceva −99 anni: interessi, scadenze e durate sballate.
+Come l'hanno fermato:
+1️⃣ Anno a 4 cifre: la soluzione più sicura, ma andava cambiato ogni programma e ogni archivio.
+2️⃣ La «finestra»: per esempio, da 00 a 49 si legge 2000, da 50 a 99 si legge 1900. Veloce ed economica, la più usata.
+3️⃣ I test: si spostavano gli orologi dei computer a fine 1999 per vedere cosa si rompeva, prima che succedesse davvero.
 
-A mezzanotte? Quasi niente. Non perché il problema non esistesse, ma perché l'avevano sistemato prima.
-La lezione per chi ha un'attività: i problemi più costosi sono quelli che si potevano prevenire.
+A mezzanotte? Solo errori buffi: il sito dell'Osservatorio navale americano mostrò la data «1 gennaio 19100».
 
-Tu te lo ricordi il bug del 2000? SÌ o NO 👇
-
-Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
-
-#bugdel2000 #y2k #storiadiinternet #tecnologia #neuralisstudio
-
-## Reel 34 · Come arriva internet in casa tua (sab 2 gennaio) · formato pratico
-Questo è il viaggio di internet fino al tuo telefono. Pezzo per pezzo. 🌐
-
-1️⃣ Dalla centrale parte la fibra: dentro viaggia luce.
-2️⃣ Passa per l'armadio in strada ed entra nel palazzo.
-3️⃣ Arriva alla presa ottica di casa.
-4️⃣ L'ONT trasforma la luce in dati (spesso è dentro il modem).
-5️⃣ Il router smista i dati e il Wi-Fi li porta fino a te.
-
-Il consiglio: se il Wi-Fi va lento, il problema spesso non è la fibra ma dove hai messo il router.
-
-Tu sai dov'è la presa ottica di casa tua? SÌ o NO 👇
+E tu lo sai se il 2000 era bisestile? SÌ o NO 👇
 
 Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
 
-#fibraottica #internet #wifi #reti #neuralisstudio
+#bugdel2000 #y2k #informatica #storiadiinternet #neuralisstudio
 
-## Reel 35 · Il bug del 2038 (dom 3 gennaio)
-Il bug del 2000 è passato. Ma ce n'è un altro: il 19 gennaio 2038. ⏳
+## Reel 34 · Wi-Fi lento? I 3 errori (sab 2 gennaio) · formato reti
+Wi-Fi lento? Spesso la fibra non c'entra. 📶
 
-Molti sistemi contano il tempo in secondi a partire dal 1° gennaio 1970. Se il contatore è a 32 bit, il numero più grande che può tenere è 2.147.483.647 (lo stesso limite che Gangnam Style ha superato su YouTube).
-Quel numero si raggiunge alle 03:14:07 del 19 gennaio 2038, ora di Greenwich. Un secondo dopo il conto ricomincia da capo, e il calendario torna al 13 dicembre 1901.
+Il percorso: la fibra arriva alla presa ottica di casa, dentro viaggia luce. L'ONT (spesso integrato nel modem) la trasforma in dati. Se la spia LOS è rossa, la luce non arriva: lì il problema è la linea, non il Wi-Fi.
 
-La soluzione esiste già: contatori a 64 bit, che bastano per circa 292 miliardi di anni. Ma i sistemi vecchi, soprattutto quelli dentro macchinari e dispositivi, vanno aggiornati.
+❌ Errore 1: router chiuso in un mobile. Ante, legno e pareti frenano il segnale.
+❌ Errore 2: router a terra, in un angolo. Va messo in alto e il più possibile al centro della casa.
+❌ Errore 3: fibra piegata stretta. Nelle curve strette la luce esce e il segnale cala: fai solo curve larghe.
 
-Lo sapevi? SÌ o NO 👇
+Il tuo router dov'è? Nel MOBILE, a TERRA o in ALTO? 👇
+
+Progetti reti o impianti? Scrivi PROGETTO in DM e prova Planimetria gratis.
+
+#wifi #fibraottica #reti #router #neuralisstudio
+
+## Reel 35 · Il QR code si legge anche rovinato (dom 3 gennaio)
+Il QR code si legge anche se è rovinato. Ecco perché. 🔳
+
+Nasce nel 1994 in Giappone (Denso Wave) per tracciare i pezzi delle auto. I tre quadrati negli angoli dicono al telefono dov'è il codice e come è girato. E grazie alla correzione d'errore, al livello più alto regge fino a circa il 30% di danni.
+
+❌ Errore 1: niente bordo bianco intorno. Serve a staccarlo dallo sfondo.
+❌ Errore 2: logo troppo grande al centro: copre più di quanto il codice possa recuperare.
+❌ Errore 3: colori invertiti o poco contrasto. Scuro su chiaro, sempre.
+
+Il consiglio: prima di stampare 500 volantini, prova il QR con 2–3 telefoni diversi.
+
+Tu lo usi sui tuoi volantini? SÌ o NO 👇
 
 Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
 
-#bug2038 #tecnologia #informatica #curiosità #neuralisstudio
+#qrcode #volantini #marketing #curiosità #neuralisstudio

@@ -1,0 +1,78 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 35 · Il bug del 2038</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<style>
+:root{--y:#FFD23F;--bg:#141414;--cell:#222;--r:#FF4B4B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Oswald',sans-serif}
+#wall{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#262626 0%,#101010 75%)}
+#ov{position:absolute;inset:0;z-index:10}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.02;padding-bottom:.06em;font-family:'Oswald';font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+.kt span{display:inline-block}.kt.y span{color:var(--y)}.kt.r span{color:var(--r)}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:8px;opacity:0}
+.c{width:var(--w);height:calc(var(--w)*1.45);background:linear-gradient(#2a2a2a 0 49%,#111 49% 51%,#1f1f1f 51%);border-radius:8px;color:#F2F2F2;font-family:'Oswald';font-weight:700;font-size:calc(var(--w)*1.12);line-height:calc(var(--w)*1.45);text-align:center;box-shadow:0 6px 0 #000,inset 0 2px 0 rgba(255,255,255,.06);transform-origin:50% 50%}
+.c.e{color:transparent}
+.row.y .c{color:var(--y)}.row.r .c{color:var(--r)}
+.cap{position:absolute;left:0;right:0;text-align:center;font-family:'Oswald';font-weight:500;font-size:44px;letter-spacing:.18em;color:#9A9A9A;opacity:0}
+.btn{position:absolute;top:1040px;width:400px;height:240px;display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:700;font-size:170px;border-radius:24px;opacity:0;background:#222;box-shadow:0 10px 0 #000}
+#by{left:90px;color:var(--y)}#bn{right:90px;color:var(--r)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:var(--y);color:#141414;font-family:'Oswald';font-weight:700;font-size:62px;padding:6px 26px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.02em}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{background:#141414;color:var(--y);padding:0 .12em;border-radius:6px}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="wall"></div>
+<div id="ov"></div>
+<div class="btn" id="by">SÌ</div><div class="btn" id="bn">NO</div>
+<div id="flash"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+const MAX = 2147483647;
+// righe del tabellone: {y, n celle, w larghezza cella, fn(t) -> testo, on(t), cls(t)}
+const ROWS = [], CAPS = [];
+function row(y, n, w, fn, on, cls) { const d = document.createElement('div'); d.className = 'row'; d.style.top = y + 'px'; d.style.setProperty('--w', w + 'px'); d.innerHTML = '<div class="c"></div>'.repeat(n); $('ov').appendChild(d); ROWS.push({ d, n, fn, on, cls, cells: [...d.children] }); }
+function cap(y, text, on) { const d = document.createElement('div'); d.className = 'cap'; d.style.top = y + 'px'; d.textContent = text; $('ov').appendChild(d); CAPS.push({ d, on }); }
+const pad = (s, n) => { s = String(s); const l = Math.max(0, Math.floor((n - s.length) / 2)); return (' '.repeat(l) + s + ' '.repeat(n)).slice(0, n); };
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+function counter(t) { // secondi dal 1970 mostrati dal contatore
+  if (t < wt('molti')) return 0;
+  if (t < B[2]) return Math.floor(1e9 * Math.pow(seg(t, wt('molti'), B[2]), 2.2) * .8);
+  if (t < wt('finisce')) return Math.floor(lerp(8e8, MAX - 3, eio(seg(t, B[2], wt('finisce') - .25))));
+  return MAX; }
+function build() {
+  tx(-.4, 'DOPO IL 2000…', 70, 240, 150, { until: B[1] }); tx(-.4, 'ARRIVA IL 2038', 70, 400, 150, { until: B[1], cls: 'y' });
+  tx(B[1] - .05, 'SECONDI', 70, 240, 170, { until: B[2] }); tx(wt('dal') - .1, 'DAL 1970', 70, 420, 150, { until: B[2], cls: 'y' });
+  tx(B[2] - .05, '32 BIT', 70, 240, 190, { until: B[3] }); tx(wt('arriva') - .1, '= UN LIMITE', 70, 450, 130, { until: B[3], cls: 'y' });
+  tx(B[3] - .05, 'IL CONTO', 70, 240, 170, { until: B[4] }); tx(wt('finisce') - .1, 'FINISCE', 70, 420, 170, { until: B[4], cls: 'r' });
+  tx(B[4] - .05, '64 BIT', 70, 240, 190, { until: B[5], cls: 'y' }); tx(wt('vecchi') - .2, 'AGGIORNARE I VECCHI', 70, 460, 96, { until: B[5] });
+  tx(B[5] - .05, 'LO SAPEVI?', 70, 400, 200, { until: B[6], cls: 'y' });
+  // S0: data del bug
+  row(760, 10, 88, () => '19.01.2038', t => t < B[1], () => 'y'); cap(920, 'DATA DEL PROSSIMO BUG', t => t < B[1] && t > 1.2);
+  row(1010, 8, 88, t => t < 3 ? '        ' : '03:14:07', t => t < B[1] && t > 2.5); cap(1160, 'ORA DI GREENWICH', t => t > 3 && t < B[1]);
+  // S1-S3: contatore
+  row(760, 10, 88, t => t < wt('primo') - .1 ? '          ' : '01.01.1970', t => t >= B[1] && t < B[2]); cap(920, 'IL GIORNO ZERO', t => t >= wt('primo') && t < B[2]);
+  row(1010, 13, 72, t => pad(fmt(counter(t)), 13), t => t >= wt('molti') - .1 && t < B[4], t => t >= wt('finisce') + .25 ? 'r' : '');
+  cap(1150, 'SECONDI CONTATI', t => t >= wt('molti') && t < B[3]);
+  row(760, 13, 72, () => pad(fmt(MAX), 13), t => t >= wt('miliardi') - .3 && t < B[3], () => 'y'); cap(890, 'IL MASSIMO A 32 BIT', t => t >= wt('miliardi') && t < B[3]);
+  // S3: fine del conto, il calendario torna al 1901
+  row(760, 10, 88, t => t < wt('torna') ? '19.01.2038' : '13.12.1901', t => t >= B[3] && t < B[4], t => t >= wt('torna') ? 'r' : 'y');
+  cap(920, 'E IL CALENDARIO TORNA INDIETRO', t => t >= wt('torna') + .1 && t < B[4]);
+  // S4: 64 bit
+  row(760, 12, 76, () => '292 MILIARDI', t => t >= wt('contatori') - .2 && t < B[5], () => 'y'); cap(910, 'DI ANNI: TANTO DURA UN CONTO A 64 BIT', t => t >= wt('contatori') && t < B[5]);
+}
+const LAST = new Map();
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30);
+  ROWS.forEach(R_ => { const on = R_.on(t); R_.d.style.opacity = on ? 1 : 0; if (!on) return; const txt = R_.fn(t), prev = R_.fn(Math.max(0, t - .1)); R_.d.className = 'row ' + (R_.cls ? R_.cls(t) : '');
+    R_.cells.forEach((c, i) => { const ch = txt[i] || ' '; c.textContent = ch === ' ' ? '' : ch; c.className = 'c' + (ch === ' ' ? ' e' : ''); const flipping = (prev[i] || ' ') !== ch; c.style.transform = flipping ? `scaleY(${.35 + .3 * rnd(f + i)})` : ''; c.style.filter = flipping ? 'brightness(.7)' : ''; }); });
+  CAPS.forEach(C => { const on = C.on(t); C.d.style.opacity = on ? 1 : 0; });
+  const y = pop(t, wt('sì') - .1, .35), n = pop(t, wt('no') - .1, .35); $('by').style.opacity = k === 5 && y > 0 ? 1 : 0; $('bn').style.opacity = k === 5 && n > 0 ? 1 : 0; $('by').style.transform = `scale(${y})`; $('bn').style.transform = `scale(${n})`;
+  $('flash').style.opacity = t > wt('torna') - .05 && t < wt('torna') + .08 ? .6 : (B.slice(1, 6).some(b => t >= b && t < b + .06) ? .25 : 0);
+  $('ov').style.transform = t > wt('torna') && t < wt('torna') + .35 ? `translate(${(rnd(f) - .5) * 26}px,${(rnd(f + 3) - .5) * 14}px)` : '';
+  txRender(t); subs(t, B[6]); cta(t, B[6], wt('link') - .2, wt('link') + .2); grain(f);
+};
+Promise.all(['700 100px Oswald', '500 44px Oswald', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>

@@ -1,9 +1,54 @@
-{"voice": "echo", "tempo": 1.2, "lead": 0.05, "tail": 0.15, "segments": [
- {"from": 0, "to": 1, "text": "Il bug del 2000 è passato. Ma ce n'è un altro: il 19 gennaio 2038."},
- {"from": 1, "to": 2, "text": "Molti sistemi contano i secondi dal primo gennaio 1970."},
- {"from": 2, "to": 3, "text": "Ma un contatore a 32 bit arriva solo a poco più di due miliardi."},
- {"from": 3, "to": 4, "text": "Il 19 gennaio 2038 il conto finisce. E il calendario torna al 1901."},
- {"from": 4, "to": 5, "text": "La soluzione c'è già: contatori a 64 bit. Ma i sistemi vecchi vanno aggiornati."},
- {"from": 5, "to": 6, "text": "Lo sapevi? Sì o no?"},
- {"from": 6, "to": 7, "text": "Vuoi portare l'AI nella tua attività? Link in bio."}
-]}
+{
+ "voice": "ash",
+ "whole": true,
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Il QR code si legge anche se è rovinato. Ecco perché, e tre errori."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Nasce nel 1994 in Giappone, per tracciare i pezzi delle auto."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "I tre quadrati negli angoli dicono al telefono dov'è il codice e come è girato."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "E grazie alla correzione d'errore, regge fino a circa il trenta per cento di danni."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Errore uno: niente bordo bianco intorno. Serve a staccarlo dallo sfondo."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "Errore due: un logo troppo grande al centro."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "Errore tre: colori invertiti o poco contrasto. Scuro su chiaro."
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "text": "Tu lo usi sui volantini? Sì o no?"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "text": "Vuoi portare l'AI nella tua attività? Link in bio."
+  }
+ ]
+}

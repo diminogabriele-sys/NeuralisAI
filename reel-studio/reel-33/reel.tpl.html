@@ -1,0 +1,125 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Reel 33 · Il bug del 2000: 3 trucchi</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@700&family=VT323&family=Inter+Tight:wght@600;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--y:#FFC531;--r:#FF4D4D;--g:#3DDC84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#100E0C;font-family:'Archivo Black',sans-serif}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
+#ov{position:absolute;inset:0;z-index:10;pointer-events:none}
+.kt{position:absolute;overflow:hidden;white-space:nowrap;color:#fff;line-height:1.04;padding-bottom:.06em;font-family:'Archivo Black';letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.kt span{display:inline-block}.kt.y span{color:var(--y)}
+.ban{z-index:11;position:absolute;left:70px;top:250px;font-family:'Archivo Black';font-size:64px;padding:.12em .45em .18em;border-radius:14px;opacity:0;transform-origin:0 50%}
+.ban small{display:block;font-family:'Space Mono';font-size:40px;letter-spacing:.02em;margin-top:.1em}
+.ban.r{background:var(--r);color:#fff;box-shadow:0 10px 30px rgba(255,77,77,.35)}.ban.g{background:var(--g);color:#0D0F12}.ban.y{background:var(--y);color:#0D0F12}
+#q{position:absolute;inset:0;background:rgba(16,14,12,.86);opacity:0;z-index:12}
+#q .t{position:absolute;left:80px;right:80px;top:500px;font-family:'Archivo Black';font-size:130px;color:#fff;line-height:1.02}
+#q .t b{color:var(--y);font-weight:400}
+#q .bt{position:absolute;top:1010px;width:400px;height:250px;border-radius:40px;font-family:'Archivo Black';font-size:160px;display:flex;align-items:center;justify-content:center}
+#q .yy{left:90px;background:var(--g);color:#0D0F12}#q .nn{right:90px;background:var(--r);color:#fff}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15}
+#sub{position:absolute;left:0;right:0;top:1460px;text-align:center;z-index:30}
+#sub .box{display:inline-block;background:#fff;color:#0D0F12;font-family:'Archivo Black';font-size:58px;padding:12px 26px 16px;border-radius:18px}
+#sub span{display:inline-block;margin:0 .16em}#sub span.on{color:#D9480F}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="ov"></div>
+<div class="ban" id="ban"></div>
+<div id="q"><div class="t">Il 2000 era<br><b>bisestile?</b></div><div class="bt yy">SÌ</div><div class="bt nn">NO</div></div>
+<div id="flash"></div>
+<div id="sub"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+const B = __B__, WORDS = __W__, BPM = __BPM__;
+__KIT__
+let R, scene, cam, env, scrTex, SC, SG, keys;
+const MS = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(c), roughness: .55, envMap: env, envMapIntensity: .7 }, o));
+function envTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#3a3128'); gr.addColorStop(.5, '#16120e'); gr.addColorStop(1, '#0a0806'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+  g.fillStyle = '#fff3dc'; g.fillRect(160, 90, 260, 110); g.fillStyle = '#ffd9a0'; g.fillRect(620, 70, 200, 80); g.fillStyle = '#9fbfff'; g.fillRect(860, 180, 120, 60);
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
+function woodTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#6b4a2e'; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 260; i++) { const y = rnd(i) * 1024; g.strokeStyle = `rgba(${40 + rnd(i + 1) * 40},${24 + rnd(i + 2) * 20},${10},${.15 + rnd(i + 3) * .25})`; g.lineWidth = 1 + rnd(i + 4) * 5; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 1024; x += 64) g.lineTo(x, y + Math.sin(x * .01 + i) * 6 + rnd(i + x) * 3); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); t.encoding = THREE.sRGBEncoding; return t; }
+function labelTex(txt, w, h, bg, fg, fs) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = `700 ${fs}px "Space Mono"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, h / 2); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; }
+// ---------- schermo del PC (canvas che cambia con la scena) ----------
+const W = 1024, H = 768, BL = '#0000AA', CY = '#55FFFF', WH = '#FFFFFF', YE = '#FFFF55', RE = '#FF5555', GR = '#55FF55';
+function txt(s, x, y, size, col, al = 'left') { SG.fillStyle = col; SG.font = `${size}px VT323`; SG.textAlign = al; SG.textBaseline = 'top'; SG.fillText(s, x, y); }
+function box(x, y, w, h, col) { SG.strokeStyle = col; SG.lineWidth = 6; SG.strokeRect(x, y, w, h); }
+function bar(title) { SG.fillStyle = '#AAAAAA'; SG.fillRect(0, 0, W, 64); txt(title, 24, 4, 56, '#000'); }
+function drawScreen(t, k) {
+  SG.fillStyle = BL; SG.fillRect(0, 0, W, H); const blink = Math.floor(t * 3) % 2 === 0;
+  if (k === 0 || k >= 6) { bar(' Y2K MONITOR  v1.0'); const s = 55 + Math.min(4, Math.floor(t * .8)); txt('31.12.99', W / 2, 160, 170, WH, 'center'); txt('23:59:' + s, W / 2, 330, 170, YE, 'center'); if (blink) txt('ANNO 2000 IN ARRIVO...', W / 2, 560, 64, CY, 'center'); }
+  if (k === 1) { bar(' CONTO CORRENTE  n. 00417'); txt('APERTO IL ......  15.03.99', 60, 120, 66, WH); txt('CHIUSO IL ......  03.01.00', 60, 200, 66, WH); txt('DURATA = 00 - 99', 60, 330, 96, YE);
+    if (t > wt('meno', 1) - .2) { txt('= -99 ANNI', 60, 450, 130, RE); if (blink) { SG.fillStyle = RE; SG.fillRect(60, 620, 520, 80); txt(' ERRORE DI CALCOLO ', 70, 626, 66, WH); } } }
+  if (k === 2) { bar(' ARCHIVIO CLIENTI  - CONVERSIONE'); txt('CLIENTE', 60, 110, 60, CY); txt('ANNO', 640, 110, 60, CY); const rows = [['ROSSI MARIO', '85', '1985'], ['BIANCHI SRL', '99', '1999'], ['VERDI ANNA', '00', '2000']];
+    rows.forEach(([n, a, b], i) => { const y = 200 + i * 130; txt(n, 60, y, 72, WH); const p = seg(t, wt('quattro') + i * .25, wt('quattro') + .3 + i * .25); txt(p > .5 ? b : a, 640, y, 96, p > .5 ? GR : YE); if (p > 0 && p < 1) box(630, y - 6, 280, 100, GR); }); }
+  if (k === 3) { bar(' REGOLA DELLA FINESTRA'); const x0 = 60, x1 = 964, mid = x0 + (x1 - x0) * .5, y = 220; const p = seg(t, wt('finestra') - .2, wt('finestra') + .4);
+    SG.fillStyle = '#0000DD'; SG.fillRect(x0, y, x1 - x0, 120); SG.fillStyle = 'rgba(85,255,255,.85)'; SG.fillRect(x0, y, (mid - x0) * p, 120); if (t > wt('sopra') - .2) { SG.fillStyle = 'rgba(255,255,85,.85)'; SG.fillRect(mid, y, (x1 - mid) * seg(t, wt('sopra') - .2, wt('sopra') + .3), 120); }
+    txt('00', x0, y + 130, 56, WH); txt('49', mid - 70, y + 130, 56, WH); txt('50', mid + 8, y + 130, 56, WH); txt('99', x1 - 60, y + 130, 56, WH);
+    if (t > wt('duemila') - .2) { txt('= 20XX', x0 + 60, y + 24, 80, BL); txt('07 -> 2007', 60, 470, 90, CY); }
+    if (t > wt('millenovecento') - .3) { txt('= 19XX', mid + 70, y + 24, 80, BL); txt('85 -> 1985', 540, 470, 90, YE); } }
+  if (k === 4) { bar(' TEST Y2K  - OROLOGIO DI SISTEMA'); const go = t > wt('spostati') - .1; const sec = go ? Math.min(2, Math.floor((t - wt('spostati')) * 2)) : 0; const after = go && t > wt('spostati') + 1;
+    txt(after ? '01.01.2000  00:00:00' : '31.12.1999  23:59:5' + (8 + sec), 60, 110, 96, after ? GR : YE);
+    const L = [['STIPENDI', 'OK', GR], ['FATTURE', 'ERRORE -> CORRETTO', RE], ['MUTUI', 'OK', GR], ['MAGAZZINO', 'OK', GR]];
+    L.forEach(([a, b, c], i) => { if (t < wt('test') + .4 + i * .7) return; txt(a.padEnd(11, '.'), 60, 260 + i * 110, 76, WH); txt(b, 470, 260 + i * 110, 76, c); }); }
+  if (k === 5) { SG.fillStyle = '#C0C0C0'; SG.fillRect(0, 0, W, H); SG.fillStyle = '#000080'; SG.fillRect(0, 0, W, 60); txt(' Netscape - [Ora ufficiale]', 14, 4, 56, WH); SG.fillStyle = '#fff'; SG.fillRect(30, 140, W - 60, H - 170); SG.fillStyle = '#808080'; SG.fillRect(30, 76, W - 60, 48); txt(' Indirizzo: http://tycho.usno.navy.mil', 36, 80, 44, '#000');
+    txt('OSSERVATORIO NAVALE USA', W / 2, 190, 64, '#000080', 'center'); txt('Oggi è il', W / 2, 300, 72, '#000', 'center'); const p = t > wt('diciannovemilacento') - .2; txt('1 gennaio ' + (p ? '19100' : '2000'), W / 2, 400, 120, p ? '#D00000' : '#000', 'center');
+    if (p) { SG.strokeStyle = '#D00000'; SG.lineWidth = 8; SG.beginPath(); SG.ellipse(W / 2 + 235, 462, 175, 82, 0, 0, 7); SG.stroke(); } }
+  // scanline e bagliore
+  SG.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < H; y += 4) SG.fillRect(0, y, W, 2);
+  scrTex.needsUpdate = true;
+}
+function init() {
+  R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  env = new THREE.PMREMGenerator(R).fromEquirectangular(envTex()).texture;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x100E0C); scene.fog = new THREE.Fog(0x100E0C, 22, 45);
+  cam = new THREE.PerspectiveCamera(30, 1080 / 1920, .05, 100);
+  scene.add(new THREE.HemisphereLight(0xffe9cc, 0x1a1410, .45));
+  const key = new THREE.SpotLight(0xffd9a6, 2.2, 40, .7, .5); key.position.set(-6, 9, 6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; scene.add(key); key.target.position.set(0, 0, 0); scene.add(key.target);
+  const rim = new THREE.DirectionalLight(0x8fb0ff, .7); rim.position.set(6, 4, -6); scene.add(rim);
+  const desk = new THREE.Mesh(new THREE.BoxGeometry(24, .5, 12), MS(0x6b4a2e, { map: woodTex(), roughness: .55 })); desk.position.set(0, -.25, 1); desk.receiveShadow = true; scene.add(desk);
+  const beige = MS(0xD9D1BC, { roughness: .45, envMapIntensity: .5 }), dark = MS(0x3a352c, { roughness: .6 });
+  // monitor CRT anni '90
+  const mon = new THREE.Group(); mon.position.set(0, 0, 0); scene.add(mon);
+  const front = new THREE.Mesh(new THREE.BoxGeometry(4.3, 3.6, .55), beige); front.position.set(0, 2.55, 0); mon.add(front);
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 2.4, 2.9, 4, 1), beige); back.rotation.set(Math.PI / 2, Math.PI / 4, 0); back.scale.set(1.05, 1, .85); back.position.set(0, 2.45, -1.7); mon.add(back);
+  const bez = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.8, .12), dark); bez.position.set(0, 2.68, .26); mon.add(bez);
+  SC = document.createElement('canvas'); SC.width = W; SC.height = H; SG = SC.getContext('2d'); scrTex = new THREE.CanvasTexture(SC); scrTex.encoding = THREE.sRGBEncoding;
+  const sg = new THREE.PlaneGeometry(3.3, 2.5, 24, 24); const pa = sg.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setZ(i, .05 * (1 - (x * x) / 2.8 - (y * y) / 1.6)); } sg.computeVertexNormals();
+  const scr = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ map: scrTex, emissive: 0xffffff, emissiveMap: scrTex, emissiveIntensity: .85, roughness: .15, envMap: env, envMapIntensity: .25 })); scr.position.set(0, 2.68, .38); mon.add(scr);
+  const brand = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .2), new THREE.MeshStandardMaterial({ map: labelTex('NEURA 15"', 512, 96, '#D9D1BC', '#6d6656', 54) })); brand.position.set(0, .94, .28); mon.add(brand);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), new THREE.MeshStandardMaterial({ color: 0x3DDC84, emissive: 0x3DDC84, emissiveIntensity: 1.5 })); led.position.set(1.75, .95, .29); mon.add(led);
+  const btn = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .06, 20), beige); btn.rotation.x = Math.PI / 2; btn.position.set(1.5, .95, .29); mon.add(btn);
+  for (let i = 0; i < 9; i++) { const v = new THREE.Mesh(new THREE.BoxGeometry(.08, .02, 1.4), dark); v.position.set(-1.6 + i * .4, 4.36, -.6); mon.add(v); }
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.6, .5, 40), beige); stand.position.set(0, .48, -.6); mon.add(stand);
+  // tastiera
+  const kb = new THREE.Mesh(new THREE.BoxGeometry(5.2, .28, 1.9), beige); kb.position.set(0, .14, 3.2); kb.rotation.x = .06; scene.add(kb);
+  const kg = new THREE.BoxGeometry(.26, .14, .26); keys = new THREE.InstancedMesh(kg, MS(0xE6DFCC, { roughness: .5 }), 15 * 5); let n = 0; const m4 = new THREE.Matrix4();
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 15; c++) { m4.makeTranslation(-2.3 + c * .33, .34 + r * .02, 2.55 + r * .32); keys.setMatrixAt(n++, m4); } keys.castShadow = true; scene.add(keys);
+  // floppy e tazza
+  [[-4.2, .02, 2.2, .3], [-4.05, .07, 2.3, -.15]].forEach(([x, y, z, r], i) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.95, .04, .95), MS(i ? 0x1a1a1a : 0x1f4fa8, { roughness: .4 })); const sh = new THREE.Mesh(new THREE.BoxGeometry(.5, .045, .32), MS(0xbfc5cc, { metalness: 1, roughness: .3 })); sh.position.set(0, 0, -.3); const lb = new THREE.Mesh(new THREE.BoxGeometry(.7, .045, .4), MS(0xf2efe6)); lb.position.set(0, 0, .2); g.add(b, sh, lb); g.position.set(x, y + .02, z); g.rotation.y = r; scene.add(g); });
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(.42, .38, 1, 32), MS(0xB23A2A, { roughness: .3 })); mug.position.set(3.9, .5, 1.8); scene.add(mug); const hdl = new THREE.Mesh(new THREE.TorusGeometry(.25, .06, 10, 24), MS(0xB23A2A, { roughness: .3 })); hdl.position.set(4.35, .55, 1.8); scene.add(hdl);
+  scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function shot(k, t) { const lt = t - B[k], L = (B[k + 1] || END) - B[k], p = eio(cl(lt / L));
+  if (k === 0) return [V(lerp(-6, -4.2, p), lerp(6.6, 5.9, p), lerp(15, 13.5, p)), V(0, 3.0, 0)];
+  if (k === 5) return [V(lerp(1.0, .5, p), 2.9, lerp(12.2, 11.4, p)), V(0, 2.45, 0)];
+  const side = [0, .9, -.9, .7, -.6][k] || 0; return [V(lerp(side, side * .5, p), 2.9, lerp(12.4, 11.6, p)), V(0, 2.45, 0)]; }
+function build() {
+  tx(-.4, '3 TRUCCHI', 70, 240, 180, { until: B[1] }); tx(-.4, 'CHE HANNO SALVATO', 70, 430, 92, { until: B[1], cls: 'y' }); tx(-.4, 'IL 2000', 70, 530, 92, { until: B[1], cls: 'y' });
+}
+const BAN = [[1, 'r', 'IL BUG', 'ANNO A 2 CIFRE'], [2, 'g', 'TRUCCO 1', '4 CIFRE'], [3, 'g', 'TRUCCO 2', 'LA FINESTRA'], [4, 'g', 'TRUCCO 3', 'I TEST'], [5, 'y', 'A MEZZANOTTE', 'SOLO ERRORI BUFFI']];
+window.renderAt = function (t) {
+  const k = scn(t), f = Math.round(t * 30);
+  drawScreen(t, k);
+  let [P_, L_] = shot(Math.min(k, 5), t); const bl = e5(seg(t - B[k], 0, .45)); if (k > 0 && k <= 5) { const [P0, L0] = shot(k - 1, B[k] - .001); P_ = P0.lerp(P_, bl); L_ = L0.lerp(L_, bl); }
+  cam.position.copy(P_); cam.lookAt(L_); cam.updateProjectionMatrix(); R.render(scene, cam);
+  const b = $('ban'); b.style.opacity = 0; BAN.forEach(([kk, c, a, s]) => { if (k !== kk) return; b.className = 'ban ' + c; b.innerHTML = `${a}<small>${s}</small>`; b.style.opacity = 1; b.style.transform = `scale(${pop(t, B[kk] + .05, .35)})`; });
+  const q = $('q'); q.style.opacity = k === 6 ? e5(seg(t, B[6], B[6] + .25)) : 0; q.querySelector('.yy').style.transform = `scale(${pop(t, wt('sì') - .1, .35)})`; q.querySelector('.nn').style.transform = `scale(${pop(t, wt('no') - .1, .35)})`;
+  $('flash').style.opacity = B.slice(1, 6).some(x => t >= x && t < x + .06) ? .25 : 0;
+  txRender(t); subs(t, B[6]); cta(t, B[7], wt('link') - .3, wt('link') + .1); grain(f);
+};
+Promise.all(['100px "Archivo Black"', '700 40px "Space Mono"', '60px VT323', '800 60px "Inter Tight"', '600 40px "Inter Tight"'].map(x => document.fonts.load(x))).then(() => { init(); build(); ctaBuild(); window.DURATION = END; });
+</script></body></html>
