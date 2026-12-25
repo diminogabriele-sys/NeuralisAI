@@ -41,3 +41,35 @@ Il caption spiega il perché di ogni passo: prima il pezzo più pesante, la batt
 | P12 | **Le telecamere riempiono la rete: quanta banda serve** | Risoluzione, fotogrammi, compressione; il registratore (NVR) | Planimetria |
 
 Frequenza consigliata da gennaio: **2 a settimana**, al posto dei caroselli (che non girano: 4–7 persone raggiunte).
+
+---
+
+# Formato B: «Progetto la rete di…» (scenario reale, fatto con Planimetria)
+Riferimento indicato da Gabriele il 25 dicembre: un reel di @buildthenet.io, «la rete di un ospedale».
+Il reel mostra lo scenario (6 edifici, 120 letti), cosa è stato costruito (VLAN, routing, Wi-Fi del personale) e una prova finale: il carrello del medico vede le cartelle cliniche, il visitatore no.
+Chiude con «commenta HOSPITAL e ti mando il link». Risultato: 35 commenti, quasi tutti con la parola chiave. **È il meccanismo che ci manca: commenti e DM.**
+
+## Struttura (25–35 s)
+1. **Gancio (2 s):** «Progetto la rete di un ristorante da 60 coperti». La pianta 3D è in scena dal primo fotogramma.
+2. **Lo scenario:** chi usa la rete (staff, clienti, cassa, telecamere).
+3. **Si costruisce, pezzo per pezzo:** router, switch, access point, telecamere, cassa, ognuno con il suo perché. Le reti separate si colorano (staff, ospiti, telecamere).
+4. **La prova:** «il cliente sul Wi-Fi ospiti non vede la cassa» (✓ verde / ✗ rossa).
+5. **CTA a parola chiave:** «Commenta RETE e ti mando lo schema in PDF». Lo schema si fa davvero con Planimetria ed è la demo del prodotto.
+
+## Regole
+- È sempre un **esempio di progetto**, mai presentato come un cliente reale. Nella didascalia: «progetto di esempio».
+- Numeri e scelte tecniche plausibili e coerenti, verificati (PoE, numero di porte, coperture Wi-Fi da stimare, non da promettere).
+- Lo schema PDF promesso deve esistere prima di pubblicare: va preparato in Planimetria per ogni scenario.
+- **Rispondere ai commenti** con la parola chiave entro poche ore, con un DM. Si può automatizzare con le risposte automatiche di Instagram o con ManyChat (da valutare con Gabriele).
+
+## Scenari
+| # | Gancio | Reti separate | La prova finale | Parola chiave |
+|---|---|---|---|---|
+| B1 | Progetto la rete di un **ristorante da 60 coperti** | staff, ospiti, cassa, telecamere | il cliente non vede la cassa | RETE |
+| B2 | La rete di uno **studio dentistico** | studio, pazienti in sala d'attesa, macchinari | il paziente non vede le cartelle | STUDIO |
+| B3 | La rete di un **hotel da 20 camere** | reception, camere, telecamere, ospiti | un ospite non vede gli altri ospiti | HOTEL |
+| B4 | La rete di un **ufficio da 15 persone** | uffici, stampanti, ospiti | l'ospite naviga ma non stampa | UFFICIO |
+| B5 | La rete di un **negozio con 8 telecamere** | cassa, telecamere, Wi-Fi clienti | le telecamere registrano anche se il Wi-Fi clienti è pieno | NEGOZIO |
+| B6 | L'impianto elettrico di un **bilocale**, in Planimetria | circuiti luce, prese, cucina, bagno | il differenziale scatta sul guasto simulato | CASA |
+
+Frequenza consigliata: **1 a settimana**, in alternanza con il formato pratico (A).
