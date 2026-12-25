@@ -26,7 +26,7 @@ Stato: ✅ pronto · ⏳ in produzione · 🗓️ programmato
 | dom 27 | 31 | La disdetta dell'ultimo minuto (assistente AI) | Stile dell'agenzia (demo chat) | 🗓️ |
 | lun 28 | Planimetria 3 | Subnetting | Reel fornito da Gabriele | 🗓️ |
 | mar 29 | 32 | 🔧 Come si crimpa un cavo di rete (3 errori) | Formato pratico: 3D realistico in macro | ✅ `consegne/reel-32-ig.mp4` |
-| mer 30 | 33 | Il bug del 2000: i 3 trucchi che l'hanno fermato | 3D realistico: PC del 1999 | ✅ `consegne/reel-33-ig.mp4` |
+| mer 30 | 33 | Il bug del 2000 | Terminale a fosfori verdi | ✅ `consegne/reel-33-ig.mp4` |
 | sab 2 gen | 34 | 🔧 Wi-Fi lento: il percorso di internet e i 3 errori | 3D realistico: stanza, presa ottica, ONT | ✅ `consegne/reel-34-ig.mp4` |
 | dom 3 gen | 35 | 🔧 QR code: perché si legge anche rovinato (e 3 errori) | 3D realistico: QR vero a moduli | ✅ `consegne/reel-35-ig.mp4` |
 
@@ -254,22 +254,20 @@ Progetti reti o impianti? Scrivi PROGETTO in DM e prova Planimetria gratis.
 
 #cavodirete #rj45 #reti #installatori #neuralisstudio
 
-## Reel 33 · Il bug del 2000: i 3 trucchi (mer 30 dicembre)
-Il bug del 2000: perché a mezzanotte non crollò niente? 💾
+## Reel 33 · Il bug del 2000 (mer 30 dicembre)
+Il 31 dicembre 1999 il mondo aveva paura di due cifre. 💾
 
-Il problema: molti programmi salvavano l'anno con due cifre. Così «00 − 99» faceva −99 anni: interessi, scadenze e durate sballate.
-Come l'hanno fermato:
-1️⃣ Anno a 4 cifre: la soluzione più sicura, ma andava cambiato ogni programma e ogni archivio.
-2️⃣ La «finestra»: per esempio, da 00 a 49 si legge 2000, da 50 a 99 si legge 1900. Veloce ed economica, la più usata.
-3️⃣ I test: si spostavano gli orologi dei computer a fine 1999 per vedere cosa si rompeva, prima che succedesse davvero.
+Per risparmiare memoria, per decenni i computer hanno scritto l'anno con due cifre: 99 invece di 1999. Ma dopo il 99 arriva 00, e per molti programmi quello era il 1900. Interessi, scadenze, date: tutto rischiava di andare in tilt.
+Così, per anni, migliaia di programmatori hanno corretto il codice di banche, compagnie aeree e aziende.
 
-A mezzanotte? Solo errori buffi: il sito dell'Osservatorio navale americano mostrò la data «1 gennaio 19100».
+A mezzanotte? Quasi niente. Non perché il problema non esistesse, ma perché l'avevano sistemato prima.
+La lezione per chi ha un'attività: i problemi più costosi sono quelli che si potevano prevenire.
 
-E tu lo sai se il 2000 era bisestile? SÌ o NO 👇
+Tu te lo ricordi il bug del 2000? SÌ o NO 👇
 
 Vuoi portare l'AI nella tua attività? Siti web e automazioni AI su misura: link in bio.
 
-#bugdel2000 #y2k #informatica #storiadiinternet #neuralisstudio
+#bugdel2000 #y2k #storiadiinternet #tecnologia #neuralisstudio
 
 ## Reel 34 · Wi-Fi lento? I 3 errori (sab 2 gennaio) · formato reti
 Wi-Fi lento? Spesso la fibra non c'entra. 📶

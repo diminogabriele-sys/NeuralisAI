@@ -1,0 +1,49 @@
+{
+ "voice": "ash",
+ "tempo": 1.0,
+ "lead": 0.1,
+ "tail": 0.5,
+ "segments": [
+  {
+   "from": 0,
+   "to": 1,
+   "text": "Il bug del 2000: perché a mezzanotte non crollò niente? Tre trucchi."
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "text": "Il problema: l'anno con due cifre. Zero zero meno novantanove? Meno novantanove anni."
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "text": "Trucco uno: quattro cifre. Sicuro, ma lunghissimo da fare."
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "text": "Trucco due, il più usato: la finestra. Fino a quarantanove è duemila, sopra è millenovecento."
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "text": "Trucco tre: i test, con gli orologi spostati a fine 1999."
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "text": "A mezzanotte? Solo errori buffi: un sito americano mostrò l'anno diciannovemilacento."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "text": "E il 2000 era bisestile? Sì o no?"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "text": "Vuoi l'AI nella tua attività? Link in bio."
+  }
+ ],
+ "whole": true
+}
