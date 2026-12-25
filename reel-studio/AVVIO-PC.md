@@ -1,7 +1,7 @@
 # Avvio sul PC: produzione + programmazione in una sola sessione
 
 Questa sessione locale fa tutto: produce i reel del calendario e li programma nel Planner di Meta con Claude in Chrome.
-Leggi anche, in quest'ordine:
+Leggi anche, in quest'ordine (e PRIMA DI TUTTO `REGOLE-REEL.md`, lo standard dei reel):
 1. `README.md`: gli strumenti e la checklist;
 2. `REEL-PUBBLICATI.md`: i temi già usati, da non ripetere;
 3. `DICEMBRE.md`: stato dei reel e didascalie;
